@@ -7337,38 +7337,6 @@
   "ai_link": "https://6759ab52728e4c6eac309cfddd2917b4.elf.site"
  },
  {
-  "objectid": "4466",
-  "organization": "Greater Sudbury Economic Development (GSDC)",
-  "category": "Local Development Agency",
-  "city": "Sudbury",
-  "state": "ON",
-  "country": "Canada",
-  "latitude": "46.48966138",
-  "longitude": "-80.9898816",
-  "home_county_fips": null,
-  "home_county_name": null,
-  "territory_fips": [
-   "3553"
-  ],
-  "territory_county_count": 1,
-  "territory_basis": "home_cd",
-  "resolution_status": "resolved",
-  "flags": [
-   "csd_name_no_match"
-  ],
-  "geo_system": "CA_CSD",
-  "geoid_type": "census_division_uid",
-  "province": "ON",
-  "territory_geoids": [
-   "3553"
-  ],
-  "embed_url": "http://www.investsudbury.ca/",
-  "ai_link": "https://eb0f4dcb81b741f0af2449ca71329017.elf.site",
-  "territory_cd_uids": [
-   "3553"
-  ]
- },
- {
   "objectid": "4398",
   "organization": "Greensboro Chamber of Commerce",
   "category": "Chamber of Commerce",
