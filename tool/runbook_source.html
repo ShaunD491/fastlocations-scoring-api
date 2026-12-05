@@ -181,6 +181,19 @@
     main{padding-top:34px;max-width:none}
     .facts{gap:0 24px}
   }
+  a.launch{
+    display:inline-block;
+    padding:1px 10px;
+    border-radius:5px;
+    background:var(--accent);
+    color:var(--panel);
+    font:600 13.5px/1.6 "IBM Plex Sans",sans-serif;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  a.launch:hover{filter:brightness(1.1)}
+  a.launch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  a.launch::before{content:"\25B6\00a0";font-size:10px;vertical-align:1px}
 </style>
 
 <div class="shell">
@@ -220,7 +233,9 @@
       <h2>The short version</h2>
       <p class="sec-note">If you read nothing else.</p>
 
-      <p>Double-click <code>Start_Data_Refresh.bat</code> at the FastLocations root. It starts the tool and opens your browser to it. Or, from a terminal:</p>
+      <p>Click <a class="launch" href="http://localhost:5008/launch/data-refresh" target="_blank" rel="noopener">Start the Data Refresh tool</a>, or double-click <code>Start_Data_Refresh.bat</code> at the FastLocations root. It starts the tool and opens your browser to <a href="http://localhost:5003/" target="_blank" rel="noopener">localhost:5003</a>.</p>
+      <p>The Start link works while the Client Tools hub is running (double-click <code>Start_Client_Tools.bat</code> first, or open <a href="http://localhost:5008/" target="_blank" rel="noopener">localhost:5008</a>). A web page cannot start a <code>.bat</code> file by itself, so the hub starts it for you. If the tool is already running, the link just opens it.</p>
+      <p>Or, from a terminal:</p>
 
       <pre><code>cd Projects\tool
 python refresh_web.py          →  http://localhost:5003</code></pre>
@@ -249,6 +264,7 @@ python refresh_web.py          →  http://localhost:5003</code></pre>
             <tr><td><strong>After an incentives run</strong></td><td>Refresh <code>incentives_index</code></td><td>The scorer reads its own summary of the incentives, not the master. Without this the two drift.</td></tr>
             <tr><td><strong>After editing an EDO</strong></td><td>Refresh <code>edo_indexes</code></td><td>Lead routing is a derived index. Change a territory without rebuilding and leads route to the wrong EDO, or to nobody.</td></tr>
             <tr><td><strong>Adding a property dataset</strong></td><td>Refresh <code>orgs_with_properties</code></td><td>Parses the dashboard's <code>properties.js</code> for the property-access bonus.</td></tr>
+            <tr><td><strong>Quarterly</strong></td><td>Refresh the industrial parks</td><td>Not in this tool. Click <a class="launch" href="http://localhost:5008/launch/parks" target="_blank" rel="noopener">Start Industrial Parks</a> or double-click <code>Start_Industrial_Parks.bat</code> to open the <a href="http://localhost:5004">Industrial Parks tool</a> (localhost:5004), run &ldquo;Missing or out-of-date&rdquo;, then Publish and upload <code>properties/JSON/industrial_parks.json</code>. Before publishing, press &ldquo;Check for new submissions&rdquo; to approve or reject parks people sent through the <a href="https://www.fastlocations.ai/properties/add_industrial_park.html">Add an Industrial Park form</a>; each one also arrives as an email.</td></tr>
             <tr><td><strong>Once a year</strong></td><td>Check the six manual sources</td><td>See <a href="#manual">section 5</a>. Nothing prompts you.</td></tr>
           </tbody>
         </table>
@@ -271,7 +287,7 @@ python refresh_web.py          →  http://localhost:5003</code></pre>
           <h4>Start the tool</h4>
           <p><code>Start_Data_Refresh.bat</code> sits at the FastLocations root beside <code>Start_Incentives.bat</code> and <code>Start_Organizations.bat</code>, and follows the same pattern &mdash; including the self-relaunch trick that waits for Flask to bind before opening the browser, so you do not land on a connection error.</p>
           <p>It also checks for <code>flask</code> and <code>requests</code> before launching. Without that, a missing package produces a Python traceback in a window that closes too fast to read; instead you get the <code>pip install</code> line to run.</p>
-          <p>By hand it is <code>python refresh_web.py</code> in <code>Projects\tool</code>, then <a href="http://localhost:5003">localhost:5003</a>. It runs on your machine only. Port 5003 sits alongside the Incentives tool on 5001 and the Organizations editor on 5002, so all three can run at once.</p>
+          <p>By hand it is <code>python refresh_web.py</code> in <code>Projects\tool</code>, then <a href="http://localhost:5003">localhost:5003</a>. It runs on your machine only. Port 5003 sits alongside the Incentives tool on 5001, the Organizations editor on 5002 and the <a href="http://localhost:5004">Industrial Parks tool</a> on 5004, so all of them can run at once.</p>
         </li>
         <li>
           <h4>Check the sources first, if you like</h4>
@@ -344,12 +360,12 @@ python refresh_engine.py refresh county_bea --force</code></pre>
       <h3>Shipping a refresh</h3>
       <ol class="steps">
         <li>
-          <h4>Commit and push the refreshed files</h4>
-          <p>The runtime JSON is version-controlled, so a refresh shows up as a normal diff. Review it &mdash; a refresh that changes a screen input deserves a look before it ships.</p>
+          <h4>Press <strong>Deploy now</strong></h4>
+          <p>The green button in the Run card lists the rebuilt files that are not on the live site yet. A refresh never deploys on its own; nothing ships until you press it. Read the list &mdash; a refresh that changes a screen input deserves a look before it ships.</p>
         </li>
         <li>
-          <h4>Merge to <code>main</code></h4>
-          <p>Railway redeploys from <code>main</code>. The build installs <code>requirements.txt</code> and starts <code>app:app</code> under gunicorn.</p>
+          <h4>Let it test, commit and push</h4>
+          <p>It runs <code>test_scorer.py</code> and <code>test_labor.py</code> against the committed code plus the new files, in a temporary copy. If a test fails, nothing is committed. If they pass, it commits <em>only</em> those data files and pushes to <code>main</code>; Railway redeploys in a minute or two. Unfinished edits elsewhere in <code>Projects/</code> stay on the PC. It refuses to push when <code>origin/main</code> has moved or the branch holds commits of your own that are not on <code>main</code>, and the log says which. Headless: <code>python refresh_deploy.py --deploy</code>.</p>
         </li>
         <li>
           <h4>Confirm it took</h4>
@@ -483,9 +499,9 @@ python refresh_engine.py refresh county_bea --force</code></pre>
       <ul>
         <li><strong>Nine files have no builder</strong>, and that is deliberate rather than unfinished. Three are hand-curated, one is fully superseded, one is not read by the scorer at all, one belongs to the Organizations editor, one is static geometry, and one was investigated and judged not worth building. <code>tool/README.md</code> says which and why for each.</li>
         <li><strong>Some fields cannot move until 2027&ndash;28.</strong> Canadian income, dwelling value and educational attainment are Census products with no annual series below the province &mdash; the 2026 Census releases them.</li>
-        <li><strong>It does not deploy.</strong> It refreshes the files locally; getting them live is <a href="#live">section 5</a>.</li>
+        <li><strong>It does not deploy by itself.</strong> A refresh changes files on this PC only; the Deploy now button sends them live (<a href="#live">section 5</a>).</li>
         <li><strong>It does not run on a schedule</strong> and holds no credentials beyond the local config, which is git-ignored.</li>
-        <li><strong>The launcher is not in the repository.</strong> <code>Start_Data_Refresh.bat</code> lives one level above it at the FastLocations root, with the other two launchers, so it does not travel with a clone. Copy it across, or start the tool by hand.</li>
+        <li><strong>The launcher is not in the repository.</strong> <code>Start_Data_Refresh.bat</code> lives one level above it at the FastLocations root, with the other launchers (<code>Start_Incentives.bat</code>, <code>Start_Organizations.bat</code>, <code>Start_Industrial_Parks.bat</code>), so it does not travel with a clone. Copy it across, or start the tool by hand.</li>
       </ul>
     </section>
 
