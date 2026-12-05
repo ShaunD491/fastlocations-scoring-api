@@ -30,6 +30,7 @@ from flask import Flask, request, jsonify
 
 import refresh_engine as eng
 import refresh_registry as reg
+import refresh_deploy as dep
 
 app = Flask(__name__)
 
@@ -94,6 +95,8 @@ PAGE = r"""<!doctype html>
   button.ghost{background:#eef2f8;color:var(--ink);border:1px solid var(--line)}
   button.ghost:hover{background:#e3e9f3}
   button.danger{background:var(--bad)}
+  button.deploy{background:var(--ok)}
+  button.deploy:hover{background:#0f5a35}
   button:disabled{opacity:.45;cursor:not-allowed}
   .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;align-items:center}
   .hint{color:var(--muted);font-size:13px;margin-top:10px}
@@ -167,6 +170,10 @@ PAGE = r"""<!doctype html>
       <button id="bCheck" class="ghost">Check sources only</button>
       <button id="bResearch" class="ghost">Research sources (Brave + Claude)</button>
       <button id="bCancel" class="danger" disabled>Cancel</button>
+    </div>
+    <div class="btns" style="margin-top:12px">
+      <button id="bDeploy" class="deploy" disabled>Deploy now</button>
+      <span class="sub2" id="depNote">checking what is waiting to deploy&hellip;</span>
     </div>
     <label class="chk" style="margin-top:12px">
       <input type="checkbox" id="onlyNewer" checked>
@@ -336,7 +343,43 @@ function loadInventory(){
       ROWS.length+' datasets · '+bad+' need attention';
     render();
   });
+  loadDeploy();
 }
+
+// Rebuilt files only exist on this PC until they are pushed to Railway.
+let DEP = {files:[], ignored:[], blocked:''};
+let RUNNING = false;
+function loadDeploy(){
+  fetch('/deploy/preview').then(r=>r.json()).then(d => {
+    DEP = d;
+    const n = (d.files||[]).length, note = document.getElementById('depNote');
+    if(d.error){ note.textContent = 'Deploy check failed: '+d.error; }
+    else if(!n && !d.unpushed){ note.textContent =
+      'Nothing waiting. The live scoring API on Railway already has every rebuilt file.'; }
+    else { note.innerHTML = '<b style="color:var(--warn)">'+(n ? n+' rebuilt file'+(n===1?'':'s')
+      : d.unpushed+' commit'+(d.unpushed===1?'':'s'))+' not on the live site yet</b>'
+      + (n ? ': '+esc(d.files.map(f=>f.file).join(', ')) : '')
+      + '. Deploy now tests them, then pushes to Railway.'
+      + (d.blocked ? '<br><span style="color:var(--bad)">Blocked: '+esc(d.blocked)+'</span>' : ''); }
+    if((d.ignored||[]).length) note.innerHTML += '<br>Cannot deploy (hidden by .gitignore): '
+      + esc(d.ignored.join(', '));
+    setDeployBtn();
+  }).catch(()=>{});
+}
+function setDeployBtn(){
+  document.getElementById('bDeploy').disabled =
+    RUNNING || !((DEP.files||[]).length || DEP.unpushed);
+}
+document.getElementById('bDeploy').onclick = () => {
+  const NL = String.fromCharCode(10);
+  const list = (DEP.files||[]).map(f => '  '+f.file+'  ('+f.title+')').join(NL);
+  if(!confirm('Deploy to the live scoring API on Railway?'+NL+NL
+      + (list ? list+NL+NL : '')
+      + 'The scorer tests run first against these files. If any test fails, '
+      + 'nothing is committed or pushed. Only these data files are sent; '
+      + 'your other edits in Projects stay on this PC.')) return;
+  post('/deploy').then(d => { if(!d.ok) alert(d.error); });
+};
 
 function onlyNewer(){ return document.getElementById('onlyNewer').checked; }
 
@@ -412,6 +455,7 @@ function poll(){
     const pct = s.progress.total ? 100*s.progress.done/s.progress.total : 0;
     document.getElementById('bar').style.width = pct+'%';
     document.getElementById('bCancel').disabled = !s.running;
+    RUNNING = s.running; setDeployBtn();
     ['bSel','bAuto','bStale','bCheck','bResearch'].forEach(
       id => document.getElementById(id).disabled = s.running);
 
@@ -505,6 +549,25 @@ def run():
     if not ok:
         return jsonify({"ok": False, "error": "a job is already running"}), 409
     return jsonify({"ok": True, "ids": ids})
+
+
+@app.get("/deploy/preview")
+def deploy_preview():
+    try:
+        return jsonify(dep.preview(eng.load_config(), fetch=False))
+    except Exception as e:
+        return jsonify({"files": [], "ignored": [], "blocked": "", "unpushed": 0,
+                        "error": str(e)[:200]})
+
+
+@app.post("/deploy")
+def deploy_now():
+    """Only ever started by the Deploy now button - a refresh never deploys."""
+    cfg = eng.load_config()
+    ok = start_job("Deploying to Railway", lambda: dep.deploy(cfg, log=JOB.emit))
+    if not ok:
+        return jsonify({"ok": False, "error": "a job is already running"}), 409
+    return jsonify({"ok": True})
 
 
 @app.post("/cancel")

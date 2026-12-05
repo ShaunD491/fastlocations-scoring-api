@@ -502,7 +502,10 @@ def commit_and_push(lines, branch="main", log=print):
     if not ahead:
         out.update(ok=True, message="nothing to push - main is up to date")
         return out
-    foreign = [c for c in ahead if AUTO_TRAILER not in _git("log", "-1", "--format=%B", c)[1]]
+    # the Data Refresh tool's own deploy commits (tool/refresh_deploy.py) are automatic too
+    auto = (AUTO_TRAILER, "Auto-deploy: data-refresh-tool")
+    foreign = [c for c in ahead
+               if not any(t in _git("log", "-1", "--format=%B", c)[1] for t in auto)]
     if foreign:
         out["message"] = ("not pushed: this branch has %d commit(s) of your own that are not on %s "
                           "yet, and pushing would deploy them too. Push or merge them yourself; the "

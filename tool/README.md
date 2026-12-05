@@ -653,6 +653,44 @@ the dataset reverts to whatever the registry says.
 
 ---
 
+## Deploy now
+
+A refresh rewrites files on this PC and stops there. The scoring API on Railway
+deploys from `main` of this repo, so nothing reaches the live scorer until the
+rebuilt files are committed and pushed. The green **Deploy now** button does
+that, and only when pressed - a refresh never deploys on its own (owner's
+choice, 2026-12-05). Under the buttons the tool says which rebuilt files are
+not on the live site yet.
+
+1. **Guards.** Fetches `origin/main`. Refuses if it has commits this folder
+   lacks, or if this branch carries commits of your own that are not on `main`
+   (pushing would deploy them). Commits made by this tool or by the
+   Organizations editor's master sync are recognised by their trailer and
+   allowed; `edo_master_sync.py` recognises this tool's trailer in return.
+2. **Tests.** Exports the last commit to a temp folder, copies the rebuilt
+   files over it, and runs `test_scorer.py` and `test_labor.py` there. That is
+   what Railway will run. The working folder is not used because its
+   `scorer.py` may hold edits that are not deployed. A failure stops here with
+   nothing committed.
+3. **Commit.** Only files the registry names as outputs (plus tracked `_meta`
+   sidecars), by explicit path. `organizations.json` is excluded; the
+   Organizations editor owns it. Every blob is checked with `git cat-file`
+   because OneDrive can swallow object writes.
+4. **Push** `HEAD:main`, then fast-forward the working branch's remote copy.
+
+If the push fails after the commit, press Deploy now again; it retries the push.
+A rebuilt file hidden by `.gitignore` is named in the note, since it can never
+deploy until it is whitelisted.
+
+    python refresh_deploy.py            what would deploy (changes nothing)
+    python refresh_deploy.py --test     also run the tests (changes nothing)
+    python refresh_deploy.py --deploy   test, commit, push
+
+The tests catch a broken file. They do not catch a plausible wrong vintage, so
+read the file list and the log's `keys usable` lines before pressing the button.
+
+---
+
 ## Command line
 
 Everything the UI does works headless.
@@ -678,6 +716,7 @@ healthy, `all` every registered dataset.
 | `refresh_registry.py` | One entry per runtime JSON the scorer reads: its builder, source, floor, key space, cadence and dependants. **Edit this when the scorer starts reading a new file** — nothing else knows about it. |
 | `refresh_engine.py` | Acquire, build, validate, roll back, research. Also the CLI. |
 | `refresh_web.py` | The local UI. |
+| `refresh_deploy.py` | **Deploy now**: test, commit and push the rebuilt files to `main` (Railway). |
 | `refresh_config.json` | Keys and paths. Not part of the published site. |
 | `staging/` | Downloaded and manually placed sources. |
 | `state/last_run.json` | Per-dataset outcome and source signature from the last run. |
