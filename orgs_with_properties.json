@@ -1,6 +1,6 @@
 {
   "_comment": "EDO objectids whose territory currently has properties listed on the FastLocations dashboard. Regenerated from properties.js by build_property_orgs.py. The scorer gives counties served by one of these EDOs a moderate property-access bonus.",
-  "generated": "2026-09-01T20:32:36",
+  "generated": "2026-12-05T16:50:25",
   "source": "properties.js",
   "objectids": [
     "5",
@@ -9,6 +9,7 @@
     "17",
     "53",
     "82",
+    "86",
     "109",
     "116",
     "120",
@@ -193,6 +194,13 @@
       "confidence": "state+token"
     },
     {
+      "label": "Beloit, WI",
+      "objectid": "86",
+      "organization": "Greater Beloit Economic Development Corp.",
+      "state": "WI",
+      "confidence": "state+token"
+    },
+    {
       "label": "Advance SW, IA",
       "objectid": "4341",
       "organization": "Advance Southwest Iowa Corporation",
@@ -333,10 +341,5 @@
       "confidence": "high"
     }
   ],
-  "unresolved": [
-    {
-      "label": "Beloit, MI",
-      "best_guess": "#86 Greater Beloit Economic Development Corp."
-    }
-  ]
+  "unresolved": []
 }
