@@ -42,10 +42,12 @@
   "home_county_fips": "06007",
   "home_county_name": "Butte County",
   "territory_fips": [
-   "06007"
+   "06007",
+   "06021",
+   "06103"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 3,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -53,10 +55,13 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "06007"
+   "06007",
+   "06021",
+   "06103"
   ],
   "embed_url": "https://3coreedc.org/",
-  "ai_link": "https://f9e6b998c3e34bb2ae35e62b5253de45.elf.site"
+  "ai_link": "https://f9e6b998c3e34bb2ae35e62b5253de45.elf.site",
+  "territory_source": "https://www.guidestar.org/profile/68-0065873"
  },
  {
   "objectid": "4821",
@@ -70,10 +75,13 @@
   "home_county_fips": "25027",
   "home_county_name": "Worcester County",
   "territory_fips": [
+   "25005",
+   "25017",
+   "25021",
    "25027"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 4,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -81,10 +89,14 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
+   "25005",
+   "25017",
+   "25021",
    "25027"
   ],
   "embed_url": "https://www.495partnership.org/",
-  "ai_link": "https://9995456ed8e340f7a8201eb9b4258b35.elf.site"
+  "ai_link": "https://9995456ed8e340f7a8201eb9b4258b35.elf.site",
+  "territory_source": "https://www.495partnership.org/service-area"
  },
  {
   "objectid": "98",
@@ -2199,10 +2211,15 @@
   "home_county_fips": "24510",
   "home_county_name": "Baltimore city",
   "territory_fips": [
+   "24003",
+   "24005",
+   "24013",
+   "24025",
+   "24027",
    "24510"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 6,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -2210,10 +2227,16 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
+   "24003",
+   "24005",
+   "24013",
+   "24025",
+   "24027",
    "24510"
   ],
   "embed_url": "https://gbc.org/",
-  "ai_link": "https://02bf9614457f48749c1d3bca272eed54.elf.site"
+  "ai_link": "https://02bf9614457f48749c1d3bca272eed54.elf.site",
+  "territory_source": "https://gbc.org/about-us/our-history/"
  },
  {
   "objectid": "4593",
@@ -2279,10 +2302,18 @@
   "home_county_fips": "06075",
   "home_county_name": "San Francisco County",
   "territory_fips": [
-   "06075"
+   "06001",
+   "06013",
+   "06041",
+   "06055",
+   "06075",
+   "06081",
+   "06085",
+   "06095",
+   "06097"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 9,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -2290,10 +2321,19 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "06075"
+   "06001",
+   "06013",
+   "06041",
+   "06055",
+   "06075",
+   "06081",
+   "06085",
+   "06095",
+   "06097"
   ],
   "embed_url": "https://www.bayareacouncil.org/",
-  "ai_link": "https://7deb013a5a4e4cb68925c3740e2c45fd.elf.site"
+  "ai_link": "https://7deb013a5a4e4cb68925c3740e2c45fd.elf.site",
+  "territory_source": "https://www.bayareacouncil.org/economy/regional-population-growth-grinds-to-a-halt/"
  },
  {
   "objectid": "53",
@@ -3723,10 +3763,12 @@
   "home_county_fips": "01093",
   "home_county_name": "Marion County",
   "territory_fips": [
+   "01057",
+   "01075",
    "01093"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 3,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -3734,10 +3776,13 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
+   "01057",
+   "01075",
    "01093"
   ],
   "embed_url": "https://www.madeinalabama.com/resources/resource/c3-of-northwest-alabama-economic-development-alliance/",
-  "ai_link": "https://3fc66e4d8e4e40789f6efead111622d3.elf.site"
+  "ai_link": "https://3fc66e4d8e4e40789f6efead111622d3.elf.site",
+  "territory_source": "https://myjrpaper.com/node/4571"
  },
  {
   "objectid": "4609",
@@ -3834,10 +3879,15 @@
   "home_county_fips": "06029",
   "home_county_name": "Kern County",
   "territory_fips": [
-   "06029"
+   "06019",
+   "06029",
+   "06031",
+   "06039",
+   "06047",
+   "06107"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 6,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -3845,10 +3895,16 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "06029"
+   "06019",
+   "06029",
+   "06031",
+   "06039",
+   "06047",
+   "06107"
   ],
   "embed_url": "https://foodprocessingbuyersguide.com/Listing/Company/1224394",
-  "ai_link": "https://ea731afc0dcc4ebf885d74cd81ec6c39.elf.site"
+  "ai_link": "https://ea731afc0dcc4ebf885d74cd81ec6c39.elf.site",
+  "territory_source": "https://centralcalifornia.org/about-us/investors/"
  },
  {
   "objectid": "4617",
@@ -4190,10 +4246,10 @@
   "home_county_fips": "37127",
   "home_county_name": "Nash County",
   "territory_fips": [
-   "37127"
+   "37065"
   ],
   "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -4201,10 +4257,11 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "37127"
+   "37065"
   ],
   "embed_url": "https://econdev.org/",
-  "ai_link": "https://036f13603b4540e79d2dd4993265dad1.elf.site"
+  "ai_link": "https://036f13603b4540e79d2dd4993265dad1.elf.site",
+  "territory_source": "https://econdev.org/about/"
  },
  {
   "objectid": "4424",
@@ -4603,10 +4660,11 @@
   "home_county_fips": "23011",
   "home_county_name": "Kennebec County",
   "territory_fips": [
-   "23011"
+   "23011",
+   "23025"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 2,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -4614,10 +4672,12 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "23011"
+   "23011",
+   "23025"
   ],
   "embed_url": "https://www.centralmaine.org/",
-  "ai_link": "https://52f6dd5cad4c4960b16fc0368c9dca1b.elf.site"
+  "ai_link": "https://52f6dd5cad4c4960b16fc0368c9dca1b.elf.site",
+  "territory_source": "https://mainestateauthority.com/maine-regional-planning-commissions/"
  },
  {
   "objectid": "4462",
@@ -6056,10 +6116,11 @@
   "home_county_fips": "08041",
   "home_county_name": "El Paso County",
   "territory_fips": [
-   "08041"
+   "08041",
+   "08119"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 2,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -6067,10 +6128,12 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "08041"
+   "08041",
+   "08119"
   ],
   "embed_url": "https://www.csu.org/",
-  "ai_link": "https://179324312d47454d91981b8cd26dbe8b.elf.site"
+  "ai_link": "https://179324312d47454d91981b8cd26dbe8b.elf.site",
+  "territory_source": "https://findenergy.com/providers/colorado-springs-utilities/"
  },
  {
   "objectid": "4854",
@@ -6590,10 +6653,14 @@
   "home_county_fips": "19169",
   "home_county_name": "Story County",
   "territory_fips": [
-   "19169"
+   "19121",
+   "19153",
+   "19157",
+   "19169",
+   "19181"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 5,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -6601,10 +6668,15 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "19169"
+   "19121",
+   "19153",
+   "19157",
+   "19169",
+   "19181"
   ],
   "embed_url": "https://www.cultivationcorridor.org/about-us",
-  "ai_link": "https://af9ed95be7ed4120a082340f575976da.elf.site"
+  "ai_link": "https://af9ed95be7ed4120a082340f575976da.elf.site",
+  "territory_source": "https://www.capitalcrossroadsvision.com/2014/04/cultivation-corridor/"
  },
  {
   "objectid": "4898",
@@ -6644,10 +6716,13 @@
   "home_county_fips": "27037",
   "home_county_name": "Dakota County",
   "territory_fips": [
-   "27037"
+   "27037",
+   "27049",
+   "27131",
+   "27139"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 4,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -6655,10 +6730,14 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "27037"
+   "27037",
+   "27049",
+   "27131",
+   "27139"
   ],
   "embed_url": "https://www.dakotaelectric.com/",
-  "ai_link": "https://0742ceacf76946f7b03e9e677920be26.elf.site"
+  "ai_link": "https://0742ceacf76946f7b03e9e677920be26.elf.site",
+  "territory_source": "https://www.dakotaelectric.com/about-us/service-area-map/"
  },
  {
   "objectid": "4343",
@@ -6698,10 +6777,14 @@
   "home_county_fips": "13313",
   "home_county_name": "Whitfield County",
   "territory_fips": [
+   "13047",
+   "13115",
+   "13129",
+   "13213",
    "13313"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 5,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -6709,10 +6792,15 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
+   "13047",
+   "13115",
+   "13129",
+   "13213",
    "13313"
   ],
   "embed_url": "https://www.dutil.com/",
-  "ai_link": "https://08a713198b4943d2add16f4c88427a27.elf.site"
+  "ai_link": "https://08a713198b4943d2add16f4c88427a27.elf.site",
+  "territory_source": "https://www.dutil.com/about-us"
  },
  {
   "objectid": "4344",
@@ -6861,10 +6949,16 @@
   "home_county_fips": "31047",
   "home_county_name": "Dawson County",
   "territory_fips": [
-   "31047"
+   "31019",
+   "31041",
+   "31047",
+   "31063",
+   "31073",
+   "31111",
+   "31163"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 7,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -6872,10 +6966,17 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "31047"
+   "31019",
+   "31041",
+   "31047",
+   "31063",
+   "31073",
+   "31111",
+   "31163"
   ],
   "embed_url": "https://dawsonpower.com/",
-  "ai_link": "https://72a37a0d19fc42dd9db78d0d05c266ce.elf.site"
+  "ai_link": "https://72a37a0d19fc42dd9db78d0d05c266ce.elf.site",
+  "territory_source": "https://www.centralnebraskatoday.com/2025/06/10/dawson-ppd-board-reviews-financial-audit-approves-key-infrastructure-upgrades/"
  },
  {
   "objectid": "4348",
@@ -7075,10 +7176,28 @@
   "home_county_fips": "28151",
   "home_county_name": "Washington County",
   "territory_fips": [
-   "28151"
+   "28011",
+   "28015",
+   "28027",
+   "28033",
+   "28043",
+   "28051",
+   "28053",
+   "28055",
+   "28083",
+   "28107",
+   "28119",
+   "28125",
+   "28133",
+   "28135",
+   "28137",
+   "28143",
+   "28149",
+   "28151",
+   "28163"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 19,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -7086,10 +7205,29 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "28151"
+   "28011",
+   "28015",
+   "28027",
+   "28033",
+   "28043",
+   "28051",
+   "28053",
+   "28055",
+   "28083",
+   "28107",
+   "28119",
+   "28125",
+   "28133",
+   "28135",
+   "28137",
+   "28143",
+   "28149",
+   "28151",
+   "28163"
   ],
   "embed_url": "https://www.deltacouncil.org/",
-  "ai_link": "https://0480c6fd612f48cd90c664e97e625bab.elf.site"
+  "ai_link": "https://0480c6fd612f48cd90c664e97e625bab.elf.site",
+  "territory_source": "https://www.deltacouncil.org/board-of-directors1.html"
  },
  {
   "objectid": "4864",
@@ -7270,10 +7408,17 @@
   "home_county_fips": "51760",
   "home_county_name": "Richmond city",
   "territory_fips": [
-   "51760"
+   "51510",
+   "51550",
+   "51650",
+   "51700",
+   "51710",
+   "51740",
+   "51760",
+   "51800"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 8,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -7281,10 +7426,18 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "51760"
+   "51510",
+   "51550",
+   "51650",
+   "51700",
+   "51710",
+   "51740",
+   "51760",
+   "51800"
   ],
   "embed_url": "https://www.dominionenergy.com/virginia",
-  "ai_link": "https://36e2fb036a3947d9885bfe08b684aac6.elf.site"
+  "ai_link": "https://36e2fb036a3947d9885bfe08b684aac6.elf.site",
+  "territory_source": "https://onepublicgrid.com/utilities/dominion-energy-virginia"
  },
  {
   "objectid": "4472",
@@ -7501,10 +7654,11 @@
   "home_county_fips": "06001",
   "home_county_name": "Alameda County",
   "territory_fips": [
-   "06001"
+   "06001",
+   "06013"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 2,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -7512,10 +7666,12 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "06001"
+   "06001",
+   "06013"
   ],
   "embed_url": "https://eastbayeda.org/",
-  "ai_link": "https://8ee9cf1731204b1c816fc4c4ef41a9a8.elf.site"
+  "ai_link": "https://8ee9cf1731204b1c816fc4c4ef41a9a8.elf.site",
+  "territory_source": "https://chancellor.berkeley.edu/gcr/local-community/partnerships"
  },
  {
   "objectid": "61",
@@ -7586,10 +7742,11 @@
   "home_county_fips": "04013",
   "home_county_name": "Maricopa County",
   "territory_fips": [
-   "04013"
+   "04013",
+   "04021"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 2,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -7597,10 +7754,12 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "04013"
+   "04013",
+   "04021"
   ],
   "embed_url": "https://phxeastvalley.com/",
-  "ai_link": "https://9d47d2c5cb5c421d90a24796630b892e.elf.site"
+  "ai_link": "https://9d47d2c5cb5c421d90a24796630b892e.elf.site",
+  "territory_source": "https://phxeastvalley.com/"
  },
  {
   "objectid": "4836",
@@ -7643,7 +7802,7 @@
    "13121"
   ],
   "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -7654,7 +7813,8 @@
    "13121"
   ],
   "embed_url": "https://ecoga.org/",
-  "ai_link": "https://c4e83f2135db4bdeb0f8a2b7a15ef6fb.elf.site"
+  "ai_link": "https://c4e83f2135db4bdeb0f8a2b7a15ef6fb.elf.site",
+  "territory_source": "https://ecoga.org/about-us/member-map/"
  },
  {
   "objectid": "4309",
@@ -7756,10 +7916,13 @@
   "home_county_fips": "18163",
   "home_county_name": "Vanderburgh County",
   "territory_fips": [
-   "18163"
+   "18051",
+   "18129",
+   "18163",
+   "18173"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 4,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -7767,10 +7930,14 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "18163"
+   "18051",
+   "18129",
+   "18163",
+   "18173"
   ],
   "embed_url": "https://www.evansvilleregion.com/press-release/economic-development-coalition-of-southwest-indiana-growth-alliance-for-greater-evansville-and-southwest-indiana-chamber-complete-merger/",
-  "ai_link": "https://be6f2eb264084a069161729df4275b5a.elf.site"
+  "ai_link": "https://be6f2eb264084a069161729df4275b5a.elf.site",
+  "territory_source": "https://www.convergentnonprofit.com/case-studies/economic-development-coalition-of-southwest-indiana"
  },
  {
   "objectid": "4750",
@@ -7787,7 +7954,7 @@
    "12009"
   ],
   "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -7798,7 +7965,8 @@
    "12009"
   ],
   "embed_url": "https://spacecoastedc.org/",
-  "ai_link": "https://774b7a58ca284c70808775b9f1a4c026.elf.site"
+  "ai_link": "https://774b7a58ca284c70808775b9f1a4c026.elf.site",
+  "territory_source": "https://spacecoastedc.org/about-the-edc/"
  },
  {
   "objectid": "29",
@@ -8528,7 +8696,7 @@
    "05119"
   ],
   "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -8539,7 +8707,8 @@
    "05119"
   ],
   "embed_url": "https://www.aecc.com/",
-  "ai_link": "https://a69e9dba12434da7ae97940510db3463.elf.site"
+  "ai_link": "https://a69e9dba12434da7ae97940510db3463.elf.site",
+  "territory_source": "https://www.aecc.com/find-your-cooperative/"
  },
  {
   "objectid": "4357",
@@ -8943,7 +9112,7 @@
    "28049"
   ],
   "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -8954,7 +9123,8 @@
    "28049"
   ],
   "embed_url": "https://www.entergymississippi.com/",
-  "ai_link": "https://fd0ac6aee7d34d5f83c74a2d10bde5cc.elf.site"
+  "ai_link": "https://fd0ac6aee7d34d5f83c74a2d10bde5cc.elf.site",
+  "territory_source": "https://www.psc.ms.gov/psc/outagetracker"
  },
  {
   "objectid": "4376",
@@ -9441,10 +9611,11 @@
   "home_county_fips": "38017",
   "home_county_name": "Cass County",
   "territory_fips": [
+   "27027",
    "38017"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 2,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -9452,10 +9623,12 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
+   "27027",
    "38017"
   ],
   "embed_url": "https://gfmedc.com/",
-  "ai_link": "https://4856c18055624cf3890fa2476d868403.elf.site"
+  "ai_link": "https://4856c18055624cf3890fa2476d868403.elf.site",
+  "territory_source": "https://www.fargond.gov/explore/economic-development-corp"
  },
  {
   "objectid": "4835",
@@ -9819,10 +9992,22 @@
   "home_county_fips": "12091",
   "home_county_name": "Okaloosa County",
   "territory_fips": [
-   "12091"
+   "12005",
+   "12013",
+   "12033",
+   "12037",
+   "12045",
+   "12059",
+   "12063",
+   "12077",
+   "12091",
+   "12113",
+   "12129",
+   "12131",
+   "12133"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 13,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -9830,10 +10015,23 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "12091"
+   "12005",
+   "12013",
+   "12033",
+   "12037",
+   "12045",
+   "12059",
+   "12063",
+   "12077",
+   "12091",
+   "12113",
+   "12129",
+   "12131",
+   "12133"
   ],
   "embed_url": "https://www.floridasgreatnorthwest.com/",
-  "ai_link": "https://b5c6af2253a74cf9b329b32eff32cded.elf.site"
+  "ai_link": "https://b5c6af2253a74cf9b329b32eff32cded.elf.site",
+  "territory_source": "https://www.floridasgreatnorthwest.com/county/"
  },
  {
   "objectid": "4733",
@@ -11550,7 +11748,7 @@
    "47157"
   ],
   "territory_county_count": 1,
-  "territory_basis": "home_county",
+  "territory_basis": "member_county_list",
   "resolution_status": "resolved",
   "flags": [],
   "geo_system": "US_FIPS",
@@ -11559,7 +11757,8 @@
    "47157"
   ],
   "embed_url": "https://memphischamber.com/",
-  "ai_link": "https://1b8e266081d04788860484694df8f881.elf.site"
+  "ai_link": "https://1b8e266081d04788860484694df8f881.elf.site",
+  "territory_source": "https://bettertennessee.com/partners/greater-memphis-chamber/"
  },
  {
   "objectid": "4515",
@@ -11851,10 +12050,19 @@
   "home_county_fips": "20173",
   "home_county_name": "Sedgwick County",
   "territory_fips": [
-   "20173"
+   "20015",
+   "20035",
+   "20077",
+   "20079",
+   "20095",
+   "20113",
+   "20115",
+   "20155",
+   "20173",
+   "20191"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 10,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -11862,10 +12070,20 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "20173"
+   "20015",
+   "20035",
+   "20077",
+   "20079",
+   "20095",
+   "20113",
+   "20115",
+   "20155",
+   "20173",
+   "20191"
   ],
   "embed_url": "https://greaterwichitapartnership.org/",
-  "ai_link": "https://d859c31a8ebe4f74a94bfb346717f33c.elf.site"
+  "ai_link": "https://d859c31a8ebe4f74a94bfb346717f33c.elf.site",
+  "territory_source": "https://greaterwichitapartnership.org/why-greater-wichita/region-overview"
  },
  {
   "objectid": "4942",
@@ -15791,10 +16009,12 @@
   "home_county_fips": "26061",
   "home_county_name": "Houghton County",
   "territory_fips": [
-   "26061"
+   "26013",
+   "26061",
+   "26083"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 3,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -15802,10 +16022,13 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "26061"
+   "26013",
+   "26061",
+   "26083"
   ],
   "embed_url": "https://kedabiz.com/",
-  "ai_link": "https://e2f90cf99fd14c9fa22d5384108eb75a.elf.site"
+  "ai_link": "https://e2f90cf99fd14c9fa22d5384108eb75a.elf.site",
+  "territory_source": "https://www.mtu.edu/industry/corporate-resources/development/"
  },
  {
   "objectid": "4707",
@@ -17007,19 +17230,24 @@
   "home_county_fips": "20161",
   "home_county_name": "Riley County",
   "territory_fips": [
+   "20061",
+   "20149",
    "20161"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county",
+  "territory_county_count": 3,
+  "territory_basis": "member_county_list",
   "resolution_status": "resolved",
   "flags": [],
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
+   "20061",
+   "20149",
    "20161"
   ],
   "embed_url": "https://madeformanhattan.org/",
-  "ai_link": "https://b292e774a2a14765a6870e5355abefa8.elf.site"
+  "ai_link": "https://b292e774a2a14765a6870e5355abefa8.elf.site",
+  "territory_source": "https://madeformanhattan.org/new_to_manhattan/economic-development/"
  },
  {
   "objectid": "4709",
@@ -17446,7 +17674,7 @@
    "09110"
   ],
   "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -17457,7 +17685,8 @@
    "09110"
   ],
   "embed_url": "https://www.metrohartford.com/",
-  "ai_link": "https://197f52cac69c4aedb91bc27a8b5af6b9.elf.site"
+  "ai_link": "https://197f52cac69c4aedb91bc27a8b5af6b9.elf.site",
+  "territory_source": "https://www.metrohartford.com/"
  },
  {
   "objectid": "4933",
@@ -17609,7 +17838,7 @@
    "19153"
   ],
   "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -17620,7 +17849,8 @@
    "19153"
   ],
   "embed_url": "https://www.midamericanenergy.com/home",
-  "ai_link": "https://1f4b607efd434de3800b7e335c7449a7.elf.site"
+  "ai_link": "https://1f4b607efd434de3800b7e335c7449a7.elf.site",
+  "territory_source": ""
  },
  {
   "objectid": "4529",
@@ -17983,10 +18213,19 @@
   "home_county_fips": "55035",
   "home_county_name": "Eau Claire County",
   "territory_fips": [
-   "55035"
+   "55005",
+   "55017",
+   "55019",
+   "55033",
+   "55035",
+   "55091",
+   "55093",
+   "55095",
+   "55107",
+   "55109"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 10,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -17994,10 +18233,20 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "55035"
+   "55005",
+   "55017",
+   "55019",
+   "55033",
+   "55035",
+   "55091",
+   "55093",
+   "55095",
+   "55107",
+   "55109"
   ],
   "embed_url": "https://www.momentumwest.org/",
-  "ai_link": "https://c19ccb579d05491ca4a3e3a5ee4b935a.elf.site"
+  "ai_link": "https://c19ccb579d05491ca4a3e3a5ee4b935a.elf.site",
+  "territory_source": "https://www.momentumwest.org/"
  },
  {
   "objectid": "4926",
@@ -19314,10 +19563,12 @@
   "home_county_fips": "17085",
   "home_county_name": "Jo Daviess County",
   "territory_fips": [
-   "17085"
+   "17015",
+   "17085",
+   "17195"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 3,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -19325,10 +19576,13 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "17085"
+   "17015",
+   "17085",
+   "17195"
   ],
   "embed_url": "https://www.nwiled.org/",
-  "ai_link": "https://b73a55766e4448b896ae0d9cff6d1e20.elf.site"
+  "ai_link": "https://b73a55766e4448b896ae0d9cff6d1e20.elf.site",
+  "territory_source": "https://www.nwiled.org/about.php"
  },
  {
   "objectid": "4859",
@@ -19738,10 +19992,11 @@
   "home_county_fips": "18043",
   "home_county_name": "Floyd County",
   "territory_fips": [
+   "18019",
    "18043"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 2,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -19749,10 +20004,12 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
+   "18019",
    "18043"
   ],
   "embed_url": "https://1si.org/",
-  "ai_link": "https://9e6fbf8ffd5e40e1be229e0bcddd0e47.elf.site"
+  "ai_link": "https://9e6fbf8ffd5e40e1be229e0bcddd0e47.elf.site",
+  "territory_source": "https://www.liveinlou.com/blog/one-southern-indiana/"
  },
  {
   "objectid": "4561",
@@ -20253,10 +20510,11 @@
   "home_county_fips": "04013",
   "home_county_name": "Maricopa County",
   "territory_fips": [
-   "04013"
+   "04013",
+   "04021"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 2,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -20264,10 +20522,12 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "04013"
+   "04013",
+   "04021"
   ],
   "embed_url": "https://www.gpec.org/",
-  "ai_link": "https://4803fe5b525e434db191122484376332.elf.site"
+  "ai_link": "https://4803fe5b525e434db191122484376332.elf.site",
+  "territory_source": "https://www.gpec.org/about-us/"
  },
  {
   "objectid": "4927",
@@ -22009,10 +22269,13 @@
   "home_county_fips": "41011",
   "home_county_name": "Coos County",
   "territory_fips": [
-   "41011"
+   "41011",
+   "41015",
+   "41019",
+   "41039"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 4,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -22020,10 +22283,14 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "41011"
+   "41011",
+   "41015",
+   "41019",
+   "41039"
   ],
   "embed_url": "https://theworldlink.com/news/south-coast-development-council-celebrates-25-years-of-economic-impact/article_2fa5f08c-4af5-48f3-9d29-cd06ac43cb40.html",
-  "ai_link": "https://f466562d8f354e9da68826c9766def08.elf.site"
+  "ai_link": "https://f466562d8f354e9da68826c9766def08.elf.site",
+  "territory_source": "https://chambercoquille.org/pages/members/south-coast-development-council"
  },
  {
   "objectid": "4322",
@@ -22069,10 +22336,54 @@
   "home_county_fips": "21199",
   "home_county_name": "Pulaski County",
   "territory_fips": [
-   "21199"
+   "21001",
+   "21011",
+   "21013",
+   "21019",
+   "21025",
+   "21043",
+   "21045",
+   "21051",
+   "21053",
+   "21057",
+   "21063",
+   "21065",
+   "21071",
+   "21079",
+   "21087",
+   "21095",
+   "21109",
+   "21113",
+   "21115",
+   "21119",
+   "21121",
+   "21125",
+   "21127",
+   "21129",
+   "21131",
+   "21133",
+   "21137",
+   "21147",
+   "21153",
+   "21159",
+   "21165",
+   "21169",
+   "21171",
+   "21175",
+   "21189",
+   "21193",
+   "21195",
+   "21199",
+   "21203",
+   "21205",
+   "21207",
+   "21217",
+   "21231",
+   "21235",
+   "21237"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 45,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -22080,10 +22391,55 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "21199"
+   "21001",
+   "21011",
+   "21013",
+   "21019",
+   "21025",
+   "21043",
+   "21045",
+   "21051",
+   "21053",
+   "21057",
+   "21063",
+   "21065",
+   "21071",
+   "21079",
+   "21087",
+   "21095",
+   "21109",
+   "21113",
+   "21115",
+   "21119",
+   "21121",
+   "21125",
+   "21127",
+   "21129",
+   "21131",
+   "21133",
+   "21137",
+   "21147",
+   "21153",
+   "21159",
+   "21165",
+   "21169",
+   "21171",
+   "21175",
+   "21189",
+   "21193",
+   "21195",
+   "21199",
+   "21203",
+   "21205",
+   "21207",
+   "21217",
+   "21231",
+   "21235",
+   "21237"
   ],
   "embed_url": "https://skedcorp.com/",
-  "ai_link": "https://bcede68e345645f9b3d581a533537ee1.elf.site"
+  "ai_link": "https://bcede68e345645f9b3d581a533537ee1.elf.site",
+  "territory_source": "https://skedcorp.com/about/"
  },
  {
   "objectid": "4901",
@@ -22097,10 +22453,13 @@
   "home_county_fips": "34011",
   "home_county_name": "Cumberland County",
   "territory_fips": [
-   "34011"
+   "34001",
+   "34009",
+   "34011",
+   "34033"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 4,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -22108,10 +22467,14 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "34011"
+   "34001",
+   "34009",
+   "34011",
+   "34033"
   ],
   "embed_url": "https://sjedd.com/",
-  "ai_link": "https://0116024ee9854c948c20e40373c09382.elf.site"
+  "ai_link": "https://0116024ee9854c948c20e40373c09382.elf.site",
+  "territory_source": "https://sjedd.com/"
  },
  {
   "objectid": "4902",
@@ -22190,10 +22553,13 @@
   "home_county_fips": "53003",
   "home_county_name": "Asotin County",
   "territory_fips": [
-   "53003"
+   "53003",
+   "53013",
+   "53023",
+   "53075"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 4,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -22201,10 +22567,14 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "53003"
+   "53003",
+   "53013",
+   "53023",
+   "53075"
   ],
   "embed_url": "https://seweda.org/",
-  "ai_link": "https://b6c466297d0547e081cd46a9b8d1aae9.elf.site"
+  "ai_link": "https://b6c466297d0547e081cd46a9b8d1aae9.elf.site",
+  "territory_source": "https://seweda.org/"
  },
  {
   "objectid": "4833",
@@ -22376,10 +22746,20 @@
   "home_county_fips": "53063",
   "home_county_name": "Spokane County",
   "territory_fips": [
-   "53063"
+   "53001",
+   "53003",
+   "53017",
+   "53019",
+   "53023",
+   "53043",
+   "53047",
+   "53051",
+   "53063",
+   "53065",
+   "53075"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 11,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -22387,10 +22767,21 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "53063"
+   "53001",
+   "53003",
+   "53017",
+   "53019",
+   "53023",
+   "53043",
+   "53047",
+   "53051",
+   "53063",
+   "53065",
+   "53075"
   ],
   "embed_url": "https://greaterspokane.org/blog/",
-  "ai_link": "https://af01d27095f74643b66d300f7c9cb0c8.elf.site"
+  "ai_link": "https://af01d27095f74643b66d300f7c9cb0c8.elf.site",
+  "territory_source": "https://washingtonapex.org/about-apex/locations/"
  },
  {
   "objectid": "4548",
@@ -22552,10 +22943,17 @@
   "home_county_fips": "29510",
   "home_county_name": "St. Louis city",
   "territory_fips": [
+   "29071",
+   "29099",
+   "29113",
+   "29183",
+   "29187",
+   "29189",
+   "29219",
    "29510"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 8,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -22563,10 +22961,18 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
+   "29071",
+   "29099",
+   "29113",
+   "29183",
+   "29187",
+   "29189",
+   "29219",
    "29510"
   ],
   "embed_url": "https://www.thefreightway.com/",
-  "ai_link": "https://01644655906c4176b2722b8687c1bf2f.elf.site"
+  "ai_link": "https://01644655906c4176b2722b8687c1bf2f.elf.site",
+  "territory_source": "https://www.fhwa.dot.gov/freighteconomy/stlouis.cfm"
  },
  {
   "objectid": "4861",
@@ -24933,7 +25339,7 @@
    "17109"
   ],
   "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -24944,7 +25350,8 @@
    "17109"
   ],
   "embed_url": "https://wieda.com/",
-  "ai_link": "https://e806af1f5d2241f29f321e3aa198fc91.elf.site"
+  "ai_link": "https://e806af1f5d2241f29f321e3aa198fc91.elf.site",
+  "territory_source": ""
  },
  {
   "objectid": "4828",
@@ -24958,10 +25365,12 @@
   "home_county_fips": "24001",
   "home_county_name": "Allegany County",
   "territory_fips": [
-   "24001"
+   "24001",
+   "24023",
+   "24043"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 3,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -24969,10 +25378,13 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "24001"
+   "24001",
+   "24023",
+   "24043"
   ],
   "embed_url": "https://www.tccwmd.org/",
-  "ai_link": "https://7762d67903dc47ae8daaa70a868d9b42.elf.site"
+  "ai_link": "https://7762d67903dc47ae8daaa70a868d9b42.elf.site",
+  "territory_source": "https://www.tccwmd.org/about/"
  },
  {
   "objectid": "4824",
@@ -24986,10 +25398,13 @@
   "home_county_fips": "25013",
   "home_county_name": "Hampden County",
   "territory_fips": [
-   "25013"
+   "25003",
+   "25011",
+   "25013",
+   "25015"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 4,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -24997,10 +25412,14 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "25013"
+   "25003",
+   "25011",
+   "25013",
+   "25015"
   ],
   "embed_url": "https://www.westernmassedc.com/",
-  "ai_link": "https://738f2ae6f96c44c99c4e03583f5c20e2.elf.site"
+  "ai_link": "https://738f2ae6f96c44c99c4e03583f5c20e2.elf.site",
+  "territory_source": "https://www.westernmassedc.com/western-massachusetts-regional-intelligence-report-2026/"
  },
  {
   "objectid": "4930",
