@@ -1930,7 +1930,7 @@
  {
   "objectid": "4590",
   "organization": "Asheville Area Chamber of Commerce",
-  "category": "Local Development Agency",
+  "category": "Chamber of Commerce",
   "city": "Asheville",
   "state": "NC",
   "country": "US",
@@ -11538,7 +11538,7 @@
  {
   "objectid": "4941",
   "organization": "Greater Memphis Chamber",
-  "category": "Regional Development Agency",
+  "category": "Chamber of Commerce",
   "city": "Memphis",
   "state": "TN",
   "country": "US",
@@ -11550,11 +11550,9 @@
    "47157"
   ],
   "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
-  "resolution_status": "partial",
-  "flags": [
-   "multi_county_territory_unenumerated"
-  ],
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
@@ -16974,7 +16972,7 @@
  {
   "objectid": "4755",
   "organization": "Manatee Chamber of Commerce",
-  "category": "Local Development Agency",
+  "category": "Chamber of Commerce",
   "city": "Bradenton",
   "state": "FL",
   "country": "US",
@@ -17000,7 +16998,7 @@
  {
   "objectid": "4811",
   "organization": "Manhattan Area Chamber of Commerce",
-  "category": "Regional Development Agency",
+  "category": "Chamber of Commerce",
   "city": "Manhattan",
   "state": "KS",
   "country": "US",
@@ -17012,11 +17010,9 @@
    "20161"
   ],
   "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
-  "resolution_status": "partial",
-  "flags": [
-   "multi_county_territory_unenumerated"
-  ],
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
@@ -17465,8 +17461,8 @@
  },
  {
   "objectid": "4933",
-  "organization": "Miabel, Ville de",
-  "category": "Local Development Agency",
+  "organization": "Mirabel, Ville de",
+  "category": "Chamber of Commerce",
   "city": "Mirabel",
   "state": "QC",
   "country": "Canada",
@@ -19535,7 +19531,7 @@
  {
   "objectid": "4815",
   "organization": "Oldham Chamber & Economic Development",
-  "category": "Local Development Agency",
+  "category": "Chamber of Commerce",
   "city": "La Grange",
   "state": "KY",
   "country": "US",
