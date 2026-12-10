@@ -4551,10 +4551,19 @@
   "home_county_fips": "48201",
   "home_county_name": "Harris County",
   "territory_fips": [
-   "48201"
+   "48015",
+   "48039",
+   "48071",
+   "48157",
+   "48167",
+   "48201",
+   "48321",
+   "48339",
+   "48473",
+   "48481"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 10,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -4562,10 +4571,20 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "48201"
+   "48015",
+   "48039",
+   "48071",
+   "48157",
+   "48167",
+   "48201",
+   "48321",
+   "48339",
+   "48473",
+   "48481"
   ],
   "embed_url": "https://www.centerpointenergy.com/en-us/for-business/economic-development",
-  "ai_link": "https://f3ff6833eaac409b86c7da0c624e30fd.elf.site"
+  "ai_link": "https://f3ff6833eaac409b86c7da0c624e30fd.elf.site",
+  "territory_source": "https://poweroutage.us/area/utility/312"
  },
  {
   "objectid": "103",
@@ -7760,10 +7779,37 @@
   "home_county_fips": "12095",
   "home_county_name": "Orange County",
   "territory_fips": [
-   "12095"
+   "12001",
+   "12017",
+   "12023",
+   "12029",
+   "12037",
+   "12039",
+   "12041",
+   "12047",
+   "12049",
+   "12053",
+   "12055",
+   "12065",
+   "12067",
+   "12069",
+   "12075",
+   "12079",
+   "12083",
+   "12095",
+   "12097",
+   "12101",
+   "12103",
+   "12105",
+   "12117",
+   "12119",
+   "12121",
+   "12123",
+   "12127",
+   "12129"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 28,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -7771,10 +7817,38 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "12095"
+   "12001",
+   "12017",
+   "12023",
+   "12029",
+   "12037",
+   "12039",
+   "12041",
+   "12047",
+   "12049",
+   "12053",
+   "12055",
+   "12065",
+   "12067",
+   "12069",
+   "12075",
+   "12079",
+   "12083",
+   "12095",
+   "12097",
+   "12101",
+   "12103",
+   "12105",
+   "12117",
+   "12119",
+   "12121",
+   "12123",
+   "12127",
+   "12129"
   ],
   "embed_url": "https://www.duke-energy.com/partner%20with%20us/economic%20development/florida",
-  "ai_link": "https://b7fef809a67848f294449c6b15f8164a.elf.site"
+  "ai_link": "https://b7fef809a67848f294449c6b15f8164a.elf.site",
+  "territory_source": "https://steagall.net/power/duke-energy"
  },
  {
   "objectid": "4846",
@@ -8010,7 +8084,10 @@
    "1307",
    "1308"
   ],
-  "territory_source": "https://ede.nbse.ca/about/"
+  "territory_source": "https://ede.nbse.ca/about/",
+  "home_csduid": null,
+  "home_cduid": "1307",
+  "home_cd_name": "Westmorland"
  },
  {
   "objectid": "4456",
@@ -14330,7 +14407,10 @@
   "territory_cd_uids": [
    "3553"
   ],
-  "territory_source": "https://investsudbury.ca/"
+  "territory_source": "https://investsudbury.ca/",
+  "home_csduid": null,
+  "home_cduid": "3553",
+  "home_cd_name": "Greater Sudbury / Grand Sudbury"
  },
  {
   "objectid": "97",
@@ -16757,7 +16837,10 @@
   "territory_cd_uids": [
    "3511"
   ],
-  "territory_source": "https://lennox-addington.on.ca/about/about-the-county-of-lennox-and-addington/"
+  "territory_source": "https://lennox-addington.on.ca/about/about-the-county-of-lennox-and-addington/",
+  "home_csduid": null,
+  "home_cduid": "3511",
+  "home_cd_name": "Lennox and Addington"
  },
  {
   "objectid": "4810",
