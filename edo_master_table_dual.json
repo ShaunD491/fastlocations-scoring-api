@@ -3043,6 +3043,32 @@
   "ai_link": "https://e294fe6001ba4363b13cf0fd945cf5ee.elf.site"
  },
  {
+  "objectid": "4922",
+  "organization": "Bradford Economic & Community Development",
+  "category": "Local Development Agency",
+  "city": "Bradford",
+  "state": "PA",
+  "country": "US",
+  "latitude": "41.9732529",
+  "longitude": "-78.6213954",
+  "home_county_fips": "42083",
+  "home_county_name": "McKean County",
+  "territory_fips": [
+   "42083"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "42083"
+  ],
+  "embed_url": "https://bradfordpa.org/oecd/",
+  "ai_link": "https://7b194197c6a34118bb640e74ddae6149.elf.site"
+ },
+ {
   "objectid": "4316",
   "organization": "Brampton, City of",
   "category": "Local Development Agency",
@@ -4316,6 +4342,32 @@
   "ai_link": "https://acc33522bfc3450faba165bb625fe61d.elf.site"
  },
  {
+  "objectid": "4625",
+  "organization": "Casa Grande, City of",
+  "category": "Local Development Agency",
+  "city": "Casa Grande",
+  "state": "AZ",
+  "country": "US",
+  "latitude": "32.8799206",
+  "longitude": "-111.7482528",
+  "home_county_fips": "04021",
+  "home_county_name": "Pinal County",
+  "territory_fips": [
+   "04021"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "04021"
+  ],
+  "embed_url": "https://www.casagrandeaz.gov/272/Economic-Development",
+  "ai_link": "https://13bbde11d33a41e4a26eed4ba56dba71.elf.site"
+ },
+ {
   "objectid": "4626",
   "organization": "Cass County Economic Development",
   "category": "Local Development Agency",
@@ -4486,6 +4538,34 @@
   "embed_url": "https://www.centergy.net/",
   "ai_link": "https://00fdaf655018474c82abeffeaf9b4557.elf.site",
   "territory_source": "https://wmep.org/event-organizer/centergy/"
+ },
+ {
+  "objectid": "4631",
+  "organization": "CenterPoint Energy",
+  "category": "Utility",
+  "city": "Houston",
+  "state": "TX",
+  "country": "US",
+  "latitude": "29.7573831",
+  "longitude": "-95.3680806",
+  "home_county_fips": "48201",
+  "home_county_name": "Harris County",
+  "territory_fips": [
+   "48201"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county_only_INCOMPLETE",
+  "resolution_status": "partial",
+  "flags": [
+   "multi_county_territory_unenumerated"
+  ],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "48201"
+  ],
+  "embed_url": "https://www.centerpointenergy.com/en-us/for-business/economic-development",
+  "ai_link": "https://f3ff6833eaac409b86c7da0c624e30fd.elf.site"
  },
  {
   "objectid": "103",
@@ -5335,6 +5415,32 @@
   "ai_link": "https://54ffe5a6425d4d53935131c7a901a64c.elf.site"
  },
  {
+  "objectid": "4776",
+  "organization": "Chicago, City of",
+  "category": "Local Development Agency",
+  "city": "Chicago",
+  "state": "IL",
+  "country": "US",
+  "latitude": "41.8838228",
+  "longitude": "-87.6320778",
+  "home_county_fips": "17031",
+  "home_county_name": "Cook County",
+  "territory_fips": [
+   "17031"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "17031"
+  ],
+  "embed_url": "https://www.worldbusinesschicago.com/",
+  "ai_link": "https://93e549b67a3048a2aa6b6deb9667a941.elf.site"
+ },
+ {
   "objectid": "4642",
   "organization": "Chippewa County EDC",
   "category": "Local Development Agency",
@@ -5494,6 +5600,32 @@
   ],
   "embed_url": "https://www.choosecincy.com/",
   "ai_link": "https://a5dab3d8fbcc4c39b25106411dc79c4c.elf.site"
+ },
+ {
+  "objectid": "4638",
+  "organization": "Citrus County Economic Development Council",
+  "category": "Local Development Agency",
+  "city": "Crystal River",
+  "state": "FL",
+  "country": "US",
+  "latitude": "28.8945427",
+  "longitude": "-82.5852828",
+  "home_county_fips": "12017",
+  "home_county_name": "Citrus County",
+  "territory_fips": [
+   "12017"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "12017"
+  ],
+  "embed_url": "https://www.citruscounty.gov/departments/economic_development.php",
+  "ai_link": "https://d9998031b28847d4990d611a7c1666e0.elf.site"
  },
  {
   "objectid": "4483",
@@ -7615,6 +7747,34 @@
   ],
   "embed_url": "http://dublinohiousa.gov/economic-development/",
   "ai_link": "https://3981377666a647ff956f80dab7ff747e.elf.site"
+ },
+ {
+  "objectid": "4749",
+  "organization": "Duke Energy",
+  "category": "Utility",
+  "city": "Winter Garden",
+  "state": "FL",
+  "country": "US",
+  "latitude": "28.5764398",
+  "longitude": "-81.5618773",
+  "home_county_fips": "12095",
+  "home_county_name": "Orange County",
+  "territory_fips": [
+   "12095"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county_only_INCOMPLETE",
+  "resolution_status": "partial",
+  "flags": [
+   "multi_county_territory_unenumerated"
+  ],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "12095"
+  ],
+  "embed_url": "https://www.duke-energy.com/partner%20with%20us/economic%20development/florida",
+  "ai_link": "https://b7fef809a67848f294449c6b15f8164a.elf.site"
  },
  {
   "objectid": "4846",
@@ -17055,6 +17215,32 @@
   "ai_link": "https://9d23bf15e5f44681a1ff13c7bcc2e4d2.elf.site"
  },
  {
+  "objectid": "4858",
+  "organization": "Macon County Economic Development",
+  "category": "Local Development Agency",
+  "city": "Macon",
+  "state": "MO",
+  "country": "US",
+  "latitude": "39.737594",
+  "longitude": "-92.4729042",
+  "home_county_fips": "29121",
+  "home_county_name": "Macon County",
+  "territory_fips": [
+   "29121"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "29121"
+  ],
+  "embed_url": "https://maconcounty.org/",
+  "ai_link": "https://281bd0be848d4062a132f4b746c6d50b.elf.site"
+ },
+ {
   "objectid": "109",
   "organization": "Maine & Co.",
   "category": "State Agency",
@@ -20836,6 +21022,37 @@
   "territory_source": "https://www.powersouth.com/economic-development/"
  },
  {
+  "objectid": "4938",
+  "organization": "Prince Albert, City of",
+  "category": "Local Development Agency",
+  "city": "Prince Albert",
+  "state": "SK",
+  "country": "Canada",
+  "latitude": "53.2033843",
+  "longitude": "-105.7528686",
+  "home_county_fips": null,
+  "home_county_name": null,
+  "territory_fips": [],
+  "territory_county_count": 1,
+  "territory_basis": "home_cd",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "CA_CSD",
+  "geoid_type": "census_division_uid",
+  "province": "SK",
+  "territory_geoids": [
+   "4715"
+  ],
+  "home_csduid": null,
+  "home_cduid": "4715",
+  "home_cd_name": "Division No. 15",
+  "embed_url": "https://www.citypa.ca/",
+  "ai_link": "https://907453f7a19c44788328fdb9dc4f6797.elf.site",
+  "territory_cd_uids": [
+   "4715"
+  ]
+ },
+ {
   "objectid": "4544",
   "organization": "Prince George Economic Development Department",
   "category": "Local Development Agency",
@@ -21618,6 +21835,32 @@
   "ai_link": "https://79b71d27eb844860a603c244026c0243.elf.site"
  },
  {
+  "objectid": "4724",
+  "organization": "Santee, City of",
+  "category": "Local Development Agency",
+  "city": "Santee",
+  "state": "CA",
+  "country": "US",
+  "latitude": "32.8705949",
+  "longitude": "-116.9707658",
+  "home_county_fips": "06073",
+  "home_county_name": "San Diego County",
+  "territory_fips": [
+   "06073"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "06073"
+  ],
+  "embed_url": "https://www.cityofsanteeca.gov/",
+  "ai_link": "https://ace06d033d244d349a59e5a55fb5f6b3.elf.site"
+ },
+ {
   "objectid": "4759",
   "organization": "Sarasota County, Economic Development Corp. of",
   "category": "Local Development Agency",
@@ -21871,6 +22114,32 @@
   "ai_link": "https://fd18af06772c4b38a34365cef580b46a.elf.site",
   "territory_note": "marketing arm of the SC electric co-ops - not an EIA utility",
   "territory_source": "https://www.broadriverelectric.com/economic-development/sc-power-team/"
+ },
+ {
+  "objectid": "4944",
+  "organization": "Scott County Chamber of Commerce and Industrial Development Board",
+  "category": "Local Development Agency",
+  "city": "Helenwood",
+  "state": "TN",
+  "country": "US",
+  "latitude": "36.4200788",
+  "longitude": "-84.5382317",
+  "home_county_fips": "47151",
+  "home_county_name": "Scott County",
+  "territory_fips": [
+   "47151"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "47151"
+  ],
+  "embed_url": "https://www.scottcountychamber.com/",
+  "ai_link": "https://db33a2db8e11423c851c7c6a0d9daabf.elf.site"
  },
  {
   "objectid": "4802",
@@ -23539,6 +23808,32 @@
   ]
  },
  {
+  "objectid": "4803",
+  "organization": "Terre Haute Area Economic Development Corp.",
+  "category": "Local Development Agency",
+  "city": "Terre Haute",
+  "state": "IN",
+  "country": "US",
+  "latitude": "39.4666483",
+  "longitude": "-87.4088298",
+  "home_county_fips": "18167",
+  "home_county_name": "Vigo County",
+  "territory_fips": [
+   "18167"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "18167"
+  ],
+  "embed_url": "https://terrehauteedc.com/",
+  "ai_link": "https://e57a84a8cacc4a86a9fe0cdc3d89588d.elf.site"
+ },
+ {
   "objectid": "77",
   "organization": "Texas Economic Development Corp.",
   "category": "State Agency",
@@ -24305,6 +24600,32 @@
   ],
   "embed_url": "https://ucda.info/",
   "ai_link": "https://55fe13ea1d034332b9fca2a2cda7d2e5.elf.site"
+ },
+ {
+  "objectid": "4934",
+  "organization": "Union County Development Board",
+  "category": "Local Development Agency",
+  "city": "Union",
+  "state": "SC",
+  "country": "US",
+  "latitude": "34.7145093",
+  "longitude": "-81.62471",
+  "home_county_fips": "45087",
+  "home_county_name": "Union County",
+  "territory_fips": [
+   "45087"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "45087"
+  ],
+  "embed_url": "https://uniondevelopmentboard.com/",
+  "ai_link": "https://4be3892ca5c245818cf093ab45d08cc9.elf.site"
  },
  {
   "objectid": "4737",

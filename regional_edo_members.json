@@ -502,6 +502,308 @@
       "counties": {
         "TX": ["El Paso County"]
       }
+    },
+    "4664": {
+      "org": "3CORE",
+      "source": "https://www.guidestar.org/profile/68-0065873",
+      "counties": {
+        "CA": ["Butte County", "Glenn County", "Tehama County"]
+      }
+    },
+    "4821": {
+      "org": "495/MetroWest Corridor Partnership, Inc",
+      "source": "https://www.495partnership.org/service-area",
+      "counties": {
+        "MA": ["Bristol County", "Middlesex County", "Norfolk County", "Worcester County"]
+      }
+    },
+    "4592": {
+      "org": "Baltimore, Economic Alliance of Greater",
+      "source": "https://gbc.org/about-us/our-history/",
+      "counties": {
+        "MD": ["Baltimore city", "Anne Arundel County", "Baltimore County", "Carroll County", "Harford County", "Howard County"]
+      }
+    },
+    "4699": {
+      "org": "Bay Area Council",
+      "source": "https://www.bayareacouncil.org/economy/regional-population-growth-grinds-to-a-halt/",
+      "counties": {
+        "CA": ["Alameda County", "Contra Costa County", "Marin County", "Napa County", "San Francisco County", "San Mateo County", "Santa Clara County", "Solano County", "Sonoma County"]
+      }
+    },
+    "4673": {
+      "org": "C3 of Northwest Alabama Economic Development Alliance",
+      "source": "https://myjrpaper.com/node/4571",
+      "counties": {
+        "AL": ["Fayette County", "Lamar County", "Marion County"]
+      }
+    },
+    "4616": {
+      "org": "California Central Valley EDC",
+      "source": "https://centralcalifornia.org/about-us/investors/",
+      "counties": {
+        "CA": ["Kern County", "Tulare County", "Kings County", "Fresno County", "Madera County", "Merced County"]
+      }
+    },
+    "4622": {
+      "org": "Carolinas Gateway Partnership",
+      "source": "https://econdev.org/about/",
+      "counties": {
+        "NC": ["Edgecombe County"]
+      }
+    },
+    "4634": {
+      "org": "Central Maine Growth Council",
+      "source": "https://mainestateauthority.com/maine-regional-planning-commissions/",
+      "counties": {
+        "ME": ["Kennebec County", "Somerset County"]
+      }
+    },
+    "4729": {
+      "org": "Colorado Springs Utilities",
+      "source": "https://findenergy.com/providers/colorado-springs-utilities/",
+      "counties": {
+        "CO": ["El Paso County", "Teller County"]
+      }
+    },
+    "4652": {
+      "org": "Cultivation Corridor",
+      "source": "https://www.capitalcrossroadsvision.com/2014/04/cultivation-corridor/",
+      "counties": {
+        "IA": ["Story County", "Polk County", "Warren County", "Madison County", "Poweshiek County"]
+      }
+    },
+    "4845": {
+      "org": "Dakota Electric Association",
+      "source": "https://www.dakotaelectric.com/about-us/service-area-map/",
+      "counties": {
+        "MN": ["Dakota County", "Goodhue County", "Scott County", "Rice County"]
+      }
+    },
+    "4763": {
+      "org": "Dalton Utilities",
+      "source": "https://www.dutil.com/about-us",
+      "counties": {
+        "GA": ["Whitfield County", "Murray County", "Gordon County", "Catoosa County", "Floyd County"]
+      }
+    },
+    "4887": {
+      "org": "Dawson Public Power District",
+      "source": "https://www.centralnebraskatoday.com/2025/06/10/dawson-ppd-board-reviews-financial-audit-approves-key-infrastructure-upgrades/",
+      "counties": {
+        "NE": ["Dawson County", "Buffalo County", "Gosper County", "Lincoln County", "Custer County", "Sherman County", "Frontier County"]
+      }
+    },
+    "4865": {
+      "org": "Delta Council",
+      "source": "https://www.deltacouncil.org/board-of-directors1.html",
+      "counties": {
+        "MS": ["Bolivar County", "Carroll County", "Coahoma County", "DeSoto County", "Grenada County", "Holmes County", "Humphreys County", "Issaquena County", "Leflore County", "Panola County", "Quitman County", "Sharkey County", "Sunflower County", "Tallahatchie County", "Tate County", "Tunica County", "Warren County", "Washington County", "Yazoo County"]
+      }
+    },
+    "4576": {
+      "org": "Dominion Energy",
+      "source": "https://onepublicgrid.com/utilities/dominion-energy-virginia",
+      "counties": {
+        "VA": ["Alexandria city", "Chesapeake city", "Hampton city", "Newport News city", "Norfolk city", "Portsmouth city", "Richmond city", "Suffolk city"]
+      }
+    },
+    "4701": {
+      "org": "East Bay Economic Development Alliance",
+      "source": "https://chancellor.berkeley.edu/gcr/local-community/partnerships",
+      "counties": {
+        "CA": ["Alameda County", "Contra Costa County"]
+      }
+    },
+    "4687": {
+      "org": "East Valley Partnership",
+      "source": "https://phxeastvalley.com/",
+      "counties": {
+        "AZ": ["Maricopa County", "Pinal County"]
+      }
+    },
+    "4765": {
+      "org": "ECG: Electric Cities of Georgia",
+      "source": "https://ecoga.org/about-us/member-map/",
+      "counties": {
+        "GA": ["Fulton County"]
+      }
+    },
+    "4792": {
+      "org": "Economic Development Coalition of Southwest Indiana",
+      "source": "https://www.convergentnonprofit.com/case-studies/economic-development-coalition-of-southwest-indiana",
+      "counties": {
+        "IN": ["Gibson County", "Posey County", "Vanderburgh County", "Warrick County"]
+      }
+    },
+    "4750": {
+      "org": "Economic Development Commission of Florida's Space Coast",
+      "source": "https://spacecoastedc.org/about-the-edc/",
+      "counties": {
+        "FL": ["Brevard County"]
+      }
+    },
+    "4682": {
+      "org": "Electric Co-ops of Arkansas",
+      "source": "https://www.aecc.com/find-your-cooperative/",
+      "counties": {
+        "AR": ["Pulaski County"]
+      }
+    },
+    "4862": {
+      "org": "Entergy/Mississippi",
+      "source": "https://www.psc.ms.gov/psc/outagetracker",
+      "counties": {
+        "MS": ["Hinds County"]
+      }
+    },
+    "4881": {
+      "org": "Fargo Moorhead Economic Development Corp., Greater",
+      "source": "https://www.fargond.gov/explore/economic-development-corp",
+      "counties": {
+        "ND": ["Cass County"],
+        "MN": ["Clay County"]
+      }
+    },
+    "4751": {
+      "org": "Florida's Great Northwest",
+      "source": "https://www.floridasgreatnorthwest.com/county/",
+      "counties": {
+        "FL": ["Bay County", "Calhoun County", "Escambia County", "Franklin County", "Gulf County", "Holmes County", "Jackson County", "Liberty County", "Okaloosa County", "Santa Rosa County", "Walton County", "Washington County", "Wakulla County"]
+      }
+    },
+    "4941": {
+      "org": "Greater Memphis Chamber",
+      "source": "https://bettertennessee.com/partners/greater-memphis-chamber/",
+      "counties": {
+        "TN": ["Shelby County"]
+      }
+    },
+    "4806": {
+      "org": "Greater Wichita Partnership",
+      "source": "https://greaterwichitapartnership.org/why-greater-wichita/region-overview",
+      "counties": {
+        "KS": ["Butler County", "Cowley County", "Harper County", "Harvey County", "Kingman County", "Marion County", "McPherson County", "Reno County", "Sedgwick County", "Sumner County"]
+      }
+    },
+    "4839": {
+      "org": "Keweenaw Economic Development Alliance",
+      "source": "https://www.mtu.edu/industry/corporate-resources/development/",
+      "counties": {
+        "MI": ["Baraga County", "Houghton County", "Keweenaw County"]
+      }
+    },
+    "4811": {
+      "org": "Manhattan Area Chamber of Commerce",
+      "source": "https://madeformanhattan.org/new_to_manhattan/economic-development/",
+      "counties": {
+        "KS": ["Riley County", "Pottawatomie County", "Geary County"]
+      }
+    },
+    "4740": {
+      "org": "MetroHartford Alliance",
+      "source": "https://www.metrohartford.com/",
+      "counties": {
+        "CT": ["Capitol Planning Region", "Middlesex", "Tolland"]
+      }
+    },
+    "4774": {
+      "org": "MidAmerican Energy",
+      "source": "",
+      "counties": {
+        "IA": ["Polk County"]
+      }
+    },
+    "4951": {
+      "org": "Momentum West",
+      "source": "https://www.momentumwest.org/",
+      "counties": {
+        "WI": ["Barron County", "Chippewa County", "Clark County", "Dunn County", "Eau Claire County", "Pepin County", "Pierce County", "Polk County", "Rusk County", "St. Croix County"]
+      }
+    },
+    "4785": {
+      "org": "NW Illinois Economic Development",
+      "source": "https://www.nwiled.org/about.php",
+      "counties": {
+        "IL": ["Jo Daviess County", "Carroll County", "Whiteside County"]
+      }
+    },
+    "4800": {
+      "org": "One Southern Indiana",
+      "source": "https://www.liveinlou.com/blog/one-southern-indiana/",
+      "counties": {
+        "IN": ["Clark County", "Floyd County"]
+      }
+    },
+    "4694": {
+      "org": "Phoenix Economic Council, Greater",
+      "source": "https://www.gpec.org/about-us/",
+      "counties": {
+        "AZ": ["Maricopa County", "Pinal County"]
+      }
+    },
+    "4916": {
+      "org": "South Coast Development Council, Inc.",
+      "source": "https://chambercoquille.org/pages/members/south-coast-development-council",
+      "counties": {
+        "OR": ["Coos County", "Curry County", "Douglas County", "Lane County"]
+      }
+    },
+    "4817": {
+      "org": "South East Kentucky EDC",
+      "source": "https://skedcorp.com/about/",
+      "counties": {
+        "KY": ["Adair County", "Bath County", "Bell County", "Boyd County", "Breathitt County", "Carter County", "Casey County", "Clay County", "Clinton County", "Cumberland County", "Elliott County", "Estill County", "Floyd County", "Garrard County", "Green County", "Harlan County", "Jackson County", "Jessamine County", "Johnson County", "Knott County", "Knox County", "Laurel County", "Lawrence County", "Lee County", "Leslie County", "Letcher County", "Lincoln County", "Magoffin County", "Martin County", "McCreary County", "Menifee County", "Metcalfe County", "Monroe County", "Morgan County", "Owsley County", "Perry County", "Pike County", "Pulaski County", "Rockcastle County", "Rowan County", "Russell County", "Taylor County", "Wayne County", "Whitley County", "Wolfe County"]
+      }
+    },
+    "4901": {
+      "org": "South Jersey Economic Development District",
+      "source": "https://sjedd.com/",
+      "counties": {
+        "NJ": ["Atlantic County", "Cape May County", "Cumberland County", "Salem County"]
+      }
+    },
+    "4955": {
+      "org": "SouthEast Washington Economic Development Association",
+      "source": "https://seweda.org/",
+      "counties": {
+        "WA": ["Asotin County", "Columbia County", "Garfield County", "Whitman County"]
+      }
+    },
+    "4954": {
+      "org": "Spokane Incorporated, Greater",
+      "source": "https://washingtonapex.org/about-apex/locations/",
+      "counties": {
+        "WA": ["Spokane County", "Adams County", "Asotin County", "Douglas County", "Ferry County", "Garfield County", "Lincoln County", "Okanogan County", "Pend Oreille County", "Stevens County", "Whitman County"]
+      }
+    },
+    "4571": {
+      "org": "St. Louis Regional Freightway",
+      "source": "https://www.fhwa.dot.gov/freighteconomy/stlouis.cfm",
+      "counties": {
+        "MO": ["St. Louis city", "St. Louis County", "Franklin County", "Jefferson County", "Lincoln County", "St. Charles County", "St. Francois County", "Warren County"]
+      }
+    },
+    "4790": {
+      "org": "Western Illinois Economic Development Partnership",
+      "source": "",
+      "counties": {
+        "IL": ["McDonough County"]
+      }
+    },
+    "4828": {
+      "org": "Western Maryland, Tri-County Council for",
+      "source": "https://www.tccwmd.org/about/",
+      "counties": {
+        "MD": ["Allegany County", "Garrett County", "Washington County"]
+      }
+    },
+    "4824": {
+      "org": "Western Massachusetts, Economic Development Council of",
+      "source": "https://www.westernmassedc.com/western-massachusetts-regional-intelligence-report-2026/",
+      "counties": {
+        "MA": ["Berkshire County", "Franklin County", "Hampshire County", "Hampden County"]
+      }
     }
   }
 }
