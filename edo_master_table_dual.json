@@ -16895,6 +16895,32 @@
   "ai_link": "https://d3c6ce742865420797b6dc4977eb41a3.elf.site"
  },
  {
+  "objectid": "4818",
+  "organization": "Livingston Economic Development Council",
+  "category": "Local Development Agency",
+  "city": "Walker",
+  "state": "LA",
+  "country": "US",
+  "latitude": "30.4906048",
+  "longitude": "-90.8791239",
+  "home_county_fips": "22063",
+  "home_county_name": "Livingston Parish",
+  "territory_fips": [
+   "22063"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "22063"
+  ],
+  "embed_url": "https://ledc.net/",
+  "ai_link": "https://8647bbb3ec0943148cb014200674308d.elf.site"
+ },
+ {
   "objectid": "4735",
   "organization": "Logan County Economic Development Corp.",
   "category": "Local Development Agency",
