@@ -9,11 +9,12 @@ Eleven weighted dimensions (percentile-ranked within the candidate set, then wei
   workforce      US: unemployment, staffability, prime-age share, skill supply, blended with the county
                  DAI score at a fixed share (DAI_WORKFORCE_SHARE) ; CA: unemployment + staffability
   demographics   US: education (2x), growth, participation ; CA: bachelor share, growth, participation
-  infrastructure US: ASCE state grade ; CA: CMA = high, mid elsewhere
+  infrastructure US: ASCE state grade + local generation + distance to a 115 kV+ substation ;
+                 CA: CMA = high, mid elsewhere + StatCan ODI assets + substation distance
   logistics      US: airports + ports + commute ; CA: airport/port/grid counts
   incentives     value tier (2x) + type diversity + priority match (state/province-keyed)
   real_estate    US: property-tax rate ; CA: median dwelling value
-  cost           US: median income + wealth index ; CA: median income
+  cost           US: median income + wealth index + industrial electricity price ; CA: median income
   safety         US: crime rate ; CA: StatCan Crime Severity Index
   market_size    regional catchment population (US and CA)
   livability     US: County Health Rankings outcomes ; CA: Numbeo most-livable cities (ranked CDs only)
@@ -185,6 +186,13 @@ try:                                               # StatCan Open Database of In
             CA_FEAT[_cid]["ca_assets"]=_i
 except FileNotFoundError:
     pass
+try:                                               # Energy Availability page data (build_county_energy.py)
+    _ENG=_load("county_energy.json")               # fips / cduid -> {ind_ckwh, hv_km, hv_name, hv_kv, capacity[], edo_mw}
+    for _k,_e in _ENG.items():
+        _t=FEAT.get(_k) or CA_FEAT.get(_k)
+        if _t is not None and isinstance(_e,dict): _t["energy"]=_e
+except FileNotFoundError:
+    pass
 ALLFEAT={**FEAT,**CA_FEAT}
 
 MASTER={r["objectid"]:r for r in _load("edo_master_table_dual.json")}
@@ -335,6 +343,10 @@ HAZARD_MAX_RISK=90.0    # infrastructure.hazard="required" excludes counties wit
 # apply a DIRECT penalty of up to this many points, scaled by the county's national hazard-exposure
 # percentile, so "prefer lower-hazard areas" visibly re-ranks (same reasoning as the property bonus).
 HAZARD_PENALTY=15.0
+# EDO-VERIFIED POWER: a county where the local EDO has confirmed (and FastLocations has reviewed) a site or
+# substation with at least the project's power demand available gets this headroom bonus, like the
+# property bonus. Not a screen: almost no county publishes spare MW, and silence is not a shortage.
+POWER_BONUS=5.0
 WATER_PENALTY=12.0      # same reasoning for infrastructure.drought="preferred" (was a ~0.2pt nudge)
 PRIORITY_DECAY=0.6      # incentive priority ranking: weight of each pick = 0.6^position (1, .6, .36, .22)
 # Depth at which a jurisdiction counts as fully serving one incentive type. Was 3,
@@ -945,6 +957,8 @@ def m_infrastructure(f,crit):
         if ci.get("drought"):                      # opt-in water-supply security (curated CD groundwater/capacity stress; higher=safer)
             ws=f.get("water_stress")
             out["water_security"]=100.0 if not ws else max(0.0,100.0-ws*33.3)
+        hv=(f.get("energy") or {}).get("hv_km")
+        if hv is not None: out["grid_access"]=-hv  # closer 115 kV+ substation = cheaper, quicker large service
         return out or None
     # US: blend the ASCE STATE grade with LOCAL power-generation capacity (plants >=100MW within
     # ~60mi) so infrastructure is county-specific, not just a flat state value. If the project
@@ -968,6 +982,8 @@ def m_infrastructure(f,crit):
         out["hazard_resilience"]=100.0-f["nri_risk"]
     bb=broadband(f)                                # US only; Canadian CDs simply omit the key
     if bb is not None: out["broadband"]=bb
+    hv=(f.get("energy") or {}).get("hv_km")
+    if hv is not None: out["grid_access"]=-hv      # distance to the nearest 115 kV+ substation (OpenStreetMap)
     return out or None
 
 def target_wage_annual(crit):
@@ -1002,6 +1018,10 @@ def m_cost(f,crit):
     if tgt:
         local=inc if inc is not None else (epw*2.0 if epw is not None else None)
         if local is not None: out["wage_headroom"]=tgt-local
+    # Industrial electricity price (EIA-861, lowest-priced utility serving the county; all-in average
+    # revenue per kWh). Its weight follows the project's power intensity (power_weight).
+    pr=(f.get("energy") or {}).get("ind_ckwh")
+    if pr is not None: out["low_power_price"]=-pr
     return out
 
 def m_safety(f,crit):
@@ -1043,6 +1063,20 @@ METRIC_WEIGHTS={"education_attainment":2.0,"incentive_value":2.0,
 # An office project leases or buys built space, so the per-acre raw-land price (a farmland proxy) says
 # little about its cost; the property tax that leases pass through carries its real estate score.
 USE_METRIC_WEIGHTS={"office":{"low_land_cost":0.5}}
+# How much electricity matters to the project: weights low_power_price (cost) and grid_access
+# (infrastructure). From the stated demand when there is one, else from the use type. At 0.5 a typical
+# project barely notices it; a 20 MW plant or a data center makes it the heaviest metric in both.
+POWER_USE_WEIGHT={"data_center":3.0,"manufacturing":1.5,"office":0.25}
+def project_power_mw(crit):
+    v=((crit or {}).get("infrastructure") or {}).get("power_mw")
+    try: v=float(v)
+    except (TypeError,ValueError): return None
+    return v if v>0 else None
+def power_weight(crit):
+    mw=project_power_mw(crit)
+    if mw is not None: return 0.5 if mw<1 else 1.0 if mw<5 else 2.0 if mw<20 else 3.0
+    ut=(crit or {}).get("use_type"); use=ut.get("primary") if isinstance(ut,dict) else None
+    return POWER_USE_WEIGHT.get(use,0.5) if isinstance(use,str) else 0.5
 def _wavg(pairs):   # pairs = list of (percentile_or_None, weight)
     num=den=0.0
     for v,wt in pairs:
@@ -1078,7 +1112,16 @@ def score_dimension(cands,extract,crit,tiered=False):
             pcts[k].update(pct_rank({ff:(raws[ff].get(k) if raws[ff] else None) for ff in members}))
     ut=(crit or {}).get("use_type"); use=ut.get("primary") if isinstance(ut,dict) else None
     mw={**METRIC_WEIGHTS,**(USE_METRIC_WEIGHTS.get(use,{}) if isinstance(use,str) else {})}
+    pw=power_weight(crit); mw["low_power_price"]=pw; mw["grid_access"]=pw
     return {ff:_wavg([(pcts[k].get(ff),mw.get(k,1.0)) for k in keys]) for ff in cands}
+
+def energy_facts(e):
+    """What the match card shows about power; None when the county has no energy data."""
+    if not e: return None
+    keep=("ind_ckwh","ind_utility","price_basis","state_avg_ind_ckwh","hv_km","hv_name","hv_kv","edo_mw")
+    out={k:e.get(k) for k in keep if e.get(k) is not None}
+    if e.get("capacity"): out["capacity"]=e["capacity"][:3]
+    return out or None
 
 def serving_edos(geoid,g):
     rows=[MASTER[i] for i in index_for(g).get(geoid,[]) if i in MASTER]
@@ -1096,7 +1139,7 @@ DIM_PHRASE={"workforce":"labor availability, the ability to staff the headcount,
             "incentives":"the breadth of incentive programs",
             "infrastructure":"infrastructure quality",
             "real_estate":"land purchase price and property-tax burden",
-            "cost":"labor and operating cost",
+            "cost":"labor, operating and electricity cost",
             "safety":"public safety (low crime)",
             "market_size":"market size (regional catchment)",
             "livability":"livability and community health"}
@@ -1127,6 +1170,10 @@ def build_rationale(rank,r,pending):
         out.append("For the roles requested: "+", ".join(bits)+(" (modelled local estimate)." if o.get("modelled") else "."))
     edo=r["serving_edos"][0] if r["serving_edos"] else None
     if edo: out.append(f'A lead here would route to {edo["organization"]} ({edo["category"]}).')
+    en=r.get("energy") or {}
+    ev=[c for c in (en.get("capacity") or []) if c.get("edo_verified")]
+    if ev:
+        c=ev[0]; out.append(f'{c["edo_org"] or "The local EDO"} reports {c["mw"]:g} MW available at {c["name"]}, reviewed by FastLocations.')
     if r.get("has_listed_properties"):
         who=r.get("property_edos") or []
         src=who[0] if who else "its serving EDO"
@@ -1143,6 +1190,7 @@ def build_rationale(rank,r,pending):
     if b.get("preferred_region"): adj.append("a preferred-region bonus")
     if b.get("edo_coverage"): adj.append("a local-EDO coverage bonus")
     if b.get("property_access"): adj.append("a property-availability bonus")
+    if b.get("verified_power"): adj.append("an EDO-verified power-capacity bonus")
     p=bd.get("penalties") or {}
     if p.get("hazard"): adj.append(f'a natural-hazard penalty of {p["hazard"]:.1f} points')
     if p.get("water"): adj.append(f'a water-risk penalty of {p["water"]:.1f} points')
@@ -1273,6 +1321,7 @@ def run(criteria,top=10):
     if wt_pref:
         wt_pct=pct_rank({ff:water_risk(ALLFEAT[ff]) for ff in refset})       # 100 = driest/most stressed
     pref=set(geo.get("preferred_regions") or [])
+    need_mw=project_power_mw(criteria)
     if rtw=="preferred": pref|=RTW_STATES     # right-to-work states get the same +8 preference bonus
     results=[]
     # pass 1: raw weighted totals
@@ -1297,6 +1346,8 @@ def run(criteria,top=10):
         prop_edos=[e for e in edos if e["objectid"] in prop_set]  # serving EDO(s) with live property listings
         # credit the most SPECIFIC property-holding EDO; statewide listings barely move the needle
         prop=round(PROPERTY_BONUS*max((property_scope_factor(e) for e in prop_edos),default=0.0),2)
+        eng=d.get("energy") or {}
+        pwr=POWER_BONUS if (eng.get("edo_mw") is not None and eng["edo_mw"]>=(need_mw or 0)) else 0.0
         rel=None; final=None; damped=None
         if total is not None:
             # Reliability from the county's MARKET (market_pop: its metro's population), not just its
@@ -1309,7 +1360,7 @@ def run(criteria,top=10):
             # Apply preferred + coverage bonuses to the REMAINING headroom, not as flat points, so a
             # near-100 score can't clamp (which would tie the top matches at 100 and hide the real
             # ordering). At typical scores this still adds ~the same points; near the top it tapers.
-            final=round(damped+(100-damped)*min((bonus+cov+prop)/40.0,1.0),2)
+            final=round(damped+(100-damped)*min((bonus+cov+prop+pwr)/40.0,1.0),2)
         # hazard-sensitivity penalty: scaled by the county's national hazard-exposure percentile, so
         # opting in visibly demotes exposed locations instead of nudging them a fraction of a point.
         hz_p=hz_pct.get(f) if hz_pref else None
@@ -1324,6 +1375,7 @@ def run(criteria,top=10):
                         "msa":(MSA_MAP.get(f) if g=="US" else CMA_MAP.get(f)),   # CA shows its CMA the same way US shows MSA
                         "sub_scores":scores,"weighted_total":total,"preferred_bonus":bonus,"coverage_bonus":cov,
                         "property_bonus":prop,"has_listed_properties":bool(prop_edos),
+                        "power_bonus":pwr,"energy":energy_facts(eng),
                         "property_edos":[e["organization"] for e in prop_edos],
                         "hazard_penalty":hz_pen,"hazard_exposure":(ALLFEAT[f].get("nri_risk") if hz_pref else None),
                         "water_penalty":wt_pen,
@@ -1334,7 +1386,7 @@ def run(criteria,top=10):
                         "score_breakdown":{
                             "weighted_total":total,
                             "reliability_damping":(round(damped-total,2) if (damped is not None and total is not None) else 0.0),
-                            "bonuses":{"preferred_region":bonus,"edo_coverage":cov,"property_access":prop},
+                            "bonuses":{"preferred_region":bonus,"edo_coverage":cov,"property_access":prop,"verified_power":pwr},
                             "penalties":{"hazard":hz_pen,"water":wt_pen},
                             "factors_scored":len([1 for dim in DIMS if scores[dim] is not None]),
                             "factors_total":len(DIMS)},

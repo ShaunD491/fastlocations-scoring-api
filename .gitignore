@@ -12,6 +12,7 @@ FL Project Search/
 *.xlsx
 *.geojson
 !county_features.json
+!county_energy.json
 !ca_features.json
 !edo_master_table_dual.json
 !edo_fips_index.json
