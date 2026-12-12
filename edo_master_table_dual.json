@@ -7058,11 +7058,18 @@
   "territory_fips": [
    "36011",
    "36023",
+   "36043",
+   "36045",
+   "36049",
    "36053",
+   "36065",
    "36067",
-   "36075"
+   "36075",
+   "36089",
+   "36099",
+   "36109"
   ],
-  "territory_county_count": 5,
+  "territory_county_count": 12,
   "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
@@ -7073,13 +7080,20 @@
   "territory_geoids": [
    "36011",
    "36023",
+   "36043",
+   "36045",
+   "36049",
    "36053",
+   "36065",
    "36067",
-   "36075"
+   "36075",
+   "36089",
+   "36099",
+   "36109"
   ],
   "embed_url": "http://www.centerstateceo.com/",
   "ai_link": "https://e046b7cd04e1483886b1e39c69f71b8a.elf.site",
-  "territory_source": "https://centerstateceo.com/join-us/find-business-success-here"
+  "territory_source": "owner 2026-12-12: CenterState CEO 12-county region"
  },
  {
   "objectid": "4632",
@@ -10061,11 +10075,9 @@
    "51019",
    "51023",
    "51025",
-   "51027",
    "51029",
    "51031",
    "51033",
-   "51035",
    "51036",
    "51037",
    "51041",
@@ -10120,12 +10132,10 @@
    "51179",
    "51181",
    "51183",
-   "51185",
    "51187",
    "51193",
    "51199",
    "51510",
-   "51520",
    "51530",
    "51540",
    "51550",
@@ -10153,7 +10163,7 @@
    "51820",
    "51830"
   ],
-  "territory_county_count": 103,
+  "territory_county_count": 99,
   "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
@@ -10174,11 +10184,9 @@
    "51019",
    "51023",
    "51025",
-   "51027",
    "51029",
    "51031",
    "51033",
-   "51035",
    "51036",
    "51037",
    "51041",
@@ -10233,12 +10241,10 @@
    "51179",
    "51181",
    "51183",
-   "51185",
    "51187",
    "51193",
    "51199",
    "51510",
-   "51520",
    "51530",
    "51540",
    "51550",
@@ -10268,7 +10274,7 @@
   ],
   "embed_url": "https://www.dominionenergy.com/virginia",
   "ai_link": "https://36e2fb036a3947d9885bfe08b684aac6.elf.site",
-  "territory_source": "https://www.scc.virginia.gov/pur/elec/reg_cos.aspx"
+  "territory_source": "https://www.scc.virginia.gov/pur/elec/reg_cos.aspx (owner 2026-12-12: far-southwest Bristol, Buchanan, Tazewell, Carroll removed)"
  },
  {
   "objectid": "4472",
@@ -10461,24 +10467,18 @@
   "territory_fips": [
    "12001",
    "12005",
-   "12009",
    "12017",
    "12023",
    "12029",
-   "12035",
    "12037",
-   "12039",
    "12041",
    "12045",
    "12047",
-   "12049",
    "12053",
    "12055",
-   "12057",
    "12065",
    "12067",
    "12069",
-   "12073",
    "12075",
    "12079",
    "12083",
@@ -10494,7 +10494,7 @@
    "12127",
    "12129"
   ],
-  "territory_county_count": 34,
+  "territory_county_count": 28,
   "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
@@ -10505,24 +10505,18 @@
   "territory_geoids": [
    "12001",
    "12005",
-   "12009",
    "12017",
    "12023",
    "12029",
-   "12035",
    "12037",
-   "12039",
    "12041",
    "12045",
    "12047",
-   "12049",
    "12053",
    "12055",
-   "12057",
    "12065",
    "12067",
    "12069",
-   "12073",
    "12075",
    "12079",
    "12083",
@@ -10540,7 +10534,7 @@
   ],
   "embed_url": "https://www.duke-energy.com/partner%20with%20us/economic%20development/florida",
   "ai_link": "https://b7fef809a67848f294449c6b15f8164a.elf.site",
-  "territory_source": "https://www.psc.state.fl.us/library/filings/2026/02327-2026/02327-2026.pdf"
+  "territory_source": "owner-supplied Duke Energy Florida service map, 2026-12-12 (28 shaded counties)"
  },
  {
   "objectid": "4846",
@@ -26058,9 +26052,10 @@
   "home_county_fips": "53063",
   "home_county_name": "Spokane County",
   "territory_fips": [
-   "53063"
+   "53063",
+   "53065"
   ],
-  "territory_county_count": 1,
+  "territory_county_count": 2,
   "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
@@ -26069,11 +26064,12 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "53063"
+   "53063",
+   "53065"
   ],
   "embed_url": "https://greaterspokane.org/blog/",
   "ai_link": "https://af01d27095f74643b66d300f7c9cb0c8.elf.site",
-  "territory_source": "https://greaterspokane.org/economic-development/role-ado"
+  "territory_source": "owner 2026-12-12: Spokane-Spokane Valley MSA (Spokane + Stevens); https://greaterspokane.org/"
  },
  {
   "objectid": "4548",

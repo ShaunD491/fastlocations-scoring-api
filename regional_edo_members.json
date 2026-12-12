@@ -110,9 +110,9 @@
     },
     "103": {
       "org": "Centerstate CEO",
-      "source": "https://centerstateceo.com/join-us/find-business-success-here",
+      "source": "owner 2026-12-12: CenterState CEO 12-county region",
       "counties": {
-        "NY": ["Cayuga", "Cortland", "Madison", "Onondaga", "Oswego"]
+        "NY": ["Cayuga", "Cortland", "Herkimer", "Jefferson", "Lewis", "Madison", "Oneida", "Onondaga", "Oswego", "Seneca", "St. Lawrence", "Tompkins"]
       }
     },
     "85": {
@@ -605,9 +605,9 @@
     },
     "4576": {
       "org": "Dominion Energy",
-      "source": "https://www.scc.virginia.gov/pur/elec/reg_cos.aspx",
+      "source": "https://www.scc.virginia.gov/pur/elec/reg_cos.aspx (owner 2026-12-12: far-southwest Bristol, Buchanan, Tazewell, Carroll removed)",
       "counties": {
-        "VA": ["Accomack County", "Albemarle County", "Alexandria city", "Alleghany County", "Amelia County", "Amherst County", "Appomattox County", "Arlington County", "Augusta County", "Bath County", "Bedford County", "Botetourt County", "Bristol city", "Brunswick County", "Buchanan County", "Buckingham County", "Buena Vista city", "Campbell County", "Caroline County", "Carroll County", "Charles city", "Charlotte County", "Charlottesville city", "Chesapeake city", "Chesterfield County", "Clarke County", "Colonial Heights city", "Covington city", "Culpeper County", "Cumberland County", "Dinwiddie County", "Emporia city", "Essex County", "Fairfax County", "Fairfax city", "Falls Church city", "Fauquier County", "Fluvanna County", "Franklin County", "Fredericksburg city", "Gloucester County", "Goochland County", "Greene County", "Greensville County", "Halifax County", "Hampton city", "Hanover County", "Harrisonburg city", "Henrico County", "Henry County", "Hopewell city", "Isle of Wight County", "James city", "King George County", "King William County", "King and Queen County", "Lancaster County", "Lexington city", "Loudoun County", "Louisa County", "Lunenburg County", "Madison County", "Manassas city", "Manassas Park city", "Mathews County", "Mecklenburg County", "Middlesex County", "Nelson County", "New Kent County", "Newport News city", "Norfolk city", "Northumberland County", "Nottoway County", "Orange County", "Page County", "Petersburg city", "Pittsylvania County", "Poquoson city", "Portsmouth city", "Powhatan County", "Prince Edward County", "Prince George County", "Prince William County", "Rappahannock County", "Richmond County", "Richmond city", "Rockbridge County", "Rockingham County", "Shenandoah County", "Southampton County", "Spotsylvania County", "Stafford County", "Staunton city", "Suffolk city", "Surry County", "Sussex County", "Tazewell County", "Virginia Beach city", "Warren County", "Waynesboro city", "Westmoreland County", "Williamsburg city", "York County"]
+        "VA": ["Accomack County", "Albemarle County", "Alexandria city", "Alleghany County", "Amelia County", "Amherst County", "Appomattox County", "Arlington County", "Augusta County", "Bath County", "Bedford County", "Botetourt County", "Brunswick County", "Buckingham County", "Buena Vista city", "Campbell County", "Caroline County", "Charles city", "Charlotte County", "Charlottesville city", "Chesapeake city", "Chesterfield County", "Clarke County", "Colonial Heights city", "Covington city", "Culpeper County", "Cumberland County", "Dinwiddie County", "Emporia city", "Essex County", "Fairfax County", "Fairfax city", "Falls Church city", "Fauquier County", "Fluvanna County", "Franklin County", "Fredericksburg city", "Gloucester County", "Goochland County", "Greene County", "Greensville County", "Halifax County", "Hampton city", "Hanover County", "Harrisonburg city", "Henrico County", "Henry County", "Hopewell city", "Isle of Wight County", "James city", "King George County", "King William County", "King and Queen County", "Lancaster County", "Lexington city", "Loudoun County", "Louisa County", "Lunenburg County", "Madison County", "Manassas city", "Manassas Park city", "Mathews County", "Mecklenburg County", "Middlesex County", "Nelson County", "New Kent County", "Newport News city", "Norfolk city", "Northumberland County", "Nottoway County", "Orange County", "Page County", "Petersburg city", "Pittsylvania County", "Poquoson city", "Portsmouth city", "Powhatan County", "Prince Edward County", "Prince George County", "Prince William County", "Rappahannock County", "Richmond County", "Richmond city", "Rockbridge County", "Rockingham County", "Shenandoah County", "Southampton County", "Spotsylvania County", "Stafford County", "Staunton city", "Suffolk city", "Surry County", "Sussex County", "Virginia Beach city", "Warren County", "Waynesboro city", "Westmoreland County", "Williamsburg city", "York County"]
       }
     },
     "4701": {
@@ -774,9 +774,9 @@
     },
     "4954": {
       "org": "Spokane Incorporated, Greater",
-      "source": "https://greaterspokane.org/economic-development/role-ado",
+      "source": "owner 2026-12-12: Spokane-Spokane Valley MSA (Spokane + Stevens); https://greaterspokane.org/",
       "counties": {
-        "WA": ["Spokane"]
+        "WA": ["Spokane", "Stevens"]
       }
     },
     "4571": {
@@ -817,9 +817,9 @@
     },
     "4749": {
       "org": "Duke Energy",
-      "source": "https://www.psc.state.fl.us/library/filings/2026/02327-2026/02327-2026.pdf",
+      "source": "owner-supplied Duke Energy Florida service map, 2026-12-12 (28 shaded counties)",
       "counties": {
-        "FL": ["Alachua County", "Bay County", "Brevard County", "Citrus County", "Columbia County", "Dixie County", "Flagler County", "Franklin County", "Gadsden County", "Gilchrist County", "Gulf County", "Hamilton County", "Hardee County", "Hernando County", "Highlands County", "Hillsborough County", "Jefferson County", "Lafayette County", "Lake County", "Leon County", "Levy County", "Madison County", "Marion County", "Orange County", "Osceola County", "Pasco County", "Pinellas County", "Polk County", "Seminole County", "Sumter County", "Suwannee County", "Taylor County", "Volusia County", "Wakulla County"]
+        "FL": ["Alachua County", "Bay County", "Citrus County", "Columbia County", "Dixie County", "Franklin County", "Gilchrist County", "Gulf County", "Hamilton County", "Hernando County", "Highlands County", "Jefferson County", "Lafayette County", "Lake County", "Levy County", "Madison County", "Marion County", "Orange County", "Osceola County", "Pasco County", "Pinellas County", "Polk County", "Seminole County", "Sumter County", "Suwannee County", "Taylor County", "Volusia County", "Wakulla County"]
       }
     },
     "4534": {
