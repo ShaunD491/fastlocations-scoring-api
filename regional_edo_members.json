@@ -40,9 +40,9 @@
     },
     "4341": {
       "org": "Advance Southwest Iowa Corporation",
-      "source": "https://advancesouthwestiowa.com/",
+      "source": "https://www.advancesouthwestiowa.com",
       "counties": {
-        "IA": ["Pottawattamie", "Mills", "Fremont", "Page", "Cass", "Shelby", "Harrison"]
+        "IA": ["Pottawattamie"]
       }
     },
     "33": {
@@ -110,9 +110,9 @@
     },
     "103": {
       "org": "Centerstate CEO",
-      "source": "https://centerstateceo.com/about-us/greater-oswego-fulton-chamber-commerce/oswego-county-initiatives",
+      "source": "https://centerstateceo.com/join-us/find-business-success-here",
       "counties": {
-        "NY": ["Onondaga County", "Oswego County"]
+        "NY": ["Cayuga", "Cortland", "Madison", "Onondaga", "Oswego"]
       }
     },
     "85": {
@@ -153,16 +153,16 @@
     },
     "4505": {
       "org": "Cornerstone Alliance",
-      "source": "https://www.berriencounty.org/329/Local-Economic-Development-Agencies",
+      "source": "https://cstonealliance.org/",
       "counties": {
-        "MI": ["Berrien County", "Cass County", "Van Buren County"]
+        "MI": ["Berrien"]
       }
     },
     "28": {
       "org": "Detroit Regional Partnership",
-      "source": "https://www.guidestar.org/profile/83-1361974",
+      "source": "https://www.detroitregionalpartnership.com/our-communities/",
       "counties": {
-        "MI": ["Livingston County", "Macomb County", "Oakland County", "Washtenaw County", "Wayne County"]
+        "MI": ["Genesee", "Lapeer", "Lenawee", "Livingston", "Macomb", "Monroe", "Oakland", "St. Clair", "Shiawassee", "Washtenaw", "Wayne"]
       }
     },
     "61": {
@@ -176,7 +176,7 @@
       "org": "Econ Dev Southeast NB",
       "source": "https://ede.nbse.ca/about/",
       "counties": {
-        "NB": ["Albert", "Kent", "Westmorland"]
+        "NB": ["Albert", "Westmorland"]
       }
     },
     "4363": {
@@ -195,9 +195,9 @@
     },
     "127": {
       "org": "Greater Cleveland Partnership",
-      "source": "https://www.guidestar.org/profile/34-0149250",
+      "source": "https://greatercle.com/our-region/",
       "counties": {
-        "OH": ["Cuyahoga County", "Geauga County", "Lorain County", "Medina County"]
+        "OH": ["Ashtabula", "Cuyahoga", "Geauga", "Lake", "Lorain", "Medina"]
       }
     },
     "4351": {
@@ -400,9 +400,9 @@
     },
     "92": {
       "org": "Southwest Arkansas Development Alliance",
-      "source": "https://hopeprescott.com/2025/01/20/southwest-arkansas-development-alliance-recognized-at-conference/",
+      "source": "https://www.growingsouthwestarkansas.com/the-region/",
       "counties": {
-        "AR": ["Columbia County", "Hempstead County", "Howard County", "Lafayette County", "Little River County", "Miller County", "Nevada County", "Sevier County"]
+        "AR": ["Clark", "Columbia", "Hempstead", "Howard", "Lafayette", "Little River", "Miller", "Nevada", "Ouachita", "Sevier", "Union"]
       }
     },
     "4548": {
@@ -449,9 +449,9 @@
     },
     "4478": {
       "org": "Central Louisiana Economic Development Alliance",
-      "source": "https://labeoc.org/learn-more/find-your-economic-development-region/",
+      "source": "https://www.louisiana-central.com/home",
       "counties": {
-        "LA": ["Rapides Parish"]
+        "LA": ["Allen", "Avoyelles", "Catahoula", "Concordia", "Grant", "LaSalle", "Natchitoches", "Rapides", "Vernon", "Winn"]
       }
     },
     "4371": {
@@ -477,9 +477,10 @@
     },
     "4569": {
       "org": "Iowa Interstate Railroad, LLC",
-      "source": "http://www.iaisrr.com/",
+      "source": "https://iowadot.gov/iowa-interstate-railroad-iais-profile",
       "counties": {
-        "IA": ["Linn County"]
+        "IA": ["Pottawattamie", "Cass", "Adair", "Guthrie", "Madison", "Dallas", "Polk", "Jasper", "Poweshiek", "Iowa", "Johnson", "Cedar", "Muscatine", "Scott", "Linn"],
+        "IL": ["Rock Island", "Henry", "Bureau", "Putnam", "Marshall", "Peoria", "LaSalle"]
       }
     },
     "4482": {
@@ -498,9 +499,10 @@
     },
     "124": {
       "org": "The Borderplex Alliance",
-      "source": "http://www.borderplexalliance.org/",
+      "source": "https://www.borderplexalliance.org/",
       "counties": {
-        "TX": ["El Paso County"]
+        "TX": ["El Paso"],
+        "NM": ["Dona Ana"]
       }
     },
     "4664": {
@@ -603,9 +605,9 @@
     },
     "4576": {
       "org": "Dominion Energy",
-      "source": "https://onepublicgrid.com/utilities/dominion-energy-virginia",
+      "source": "https://www.scc.virginia.gov/pur/elec/reg_cos.aspx",
       "counties": {
-        "VA": ["Alexandria city", "Chesapeake city", "Hampton city", "Newport News city", "Norfolk city", "Portsmouth city", "Richmond city", "Suffolk city"]
+        "VA": ["Accomack County", "Albemarle County", "Alexandria city", "Alleghany County", "Amelia County", "Amherst County", "Appomattox County", "Arlington County", "Augusta County", "Bath County", "Bedford County", "Botetourt County", "Bristol city", "Brunswick County", "Buchanan County", "Buckingham County", "Buena Vista city", "Campbell County", "Caroline County", "Carroll County", "Charles city", "Charlotte County", "Charlottesville city", "Chesapeake city", "Chesterfield County", "Clarke County", "Colonial Heights city", "Covington city", "Culpeper County", "Cumberland County", "Dinwiddie County", "Emporia city", "Essex County", "Fairfax County", "Fairfax city", "Falls Church city", "Fauquier County", "Fluvanna County", "Franklin County", "Fredericksburg city", "Gloucester County", "Goochland County", "Greene County", "Greensville County", "Halifax County", "Hampton city", "Hanover County", "Harrisonburg city", "Henrico County", "Henry County", "Hopewell city", "Isle of Wight County", "James city", "King George County", "King William County", "King and Queen County", "Lancaster County", "Lexington city", "Loudoun County", "Louisa County", "Lunenburg County", "Madison County", "Manassas city", "Manassas Park city", "Mathews County", "Mecklenburg County", "Middlesex County", "Nelson County", "New Kent County", "Newport News city", "Norfolk city", "Northumberland County", "Nottoway County", "Orange County", "Page County", "Petersburg city", "Pittsylvania County", "Poquoson city", "Portsmouth city", "Powhatan County", "Prince Edward County", "Prince George County", "Prince William County", "Rappahannock County", "Richmond County", "Richmond city", "Rockbridge County", "Rockingham County", "Shenandoah County", "Southampton County", "Spotsylvania County", "Stafford County", "Staunton city", "Suffolk city", "Surry County", "Sussex County", "Tazewell County", "Virginia Beach city", "Warren County", "Waynesboro city", "Westmoreland County", "Williamsburg city", "York County"]
       }
     },
     "4701": {
@@ -652,9 +654,9 @@
     },
     "4862": {
       "org": "Entergy/Mississippi",
-      "source": "https://www.psc.ms.gov/psc/outagetracker",
+      "source": "https://www.entergymississippi.com/about",
       "counties": {
-        "MS": ["Hinds County"]
+        "MS": ["Adams", "Amite", "Attala", "Bolivar", "Calhoun", "Carroll", "Choctaw", "Claiborne", "Coahoma", "Copiah", "Covington", "DeSoto", "Franklin", "Grenada", "Hinds", "Holmes", "Humphreys", "Issaquena", "Jefferson", "Jefferson Davis", "Lawrence", "Leake", "Leflore", "Lincoln", "Madison", "Montgomery", "Panola", "Pike", "Quitman", "Rankin", "Scott", "Sharkey", "Simpson", "Smith", "Sunflower", "Tallahatchie", "Tate", "Tunica", "Walthall", "Warren", "Washington", "Webster", "Wilkinson", "Yalobusha", "Yazoo"]
       }
     },
     "4881": {
@@ -688,9 +690,9 @@
     },
     "4839": {
       "org": "Keweenaw Economic Development Alliance",
-      "source": "https://www.mtu.edu/industry/corporate-resources/development/",
+      "source": "https://kedabiz.com/about/",
       "counties": {
-        "MI": ["Baraga County", "Houghton County", "Keweenaw County"]
+        "MI": ["Houghton", "Keweenaw"]
       }
     },
     "4811": {
@@ -709,9 +711,9 @@
     },
     "4774": {
       "org": "MidAmerican Energy",
-      "source": "",
+      "source": "https://www.midamericanenergy.com/territory-communitylist",
       "counties": {
-        "IA": ["Polk County"]
+        "IA": ["Adair County", "Adams County", "Audubon County", "Black Hawk County", "Bremer County", "Buchanan County", "Buena Vista County", "Butler County", "Calhoun County", "Carroll County", "Cass County", "Cerro Gordo County", "Cherokee County", "Chickasaw County", "Clinton County", "Crawford County", "Dallas County", "Floyd County", "Franklin County", "Fremont County", "Hamilton County", "Hardin County", "Harrison County", "Humboldt County", "Ida County", "Jasper County", "Johnson County", "Kossuth County", "Lyon County", "Madison County", "Mahaska County", "Marion County", "Mills County", "Monona County", "Monroe County", "Montgomery County", "Muscatine County", "O'Brien County", "Page County", "Palo Alto County", "Plymouth County", "Pocahontas County", "Polk County", "Pottawattamie County", "Poweshiek County", "Sac County", "Scott County", "Shelby County", "Sioux County", "Taylor County", "Warren County", "Washington County", "Webster County", "Woodbury County", "Wright County"]
       }
     },
     "4951": {
@@ -772,23 +774,24 @@
     },
     "4954": {
       "org": "Spokane Incorporated, Greater",
-      "source": "https://washingtonapex.org/about-apex/locations/",
+      "source": "https://greaterspokane.org/economic-development/role-ado",
       "counties": {
-        "WA": ["Spokane County", "Adams County", "Asotin County", "Douglas County", "Ferry County", "Garfield County", "Lincoln County", "Okanogan County", "Pend Oreille County", "Stevens County", "Whitman County"]
+        "WA": ["Spokane"]
       }
     },
     "4571": {
       "org": "St. Louis Regional Freightway",
-      "source": "https://www.fhwa.dot.gov/freighteconomy/stlouis.cfm",
+      "source": "https://www.thefreightway.com/about/freightway-council-and-committees/",
       "counties": {
-        "MO": ["St. Louis city", "St. Louis County", "Franklin County", "Jefferson County", "Lincoln County", "St. Charles County", "St. Francois County", "Warren County"]
+        "MO": ["St. Louis city", "St. Louis County", "St. Charles", "Jefferson", "Franklin"],
+        "IL": ["Madison", "St. Clair", "Monroe"]
       }
     },
     "4790": {
       "org": "Western Illinois Economic Development Partnership",
-      "source": "",
+      "source": "https://lrb.ilga.gov/legislation/ilcs/documents/007005320K20.htm",
       "counties": {
-        "IL": ["McDonough County"]
+        "IL": ["Adams", "Brown", "Cass", "Fulton", "Hancock", "Henderson", "Mason", "McDonough", "Morgan", "Pike", "Schuyler", "Scott", "Warren"]
       }
     },
     "4828": {
@@ -807,16 +810,51 @@
     },
     "4631": {
       "org": "CenterPoint Energy",
-      "source": "https://poweroutage.us/area/utility/312",
+      "source": "https://www.centerpointenergy.com",
       "counties": {
-        "TX": ["Harris County", "Austin County", "Brazoria County", "Chambers County", "Fort Bend County", "Galveston County", "Matagorda County", "Montgomery County", "Waller County", "Wharton County"]
+        "TX": ["Austin County", "Brazoria County", "Chambers County", "Colorado County", "Fort Bend County", "Galveston County", "Harris County", "Liberty County", "Matagorda County", "Montgomery County", "Waller County", "Wharton County"]
       }
     },
     "4749": {
       "org": "Duke Energy",
-      "source": "https://steagall.net/power/duke-energy",
+      "source": "https://www.psc.state.fl.us/library/filings/2026/02327-2026/02327-2026.pdf",
       "counties": {
-        "FL": ["Alachua County", "Citrus County", "Columbia County", "Dixie County", "Franklin County", "Gadsden County", "Gilchrist County", "Hamilton County", "Hardee County", "Hernando County", "Highlands County", "Jefferson County", "Lafayette County", "Lake County", "Levy County", "Madison County", "Marion County", "Orange County", "Osceola County", "Pasco County", "Pinellas County", "Polk County", "Seminole County", "Sumter County", "Suwannee County", "Taylor County", "Volusia County", "Wakulla County"]
+        "FL": ["Alachua County", "Bay County", "Brevard County", "Citrus County", "Columbia County", "Dixie County", "Flagler County", "Franklin County", "Gadsden County", "Gilchrist County", "Gulf County", "Hamilton County", "Hardee County", "Hernando County", "Highlands County", "Hillsborough County", "Jefferson County", "Lafayette County", "Lake County", "Leon County", "Levy County", "Madison County", "Marion County", "Orange County", "Osceola County", "Pasco County", "Pinellas County", "Polk County", "Seminole County", "Sumter County", "Suwannee County", "Taylor County", "Volusia County", "Wakulla County"]
+      }
+    },
+    "4534": {
+      "org": "National Grid - Buffalo",
+      "source": "https://displai.ca/SR6May/contact.html",
+      "counties": {
+        "NY": ["Allegany", "Cattaraugus", "Chautauqua", "Erie", "Genesee", "Livingston", "Monroe", "Niagara", "Ontario", "Orleans", "Wyoming"]
+      }
+    },
+    "3": {
+      "org": "National Grid - Syracuse",
+      "source": "https://displai.ca/SR6May/contact.html",
+      "counties": {
+        "NY": ["Cayuga", "Chenango", "Clinton", "Cortland", "Franklin", "Herkimer", "Jefferson", "Lewis", "Madison", "Oneida", "Onondaga", "Oswego", "St. Lawrence"]
+      }
+    },
+    "4535": {
+      "org": "National Grid - Albany",
+      "source": "https://displai.ca/SR6May/contact.html",
+      "counties": {
+        "NY": ["Albany", "Columbia", "Essex", "Fulton", "Hamilton", "Montgomery", "Otsego", "Rensselaer", "Saratoga", "Schenectady", "Schoharie", "Warren", "Washington"]
+      }
+    },
+    "4536": {
+      "org": "National Grid - Long Island",
+      "source": "https://displai.ca/SR6May/contact.html",
+      "counties": {
+        "NY": ["Kings", "Nassau", "Queens", "Richmond", "Suffolk"]
+      }
+    },
+    "4500": {
+      "org": "Entergy Louisiana",
+      "source": "https://www.entergylouisiana.com/about",
+      "counties": {
+        "LA": ["Acadia Parish", "Allen Parish", "Ascension Parish", "Assumption Parish", "Avoyelles Parish", "Beauregard Parish", "Bienville Parish", "Bossier Parish", "Calcasieu Parish", "Caldwell Parish", "Cameron Parish", "Catahoula Parish", "Claiborne Parish", "Concordia Parish", "East Baton Rouge Parish", "East Carroll Parish", "East Feliciana Parish", "Franklin Parish", "Grant Parish", "Iberia Parish", "Iberville Parish", "Jackson Parish", "Jefferson Parish", "Jefferson Davis Parish", "Lafayette Parish", "Lafourche Parish", "LaSalle Parish", "Lincoln Parish", "Livingston Parish", "Madison Parish", "Morehouse Parish", "Natchitoches Parish", "Ouachita Parish", "Plaquemines Parish", "Pointe Coupee Parish", "Rapides Parish", "Red River Parish", "Richland Parish", "Sabine Parish", "St. Bernard Parish", "St. Charles Parish", "St. Helena Parish", "St. James Parish", "St. John the Baptist Parish", "St. Landry Parish", "St. Martin Parish", "St. Tammany Parish", "Tangipahoa Parish", "Tensas Parish", "Terrebonne Parish", "Union Parish", "Vermilion Parish", "Vernon Parish", "Washington Parish", "Webster Parish", "West Baton Rouge Parish", "West Carroll Parish", "West Feliciana Parish", "Winn Parish"]
       }
     }
   }
