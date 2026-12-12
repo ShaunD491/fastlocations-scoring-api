@@ -10558,7 +10558,7 @@
   "territory_geoids": [
    "23005"
   ],
-  "embed_url": "https://givefreely.com/charity-directory/nonprofit/ein-010376892/",
+  "embed_url": "https://freeportmaine.com/363/Economic-Development",
   "ai_link": "https://c3b88128df9441f99416aef8b7c72216.elf.site"
  },
  {
@@ -15378,7 +15378,7 @@
   "territory_geoids": [
    "34017"
   ],
-  "embed_url": "https://givefreely.com/charity-directory/nonprofit/ein-222304615/",
+  "embed_url": "https://www.jcedc.org/",
   "ai_link": "https://364eac1080634c0b9f3cee9c8c5ae076.elf.site"
  },
  {
@@ -16811,7 +16811,7 @@
   "objectid": "4321",
   "organization": "Lennox and Addington County",
   "category": "Regional Development Agency",
-  "city": "Napenee",
+  "city": "Napanee",
   "state": "ON",
   "country": "Canada",
   "latitude": "44.25175106",
@@ -23681,12 +23681,12 @@
   "city": "Tacoma",
   "state": "WA",
   "country": "US",
-  "latitude": "47.445355",
-  "longitude": "-120.3317488",
-  "home_county_fips": "53007",
-  "home_county_name": "Chelan County",
+  "latitude": "47.254261",
+  "longitude": "-122.438918",
+  "home_county_fips": "53053",
+  "home_county_name": "Pierce County",
   "territory_fips": [
-   "53007"
+   "53053"
   ],
   "territory_county_count": 1,
   "territory_basis": "home_county",
@@ -23695,7 +23695,7 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "53007"
+   "53053"
   ],
   "embed_url": "https://www.choosetacomapierce.org/",
   "ai_link": "https://7903d782ca9c4c4583b314ee4dd61473.elf.site"
