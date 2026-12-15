@@ -3860,6 +3860,32 @@
   "ai_link": "https://f076a7131d8e45979ed1f61269126442.elf.site"
  },
  {
+  "objectid": "4991",
+  "organization": "St. Tammany Economic Development Corporation",
+  "category": "Local Development Agency",
+  "city": "Covington",
+  "state": "LA",
+  "country": "US",
+  "latitude": "30.42234367",
+  "longitude": "-90.08317075",
+  "home_county_fips": "22103",
+  "home_county_name": "St. Tammany Parish",
+  "territory_fips": [
+   "22103"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "22103"
+  ],
+  "embed_url": "https://sttammanyedc.org/",
+  "ai_link": "https://684f30a51914435495e30545e4589303.elf.site"
+ },
+ {
   "objectid": "4976",
   "organization": "Tennessee Dept. of Economic & Community Development",
   "category": "State Agency",
