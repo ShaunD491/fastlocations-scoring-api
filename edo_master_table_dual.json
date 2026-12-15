@@ -8059,9 +8059,10 @@
   "home_county_fips": "37127",
   "home_county_name": "Nash County",
   "territory_fips": [
-   "37065"
+   "37065",
+   "37127"
   ],
-  "territory_county_count": 1,
+  "territory_county_count": 2,
   "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
@@ -8070,11 +8071,12 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "37065"
+   "37065",
+   "37127"
   ],
   "embed_url": "https://econdev.org/",
   "ai_link": "https://036f13603b4540e79d2dd4993265dad1.elf.site",
-  "territory_source": "https://econdev.org/about/"
+  "territory_source": "https://econdev.org/about/ (Nash + Edgecombe; owner approved 2026-12-15)"
  },
  {
   "objectid": "4424",

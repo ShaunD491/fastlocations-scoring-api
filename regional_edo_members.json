@@ -549,9 +549,9 @@
     },
     "4622": {
       "org": "Carolinas Gateway Partnership",
-      "source": "https://econdev.org/about/",
+      "source": "https://econdev.org/about/ (Nash + Edgecombe; owner approved 2026-12-15)",
       "counties": {
-        "NC": ["Edgecombe County"]
+        "NC": ["Edgecombe County", "Nash County"]
       }
     },
     "4634": {
