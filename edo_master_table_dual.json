@@ -734,6 +734,39 @@
   "ai_link": "https://09c311a8aa824e10a4ca5858c3ecfe4c.elf.site"
  },
  {
+  "objectid": "4992",
+  "organization": "Alberta HUB",
+  "category": "Regional Development Agency",
+  "city": "St. Paul",
+  "state": "AB",
+  "country": "Canada",
+  "latitude": "53.99034435",
+  "longitude": "-111.29847676",
+  "home_county_fips": null,
+  "home_county_name": null,
+  "territory_fips": [],
+  "territory_county_count": 1,
+  "territory_basis": "home_cd_only_INCOMPLETE",
+  "resolution_status": "partial",
+  "flags": [
+   "multi_cd_territory_unenumerated"
+  ],
+  "geo_system": "CA_CSD",
+  "geoid_type": "census_division_uid",
+  "province": "AB",
+  "territory_geoids": [
+   "4812"
+  ],
+  "home_csduid": null,
+  "home_cduid": "4812",
+  "home_cd_name": "Division No. 12",
+  "embed_url": "https://albertahub.com/",
+  "ai_link": "https://bf0d29d909d249408571df382e9deb27.elf.site",
+  "territory_cd_uids": [
+   "4812"
+  ]
+ },
+ {
   "objectid": "4970",
   "organization": "Choose New Jersey",
   "category": "State Agency",
