@@ -1394,12 +1394,12 @@ def run(criteria,top=10):
                         "labor":(lab.get(f) if lab else None)})
     results.sort(key=lambda r:(r["final_score"] is not None,r["final_score"]),reverse=True)
     # PRIMARY = counties served by an EDO customer, collapsed to distinct serving EDOs (roll past
-    # repeats so the Top-N are different customers) with backfill; OTHER NOTABLE = the top-scoring
-    # counties with NO EDO customer (unrelated to AI+Plus accounts) -- surfaced separately.
-    seen=set(); primary=[]; extra=[]; other=[]
+    # repeats so the Top-N are different customers) with backfill. Counties with no customer EDO
+    # cannot be primary matches; OTHER NOTABLE (below) is built from everything not shown.
+    seen=set(); primary=[]; extra=[]
     for r in results:
         if r["geoid"] not in served:
-            other.append(r); continue
+            continue
         e=r["serving_edos"][0] if r["serving_edos"] else None
         key=e["objectid"] if e else ("_noedo_"+str(r["geoid"]))
         (extra if key in seen else primary).append(r); seen.add(key)
@@ -1427,6 +1427,11 @@ def run(criteria,top=10):
         if spread: trace["division_spread"]=MAX_PER_DIVISION
     top_results=ordered[:top]
     for i,r in enumerate(top_results,1): r["rationale"]=build_rationale(i,r,None)
+    # OTHER NOTABLE = the next-best counties: the highest scorers that did not make the Top-N,
+    # whoever serves them. (Until 2026-12 this was "counties with no customer EDO", but once the
+    # statewide agencies became customers every county was served and the list was always empty.)
+    shown=set(r["geoid"] for r in top_results)
+    other=[r for r in results if r["geoid"] not in shown and r["final_score"] is not None]
     other_notable=[{"county":r["county"],"state":r["state"],"country":r["country"],
                     "msa":r.get("msa"),"final_score":r["final_score"],"lat":r.get("lat"),"lon":r.get("lon")} for r in other[:top]]
     out_extra={"labor_request":LAB.requested_summary(criteria)} if lab else {}

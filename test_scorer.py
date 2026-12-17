@@ -173,11 +173,16 @@ def test_distinct_serving_edos():
     ids = [r["serving_edos"][0]["objectid"] for r in scorer.run(US, top=5)["results"] if r["serving_edos"]]
     assert len(ids) == len(set(ids))
 
-def test_other_notable_are_non_customers():
-    out = scorer.run(US, top=5); served = {r["county"] + r["state"] for r in out["results"]}
+def test_other_notable_are_next_best():
+    # Next-best counties: not already in the Top-N, present even when every county is served,
+    # and in score order.
+    out = scorer.run(US, top=5); shown = {r["county"] + r["state"] for r in out["results"]}
+    assert len(out["other_notable"]) == 5
     for o in out["other_notable"]:
-        assert (o["county"] + o["state"]) not in served
+        assert (o["county"] + o["state"]) not in shown
         assert set(o.keys()) >= {"county", "state", "final_score"}
+    s = [o["final_score"] for o in out["other_notable"]]
+    assert s == sorted(s, reverse=True)
 
 def test_excluded_regions():
     out = scorer.run({"geography": {"countries": ["US"], "excluded_regions": ["CA", "TX"]}}, top=4000)
