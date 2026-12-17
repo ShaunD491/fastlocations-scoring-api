@@ -30137,12 +30137,11 @@
   "home_county_fips": "25013",
   "home_county_name": "Hampden County",
   "territory_fips": [
-   "25003",
    "25011",
    "25013",
    "25015"
   ],
-  "territory_county_count": 4,
+  "territory_county_count": 3,
   "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
@@ -30151,14 +30150,13 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "25003",
    "25011",
    "25013",
    "25015"
   ],
   "embed_url": "https://www.westernmassedc.com/",
   "ai_link": "https://738f2ae6f96c44c99c4e03583f5c20e2.elf.site",
-  "territory_source": "https://www.westernmassedc.com/western-massachusetts-regional-intelligence-report-2026/"
+  "territory_source": ""
  },
  {
   "objectid": "4930",

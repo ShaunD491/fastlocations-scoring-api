@@ -803,9 +803,9 @@
     },
     "4824": {
       "org": "Western Massachusetts, Economic Development Council of",
-      "source": "https://www.westernmassedc.com/western-massachusetts-regional-intelligence-report-2026/",
+      "source": "",
       "counties": {
-        "MA": ["Berkshire County", "Franklin County", "Hampshire County", "Hampden County"]
+        "MA": ["Franklin County", "Hampden County", "Hampshire County"]
       }
     },
     "4631": {
