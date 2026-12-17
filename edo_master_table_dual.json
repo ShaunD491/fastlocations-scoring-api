@@ -745,8 +745,8 @@
   "home_county_fips": null,
   "home_county_name": null,
   "territory_fips": [],
-  "territory_county_count": 1,
-  "territory_basis": "home_cd_only_INCOMPLETE",
+  "territory_county_count": 3,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_cd_territory_unenumerated"
@@ -755,7 +755,9 @@
   "geoid_type": "census_division_uid",
   "province": "AB",
   "territory_geoids": [
-   "4812"
+   "4810",
+   "4812",
+   "4813"
   ],
   "home_csduid": null,
   "home_cduid": "4812",
@@ -763,8 +765,11 @@
   "embed_url": "https://albertahub.com/",
   "ai_link": "https://bf0d29d909d249408571df382e9deb27.elf.site",
   "territory_cd_uids": [
-   "4812"
-  ]
+   "4810",
+   "4812",
+   "4813"
+  ],
+  "territory_source": "https://albertahub.com/map-communities/ (owner approved 2026-12-17; member counties span CDs 10, 12, 13)"
  },
  {
   "objectid": "4970",
