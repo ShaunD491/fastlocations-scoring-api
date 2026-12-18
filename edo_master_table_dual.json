@@ -15768,7 +15768,7 @@
  {
   "objectid": "4533",
   "organization": "Greater Baton Rouge Economic Partnership",
-  "category": "Local Development Agency",
+  "category": "Regional Development Agency",
   "city": "Baton Rouge",
   "state": "LA",
   "country": "US",
@@ -15780,9 +15780,11 @@
    "22033"
   ],
   "territory_county_count": 1,
-  "territory_basis": "home_county",
-  "resolution_status": "resolved",
-  "flags": [],
+  "territory_basis": "home_county_only_INCOMPLETE",
+  "resolution_status": "partial",
+  "flags": [
+   "multi_county_territory_unenumerated"
+  ],
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
