@@ -15781,13 +15781,12 @@
    "22033",
    "22037",
    "22047",
-   "22063",
    "22077",
    "22091",
    "22121",
    "22125"
   ],
-  "territory_county_count": 9,
+  "territory_county_count": 8,
   "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
@@ -15800,7 +15799,6 @@
    "22033",
    "22037",
    "22047",
-   "22063",
    "22077",
    "22091",
    "22121",
@@ -15808,7 +15806,7 @@
   ],
   "embed_url": "http://greaterbatonrouge.org/",
   "ai_link": "https://b73ec77f3a9c4a59871e2e2596137e2c.elf.site",
-  "territory_source": "http://greaterbatonrouge.org/"
+  "territory_source": "Jamee Blink (VP Strategy & Research, the Partnership), email to the owner 2026-12-18"
  },
  {
   "objectid": "55",
