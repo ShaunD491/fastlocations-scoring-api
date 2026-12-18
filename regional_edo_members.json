@@ -863,6 +863,13 @@
       "counties": {
         "AB": ["Division No. 10", "Division No. 12", "Division No. 13"]
       }
+    },
+    "4533": {
+      "org": "Greater Baton Rouge Economic Partnership",
+      "source": "http://greaterbatonrouge.org/",
+      "counties": {
+        "LA": ["Ascension Parish", "East Baton Rouge Parish", "East Feliciana Parish", "Iberville Parish", "Livingston Parish", "Pointe Coupee Parish", "St. Helena Parish", "West Baton Rouge Parish", "West Feliciana Parish"]
+      }
     }
   }
 }

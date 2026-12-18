@@ -15777,10 +15777,18 @@
   "home_county_fips": "22033",
   "home_county_name": "East Baton Rouge Parish",
   "territory_fips": [
-   "22033"
+   "22005",
+   "22033",
+   "22037",
+   "22047",
+   "22063",
+   "22077",
+   "22091",
+   "22121",
+   "22125"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 9,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -15788,10 +15796,19 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "22033"
+   "22005",
+   "22033",
+   "22037",
+   "22047",
+   "22063",
+   "22077",
+   "22091",
+   "22121",
+   "22125"
   ],
   "embed_url": "http://greaterbatonrouge.org/",
-  "ai_link": "https://b73ec77f3a9c4a59871e2e2596137e2c.elf.site"
+  "ai_link": "https://b73ec77f3a9c4a59871e2e2596137e2c.elf.site",
+  "territory_source": "http://greaterbatonrouge.org/"
  },
  {
   "objectid": "55",
