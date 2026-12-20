@@ -1,0 +1,270 @@
+{
+ "built": "2026-12-20",
+ "note": "Leaders only: U.S. top 10, Canada top 5. Used by Find a Location.",
+ "industries": {
+  "adv_mfg": {
+   "name": "Advanced manufacturing",
+   "US": {
+    "IN": 1,
+    "OH": 2,
+    "SC": 3,
+    "KS": 4,
+    "WI": 5,
+    "TN": 6,
+    "MI": 7,
+    "AL": 8,
+    "TX": 9,
+    "KY": 10
+   },
+   "CA": {
+    "ON": 1,
+    "QC": 2,
+    "AB": 3,
+    "MB": 4,
+    "BC": 5
+   }
+  },
+  "data_center": {
+   "name": "Data centers",
+   "US": {
+    "TX": 1,
+    "GA": 2,
+    "VA": 3,
+    "IA": 4,
+    "IN": 5,
+    "TN": 6,
+    "OH": 7,
+    "NC": 8,
+    "WI": 9,
+    "UT": 10
+   },
+   "CA": {
+    "QC": 1,
+    "AB": 2,
+    "ON": 3,
+    "BC": 4,
+    "MB": 5
+   }
+  },
+  "logistics": {
+   "name": "Logistics and distribution",
+   "US": {
+    "IN": 1,
+    "OH": 2,
+    "TN": 3,
+    "PA": 4,
+    "GA": 5,
+    "IL": 6,
+    "SC": 7,
+    "NC": 8,
+    "TX": 9,
+    "KY": 10
+   },
+   "CA": {
+    "ON": 1,
+    "AB": 2,
+    "QC": 3,
+    "MB": 4,
+    "BC": 5
+   }
+  },
+  "food_processing": {
+   "name": "Food processing",
+   "US": {
+    "AR": 1,
+    "WI": 2,
+    "IA": 3,
+    "KS": 4,
+    "GA": 5,
+    "IL": 6,
+    "NE": 7,
+    "NC": 8,
+    "IN": 9,
+    "KY": 10
+   },
+   "CA": {
+    "QC": 1,
+    "ON": 2,
+    "MB": 3,
+    "NB": 4,
+    "NS": 5
+   }
+  },
+  "chemicals": {
+   "name": "Chemicals and petrochemicals",
+   "US": {
+    "LA": 1,
+    "TN": 2,
+    "SC": 3,
+    "OH": 4,
+    "IN": 5,
+    "TX": 6,
+    "GA": 7,
+    "NC": 8,
+    "KY": 9,
+    "PA": 10
+   },
+   "CA": {
+    "ON": 1,
+    "AB": 2,
+    "QC": 3,
+    "BC": 4,
+    "MB": 5
+   }
+  },
+  "life_sciences": {
+   "name": "Life sciences and pharma",
+   "US": {
+    "MA": 1,
+    "MD": 2,
+    "PA": 3,
+    "IN": 4,
+    "NC": 5,
+    "CA": 6,
+    "UT": 7,
+    "NJ": 8,
+    "IL": 9,
+    "MI": 10
+   },
+   "CA": {
+    "ON": 1,
+    "QC": 2,
+    "BC": 3,
+    "NS": 4,
+    "MB": 5
+   }
+  },
+  "ev_battery": {
+   "name": "EV, battery and automotive",
+   "US": {
+    "IN": 1,
+    "SC": 2,
+    "TN": 3,
+    "OH": 4,
+    "GA": 5,
+    "AL": 6,
+    "KY": 7,
+    "MS": 8,
+    "MI": 9,
+    "TX": 10
+   },
+   "CA": {
+    "ON": 1,
+    "QC": 2,
+    "MB": 3,
+    "AB": 4,
+    "BC": 5
+   }
+  },
+  "back_office": {
+   "name": "Back office and headquarters",
+   "US": {
+    "OH": 1,
+    "GA": 2,
+    "TX": 3,
+    "AZ": 4,
+    "MO": 5,
+    "FL": 6,
+    "AR": 7,
+    "PA": 8,
+    "VA": 9,
+    "NC": 10
+   },
+   "CA": {
+    "ON": 1,
+    "NS": 2,
+    "QC": 3,
+    "AB": 4,
+    "MB": 5
+   }
+  },
+  "semiconductors": {
+   "name": "Semiconductors and electronics",
+   "US": {
+    "AZ": 1,
+    "IL": 2,
+    "MA": 3,
+    "TX": 4,
+    "OR": 5,
+    "CA": 6,
+    "NC": 7,
+    "MN": 8,
+    "MI": 9,
+    "PA": 10
+   },
+   "CA": {
+    "ON": 1,
+    "QC": 2,
+    "BC": 3,
+    "AB": 4,
+    "MB": 5
+   }
+  },
+  "aerospace_defense": {
+   "name": "Aerospace and defense",
+   "US": {
+    "KS": 1,
+    "AZ": 2,
+    "UT": 3,
+    "GA": 4,
+    "CT": 5,
+    "OK": 6,
+    "TX": 7,
+    "OH": 8,
+    "AL": 9,
+    "WA": 10
+   },
+   "CA": {
+    "QC": 1,
+    "ON": 2,
+    "NS": 3,
+    "MB": 4,
+    "BC": 5
+   }
+  },
+  "metals_processing": {
+   "name": "Metals and critical minerals processing",
+   "US": {
+    "IN": 1,
+    "OH": 2,
+    "KY": 3,
+    "TN": 4,
+    "AL": 5,
+    "PA": 6,
+    "TX": 7,
+    "SC": 8,
+    "AR": 9,
+    "WV": 10
+   },
+   "CA": {
+    "QC": 1,
+    "ON": 2,
+    "AB": 3,
+    "BC": 4,
+    "MB": 5
+   }
+  },
+  "wood_products": {
+   "name": "Wood products and building materials",
+   "US": {
+    "AL": 1,
+    "GA": 2,
+    "NC": 3,
+    "SC": 4,
+    "MS": 5,
+    "WI": 6,
+    "IN": 7,
+    "PA": 8,
+    "TN": 9,
+    "OR": 10
+   },
+   "CA": {
+    "QC": 1,
+    "BC": 2,
+    "NB": 3,
+    "AB": 4,
+    "ON": 5
+   }
+  }
+ }
+}

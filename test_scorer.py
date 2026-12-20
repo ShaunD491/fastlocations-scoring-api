@@ -332,6 +332,8 @@ def test_score_reconciles_from_breakdown():
         damped = t + bd["reliability_damping"]
         b = sum(bd["bonuses"].values())
         recon = damped + (100 - damped) * min(b / 40.0, 1.0) - sum(bd["penalties"].values())
+        k = (bd.get("key_industry") or {}).get("bonus") or 0      # Key Industries lift, applied last
+        recon = recon + (100 - recon) * k / 40.0
         assert abs(recon - r["final_score"]) < 0.05, \
             f'{r["county"]}: {recon:.2f} vs {r["final_score"]}'
 
@@ -623,6 +625,73 @@ def test_cost_is_ranked_within_market_tiers():
     finally:
         scorer.TIERED_DIMS.update(saved)
     assert all(ca_flat[r["geoid"]] == r["sub_scores"]["cost"] for r in ca)
+
+# --- Key Industries bonus (2026-12-20): opt-in, leaders only, never a penalty ---
+scorer.KEY_IND_URL = ""          # tests use the bundled key_industries_leaders.json, not the website
+def _ki(on=True, ind="data_center", geo=None):
+    c = {"geography": geo or {"countries": ["US", "CA"]}, "use_type": {"primary": "data_center"}}
+    if on is not None: c["key_industry"] = {"on": on, "industry": ind}
+    return c
+
+def test_key_industry_off_changes_nothing():
+    a = scorer.run(_ki(None), top=4000)["results"]; b = scorer.run(_ki(False), top=4000)["results"]
+    assert [(r["geoid"], r["final_score"]) for r in a] == [(r["geoid"], r["final_score"]) for r in b]
+    assert all(r["key_industry_bonus"] == 0 and r["key_industry_label"] is None for r in b)
+
+def test_key_industry_only_lifts_leaders():
+    lead = scorer._KI_FALLBACK["industries"]["data_center"]
+    off = {r["geoid"]: r for r in scorer.run(_ki(None), top=5000)["results"]}
+    on = scorer.run(_ki(True), top=5000)["results"]
+    assert len(on) == len(off)
+    lifted = 0
+    for r in on:
+        o = off[r["geoid"]]
+        if r["final_score"] is None: continue
+        is_lead = r["state"] in lead["US" if r["geo_system"] == "US" else "CA"]
+        assert r["final_score"] >= o["final_score"], f'{r["county"]} lost points'
+        if is_lead:
+            assert r["key_industry_bonus"] in (4.0, 6.0) and r["key_industry_label"]
+            lifted += r["final_score"] > o["final_score"]
+        else:
+            assert r["key_industry_bonus"] == 0 and r["final_score"] == o["final_score"]
+    assert lifted > 50
+    assert all("Key Industries" not in (r.get("rationale") or "") for r in on if not r["key_industry_bonus"])
+
+def test_key_industry_does_not_reorder_one_state():
+    geo = {"countries": ["US"], "required_regions": ["TX"]}
+    a = scorer.run(_ki(None, geo=geo), top=300)["results"]; b = scorer.run(_ki(True, geo=geo), top=300)["results"]
+    # same order, except counties whose scores tie to 2 decimals may swap (rounding)
+    pos = {r["geoid"]: i for i, r in enumerate(a)}; sc = {r["geoid"]: r["final_score"] for r in a}
+    assert set(pos) == {r["geoid"] for r in b}
+    for x, y in zip(b, b[1:]):
+        if pos[x["geoid"]] > pos[y["geoid"]]:
+            assert abs(sc[x["geoid"]] - sc[y["geoid"]]) <= 0.02, f'{x["county"]} / {y["county"]} swapped'
+
+def test_key_industry_resolves_from_naics_and_use():
+    f = scorer.key_industry_for
+    assert f({"key_industry": {"on": True}, "use_type": {"naics": "3364"}}) == "aerospace_defense"
+    assert f({"key_industry": {"on": True}, "use_type": {"naics": "336"}}) == "adv_mfg"
+    assert f({"key_industry": {"on": True}, "use_type": {"naics": "311 Food"}}) == "food_processing"
+    assert f({"key_industry": {"on": True}, "use_type": {"primary": "warehouse_distribution"}}) == "logistics"
+    assert f({"key_industry": {"on": True}, "use_type": {"primary": "flex"}}) is None
+    assert f({"key_industry": {"on": False, "industry": "data_center"}}) is None
+    # every industry the scorer can name exists in the leader file
+    names = set(scorer.KEY_IND_NAICS.values()) | set(scorer.KEY_IND_USE.values())
+    assert names <= set(scorer._KI_FALLBACK["industries"])
+
+def test_key_industry_reconciles_from_breakdown():
+    for r in scorer.run(_ki(True), top=300)["results"]:
+        bd = r["score_breakdown"]
+        if bd["weighted_total"] is None or r["final_score"] is None: continue
+        d = bd["weighted_total"] + bd["reliability_damping"]
+        x = d + (100 - d) * min(sum(bd["bonuses"].values()) / 40.0, 1.0) - sum(bd["penalties"].values())
+        x = max(0.0, x); x = x + (100 - x) * bd["key_industry"]["bonus"] / 40.0
+        assert abs(x - r["final_score"]) < 0.06, f'{r["county"]}: {x:.2f} vs {r["final_score"]}'
+
+def test_key_industry_unknown_industry_is_harmless():
+    r = scorer.run(_ki(True, ind="no_such_industry"), top=20)
+    assert "not found" in r["trace"]["key_industry"] and "key_industry" not in r
+    assert all(x["key_industry_bonus"] == 0 for x in r["results"])
 
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]

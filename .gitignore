@@ -76,3 +76,4 @@ pipeline/labor/out/
 
 # occupation labor runtime (pipeline/labor/build_labor_runtime.py)
 !labor_data/index.json
+!key_industries_leaders.json

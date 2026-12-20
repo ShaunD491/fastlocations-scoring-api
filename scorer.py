@@ -247,6 +247,63 @@ def get_property_orgs():
         orgs=_prop_cache["orgs"] if _prop_cache["orgs"] is not None else _PROPERTY_FALLBACK
     _prop_cache["orgs"]=orgs; _prop_cache["ts"]=now
     return orgs
+# KEY INDUSTRIES (2026-12-20, owner: "influence, not overwrite"). OPT-IN: criteria.key_industry =
+# {"on": true, "industry": "data_center"}. Counties in a state/province that LEADS that industry in the
+# FastLocations Key Industries index (U.S. top 10, Canada top 5) get a headroom bonus like the other
+# bonuses; every other county gets 0 -- never a penalty, and low ranks are never read or shown (the
+# leader file is the PUBLIC leaders.json, which holds leaders only). Fetched from the website hourly so
+# review-tool updates reach the scorer without a redeploy; the bundled copy is the fallback.
+KEY_IND_URL=os.environ.get("KEY_IND_URL","https://www.fastlocations.ai/EDO/data/industry_scorecard/leaders.json").strip()
+KEY_IND_TTL=int(os.environ.get("KEY_IND_TTL_SEC","3600"))
+KEY_IND_TOP3_BONUS=6.0     # rank 1-3 in its country
+KEY_IND_LEADER_BONUS=4.0   # rank 4-10 (U.S.) / 4-5 (Canada)
+try: _KI_FALLBACK=_load("key_industries_leaders.json")
+except FileNotFoundError: _KI_FALLBACK={"industries":{}}
+_ki_cache={"data":None,"ts":0.0}
+def _fetch_key_ind():
+    if not KEY_IND_URL: return None
+    try:
+        req=urllib.request.Request(KEY_IND_URL,headers={"User-Agent":"FastLocations-scorer/1.0"})
+        with urllib.request.urlopen(req,timeout=8) as r:
+            d=json.loads(r.read().decode("utf-8"))
+        return d if isinstance(d,dict) and d.get("industries") else None
+    except Exception:
+        return None
+def get_key_ind():
+    now=_time.time()
+    if _ki_cache["data"] is not None and (now-_ki_cache["ts"])<KEY_IND_TTL:
+        return _ki_cache["data"]
+    d=_fetch_key_ind()
+    if d is None: d=_ki_cache["data"] if _ki_cache["data"] is not None else _KI_FALLBACK
+    _ki_cache["data"]=d; _ki_cache["ts"]=now
+    return d
+# NAICS (longest prefix wins) and use type -> Key Industry, used when the request switches the factor
+# on without naming the industry. Same table as intake.js keyIndustryFor().
+KEY_IND_NAICS={"311":"food_processing","3121":"food_processing","321":"wood_products","325":"chemicals",
+    "3254":"life_sciences","3391":"life_sciences","5417":"life_sciences","331":"metals_processing",
+    "332":"adv_mfg","333":"adv_mfg","334":"adv_mfg","3344":"semiconductors","335":"adv_mfg","336":"adv_mfg",
+    "3361":"ev_battery","3362":"ev_battery","3363":"ev_battery","335910":"ev_battery","3364":"aerospace_defense",
+    "484":"logistics","493":"logistics","488":"logistics","518":"data_center","551":"back_office",
+    "561":"back_office","5611":"back_office","5614":"back_office","524":"back_office","5242":"back_office"}
+KEY_IND_USE={"data_center":"data_center","warehouse_distribution":"logistics","office":"back_office",
+             "manufacturing":"adv_mfg"}
+def key_industry_for(crit):
+    ki=crit.get("key_industry") or {}
+    if not ki.get("on"): return None
+    ind=ki.get("industry")
+    if ind: return ind
+    u=crit.get("use_type") or {}
+    code="".join(ch for ch in str(u.get("naics") or "") if ch.isdigit())
+    for n in range(len(code),2,-1):
+        if code[:n] in KEY_IND_NAICS: return KEY_IND_NAICS[code[:n]]
+    return KEY_IND_USE.get(u.get("primary"))
+def _ki_lname(n):   # "Data centers" -> "data centers"; keeps "EV, battery and automotive"
+    return n if n[:2].isupper() else n[:1].lower()+n[1:]
+def key_ind_label(rank,g):
+    where="the U.S." if g=="US" else "Canada"
+    if rank<=3: return f"Top 3 in {where}"
+    if rank<=5: return f"Top 5 in {where}"
+    return f"Top 10 in {where}"
 try: BEA_COST=_load("county_bea.json")             # fips -> {earn_pow_pc, pcpi, pcpi_growth10}; BEA CAINC30 via build_bea_cost.py
 except FileNotFoundError: BEA_COST={}
 try: OCC=_load("county_occupation.json")           # fips -> occupation-group employment shares (%); Census ACS S2401 via build_occupation.py
@@ -1155,6 +1212,8 @@ def build_rationale(rank,r,pending):
             d,v=live[-1]; out.append(f'Its lowest scored factor is {DIM_PHRASE[d]} ({v}).')
     if r["preferred_bonus"]:
         out.append(f'It also earns a +{r["preferred_bonus"]} bonus for being in a preferred region.')
+    if r.get("key_industry_label"):
+        st=r["state"]; out.append(f'{st} is {r["key_industry_label"][0].lower()+r["key_industry_label"][1:]} in the FastLocations Key Industries index, which lifts this match.')
     null_dims=[d for d in DIMS if s[d] is None]
     if null_dims:
         nice=", ".join(d.replace("_"," ") for d in null_dims)
@@ -1191,6 +1250,7 @@ def build_rationale(rank,r,pending):
     if b.get("edo_coverage"): adj.append("a local-EDO coverage bonus")
     if b.get("property_access"): adj.append("a property-availability bonus")
     if b.get("verified_power"): adj.append("an EDO-verified power-capacity bonus")
+    if (bd.get("key_industry") or {}).get("lift"): adj.append(f'a Key Industries lift of {bd["key_industry"]["lift"]:.1f} points')
     p=bd.get("penalties") or {}
     if p.get("hazard"): adj.append(f'a natural-hazard penalty of {p["hazard"]:.1f} points')
     if p.get("water"): adj.append(f'a water-risk penalty of {p["water"]:.1f} points')
@@ -1323,6 +1383,14 @@ def run(criteria,top=10):
     pref=set(geo.get("preferred_regions") or [])
     need_mw=project_power_mw(criteria)
     if rtw=="preferred": pref|=RTW_STATES     # right-to-work states get the same +8 preference bonus
+    ki_id=key_industry_for(criteria); ki_info=None; ki_lead={}
+    if ki_id:
+        _kd=get_key_ind(); _ki=(_kd.get("industries") or {}).get(ki_id)
+        if _ki:
+            ki_lead={"US":_ki.get("US") or {},"CA":_ki.get("CA") or {}}
+            ki_info={"industry":ki_id,"name":_ki.get("name"),"built":_kd.get("built"),
+                     "leaders":{c:list(ki_lead[c]) for c in ("US","CA")}}
+        trace["key_industry"]=ki_id if _ki else f"{ki_id} (not found; no bonus)"
     results=[]
     # pass 1: raw weighted totals
     tmp=[]
@@ -1348,6 +1416,8 @@ def run(criteria,top=10):
         prop=round(PROPERTY_BONUS*max((property_scope_factor(e) for e in prop_edos),default=0.0),2)
         eng=d.get("energy") or {}
         pwr=POWER_BONUS if (eng.get("edo_mw") is not None and eng["edo_mw"]>=(need_mw or 0)) else 0.0
+        ki_rank=ki_lead.get(g,{}).get(d["ST_ABBREV"]) if ki_lead else None
+        kib=(KEY_IND_TOP3_BONUS if ki_rank<=3 else KEY_IND_LEADER_BONUS) if ki_rank else 0.0
         rel=None; final=None; damped=None
         if total is not None:
             # Reliability from the county's MARKET (market_pop: its metro's population), not just its
@@ -1369,6 +1439,12 @@ def run(criteria,top=10):
         wt_pen=round(WATER_PENALTY*(wt_p/100.0),2) if (wt_p is not None and final is not None) else 0.0
         if (hz_pen or wt_pen) and final is not None:
             final=round(max(0.0,final-hz_pen-wt_pen),2)
+        # Key Industries lift: its OWN last step on the remaining headroom (not in the bonus pool), so it
+        # is the same increasing transform for every county of a state -> counties within one state keep
+        # their order; only leader states move against other states. 0 when the factor is off.
+        ki_lift=0.0
+        if kib and final is not None:
+            ki_lift=round((100-final)*kib/40.0,2); final=round(final+ki_lift,2)
         results.append({"geoid":f,"geo_system":g,"county":d["NAME"],"state":d["ST_ABBREV"],
                         "country":("Canada" if g=="CA" else "US"),
                         "lat":d.get("lat"),"lon":d.get("lon"),
@@ -1376,6 +1452,8 @@ def run(criteria,top=10):
                         "sub_scores":scores,"weighted_total":total,"preferred_bonus":bonus,"coverage_bonus":cov,
                         "property_bonus":prop,"has_listed_properties":bool(prop_edos),
                         "power_bonus":pwr,"energy":energy_facts(eng),
+                        "key_industry_bonus":kib,
+                        "key_industry_label":(f'{key_ind_label(ki_rank,g)} for {_ki_lname((ki_info or {}).get("name") or "this industry")}' if ki_rank else None),
                         "property_edos":[e["organization"] for e in prop_edos],
                         "hazard_penalty":hz_pen,"hazard_exposure":(ALLFEAT[f].get("nri_risk") if hz_pref else None),
                         "water_penalty":wt_pen,
@@ -1387,6 +1465,7 @@ def run(criteria,top=10):
                             "weighted_total":total,
                             "reliability_damping":(round(damped-total,2) if (damped is not None and total is not None) else 0.0),
                             "bonuses":{"preferred_region":bonus,"edo_coverage":cov,"property_access":prop,"verified_power":pwr},
+                            "key_industry":{"bonus":kib,"lift":ki_lift},   # applied last: final += (100-final)*bonus/40
                             "penalties":{"hazard":hz_pen,"water":wt_pen},
                             "factors_scored":len([1 for dim in DIMS if scores[dim] is not None]),
                             "factors_total":len(DIMS)},
@@ -1435,6 +1514,7 @@ def run(criteria,top=10):
     other_notable=[{"county":r["county"],"state":r["state"],"country":r["country"],
                     "msa":r.get("msa"),"final_score":r["final_score"],"lat":r.get("lat"),"lon":r.get("lon")} for r in other[:top]]
     out_extra={"labor_request":LAB.requested_summary(criteria)} if lab else {}
+    if ki_info: out_extra["key_industry"]=ki_info
     return {"schema_version":"1.0","trace":trace,"weights_used":w,**out_extra,
             "dimensions_live":["workforce","demographics","logistics","incentives","real_estate","cost","safety","market_size","infrastructure","livability","innovation"],
             "dimensions_pending_data":[],
