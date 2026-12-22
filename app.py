@@ -11,6 +11,8 @@ Routes:
   GET  /health   -> data load status (open this in a browser to confirm the API is up)
   POST /match    -> body = ProjectCriteria JSON; returns ranked results + serving EDO (?top=N, default 5)
                     (workforce.occupations, if given, adds occupation labor scoring - see labor.py)
+                    ?format=surface -> every candidate county as a compact row (sub-scores + score terms) for
+                    the map's "Describe your project" fit layer; top capped at 25 (scorer.surface_out)
   POST /labor/rank     -> body = ProjectCriteria with workforce.occupations; every US metro and Canadian
                           economic region ranked for those roles (?top=N default 10, ?nonmetro=1)
   POST /labor/place    -> body = ProjectCriteria + "area" (OEWS area / ER code), "country", "states": one
@@ -163,10 +165,12 @@ def match():
     if request.method=="OPTIONS":
         return ("",204)
     crit=request.get_json(force=True,silent=True) or {}
+    surface=request.args.get("format")=="surface"   # map "Describe your project": every county, compact (scorer.surface_out)
     try: top=int(request.args.get("top",5))
     except ValueError: top=5
+    if surface: top=max(1,min(top,25))               # full detail only for the top few; the rows cover the rest
     stripped=strip_labor(crit) if not labor_allowed() else False
-    out=scorer.run(crit,top=top)
+    out=scorer.run(crit,top=top,surface=surface)
     if stripped: out["labor_access"]="workforce.occupations ignored: occupation labor scoring is part of AI+Plus"
     return jsonify(out)
 

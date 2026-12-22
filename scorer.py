@@ -1258,7 +1258,39 @@ def build_rationale(rank,r,pending):
         out.append("Beyond the factor scores, the total reflects "+", ".join(adj)+".")
     return " ".join(out)
 
-def run(criteria,top=10):
+# SURFACE OUTPUT (map "Describe your project", 2026-12-22): every candidate in a compact row, so the map
+# can colour all counties and re-weight them in the browser without asking again. A row carries the
+# eleven sub-scores (DIMS order) and the terms run() applies after the weighted average, so the browser
+# rebuilds final_score exactly: total = weighted average over non-null dims (CA: market_size weight at
+# least CA_MARKET_WEIGHT) -> damped = 50 + (total-50)*rel -> + (100-damped)*min(b/40,1) -> - pen
+# (floor 0) -> + (100-final)*k/40. The top results keep their full detail (rationale, EDOs, energy).
+def _rel_raw(f):   # run()'s reliability before it is rounded for display
+    mkt=market_pop(ALLFEAT[f]); return mkt/(mkt+SCALE_DAMP_K)
+def surface_out(results,top_results,served,w,trace,out_extra,spread):
+    rows=[]; edos={}
+    for r in results:
+        bd=r["score_breakdown"]["bonuses"]
+        es=[e["objectid"] for e in r["serving_edos"][:3]]
+        for e in r["serving_edos"][:3]: edos.setdefault(e["objectid"],[e["organization"],e["category"]])
+        rows.append({"id":("us-" if r["geo_system"]=="US" else "ca-")+str(r["geoid"]),
+                     "n":r["county"],"st":r["state"],
+                     "s":[r["sub_scores"][d] for d in DIMS],
+                     "rel":(None if r["reliability"] is None else round(_rel_raw(r["geoid"]),6)),"b":round(sum(bd.values()),2),
+                     "pen":round(r["hazard_penalty"]+r["water_penalty"],2),"k":r["key_industry_bonus"],
+                     "f":r["final_score"],"sv":1 if r["geoid"] in served else 0,"e":es,
+                     "ckwh":((r.get("energy") or {}).get("ind_ckwh")),
+                     "ki":r.get("key_industry_label"),"pr":1 if r.get("has_listed_properties") else 0})
+    return {"schema_version":"1.0","format":"surface","trace":trace,"weights_used":w,**out_extra,
+            "dims":DIMS,"ca_market_weight":CA_MARKET_WEIGHT,"max_per_region":MAX_PER_REGION,
+            "max_per_division":(MAX_PER_DIVISION if spread else 0),"division":DIVISION,
+            "rows":rows,"edos":edos,
+            "top":[{k:r[k] for k in ("geoid","county","state","final_score","rationale","msa","energy",
+                                      "key_industry_label","property_edos")}
+                   |{"id":("us-" if r["geo_system"]=="US" else "ca-")+str(r["geoid"]),
+                     "serving_edos":[{k:e[k] for k in ("objectid","organization","category")} for e in r["serving_edos"][:4]]}
+                   for r in top_results]}
+
+def run(criteria,top=10,surface=False):
     w={**DEFAULT_WEIGHTS,**(criteria.get("weights") or {})}
     # Scenarios saved while DAI had its own slider still carry a `dai` weight; it now lives in workforce.
     if "dai" in w:
@@ -1515,6 +1547,7 @@ def run(criteria,top=10):
                     "msa":r.get("msa"),"final_score":r["final_score"],"lat":r.get("lat"),"lon":r.get("lon")} for r in other[:top]]
     out_extra={"labor_request":LAB.requested_summary(criteria)} if lab else {}
     if ki_info: out_extra["key_industry"]=ki_info
+    if surface: return surface_out(results,top_results,served,w,trace,out_extra,spread)
     return {"schema_version":"1.0","trace":trace,"weights_used":w,**out_extra,
             "dimensions_live":["workforce","demographics","logistics","incentives","real_estate","cost","safety","market_size","infrastructure","livability","innovation"],
             "dimensions_pending_data":[],
