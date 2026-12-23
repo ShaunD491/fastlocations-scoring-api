@@ -10,6 +10,31 @@
   const API_BASE = 'https://fastlocations-scoring-api-production.up.railway.app';
 
   const form = document.getElementById('intakeForm');
+
+  // ---- Save to My Projects (/js/fl-projects.js) beside each best-match organization ----
+  // Only Ai+Plus organizations (they have a dashboard id), which is what My Projects saves
+  // from the map and the dashboards, so the same organization is never saved twice.
+  let saveOrgs = {};
+  const canSave = function () { return !!window.FLProjects && window.FLProjects.canSave(); };
+  function orgSaveBtn(e) {
+    if (!e || !e.objectid || !/^\d+$/.test(String(e.objectid)) || !canSave()) return '';
+    saveOrgs[e.objectid] = e;
+    return ' ' + window.FLProjects.saveButton('edo:plus:' + e.objectid, 'data-fl-oid="' + e.objectid + '"');
+  }
+  document.addEventListener('click', function (ev) {
+    const b = ev.target.closest && ev.target.closest('.flp-save[data-fl-oid]');
+    if (!b || !canSave()) return;
+    const oid = b.getAttribute('data-fl-oid'), e = saveOrgs[oid] || {};
+    const S = window.FLProjects;
+    // The map layer has the address and coordinates the project map needs; fall back to
+    // what the match itself carries if the lookup fails.
+    b.disabled = true;
+    S.lookup('plus', oid).catch(function () { return null; }).then(function (a) {
+      b.disabled = false;
+      const item = S.edoItem('plus', a || { OBJECTID: +oid, Organization: e.organization, Category: e.category, Embed: e.embed_url });
+      S.toggle(item, b);
+    });
+  });
   let lastResults = null;   // the most recent /match response, for the plan and for saved scenarios
   const $ = (n) => form.querySelector('[name="' + n + '"]');
   const num = (n) => { const v = $(n).value.trim(); return v === '' ? null : Number(v); };
@@ -92,30 +117,140 @@
   refreshWeights();
 
   // ---- Use-type presets: picking a use type re-sets the weight sliders to a sensible default ----
-  const USE_PRESETS = {
-    // Innovation is its own dimension as of this version. Warehouse and flex barely move on it;
-    // R&D leans on it hardest, second only to workforce -- an R&D site still has to be staffable.
-    // Each preset sums to 100 (test_scorer.py checks it).
-    manufacturing:          { workforce:26, cost:17, real_estate:10, incentives:11, infrastructure:8,  logistics:8,  market_size:5,  livability:4, safety:4, demographics:4,  innovation:3 },
-    warehouse_distribution: { workforce:19, cost:14, real_estate:12, incentives:8,  infrastructure:6,  logistics:23, market_size:8,  livability:3, safety:4, demographics:2,  innovation:1 },
-    data_center:            { workforce:14, cost:14, real_estate:10, incentives:11, infrastructure:23, logistics:6,  market_size:8,  livability:3, safety:4, demographics:3,  innovation:4 },
-    // Office is led by talent: workforce, education (demographics) and the knowledge economy (innovation)
-    // carry 48, with market size and livability for scale and staff attraction. Cost, real estate and safety
-    // carry 16 -- it was 30, which put affordable logistics counties (Wood OH, Platte MO) in the Office Top 5.
-    office:                 { workforce:26, cost:8,  real_estate:4,  incentives:4,  infrastructure:2,  logistics:6,  market_size:14, livability:10, safety:4, demographics:12, innovation:10 },
-    // R&D runs the lowest cost weight of any use type: these projects compete for scarce talent and
-    // proximity to research, and rarely site on operating cost. What they do care about is land to
-    // build a campus on, so the points come off cost and go to innovation and real estate.
-    r_and_d:                { workforce:24, cost:5,  real_estate:9,  incentives:8,  infrastructure:7,  logistics:3,  market_size:6,  livability:7, safety:4, demographics:5,  innovation:22 },
-    flex:                   { workforce:23, cost:16, real_estate:13, incentives:10, infrastructure:8,  logistics:9,  market_size:6,  livability:5, safety:5, demographics:3,  innovation:2 },
-    mixed:                  { workforce:23, cost:17, real_estate:13, incentives:9,  infrastructure:8,  logistics:8,  market_size:6,  livability:5, safety:5, demographics:3,  innovation:3 }
-  };
+  // The weights live in use_presets.js (loaded before this file), shared with Describe your project on the map.
+  const USE_PRESETS = window.FL_USE_PRESETS || {};
   const useSel = $('use_primary');
   if (useSel) useSel.addEventListener('change', function () {
     const p = USE_PRESETS[useSel.value]; if (!p) return;
     sliders.forEach(function (s) { if (p[s.dataset.w] != null) s.value = p[s.dataset.w]; });
     refreshWeights();
   });
+
+  // ---- Industry (NAICS): picker, industry profile, Industry Fit on the matches ----
+  // The profiles and per-county scores are the EDO Portal's Industry Fit data (js/naics_picker.js).
+  const optText = (sel) => { const o = {}; [...$(sel).options].forEach(function (x) { o[x.value] = x.textContent.trim(); }); return o; };
+  const chipText = (group) => { const o = {}; form.querySelectorAll('[data-group="' + group + '"] input').forEach(function (i) { o[i.value] = i.parentElement.textContent.trim(); }); return o; };
+  const DIM_LABEL = { workforce: 'workforce', cost: 'cost', real_estate: 'real estate', incentives: 'incentives', infrastructure: 'infrastructure',
+                      logistics: 'logistics', market_size: 'market size', livability: 'livability', safety: 'safety', demographics: 'demographics', innovation: 'innovation' };
+  let naicsPicker = null, naicsCode = null;
+  const naicsSize = (code3) => window.FLNaics.sizeFor(code3, num('hc_initial'));
+  function listText(a) { return a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  function showNaicsProfile() {
+    const box = document.getElementById('naicsProfile');
+    const m = naicsCode && window.FLNaics.meta(naicsCode);
+    if (!m) { box.hidden = true; return; }
+    const size = naicsSize(naicsCode), sp = m.sizes[size], E = window.FLNaics.esc;
+    const skills = chipText('skills'), incs = chipText('incentives'), uses = optText('use_primary'), edus = optText('education');
+    const top = Object.keys(sp.weights).sort(function (a, b) { return sp.weights[b] - sp.weights[a]; }).slice(0, 4)
+      .map(function (k) { return DIM_LABEL[k] + ' ' + Math.round(sp.weights[k] * 100) + '%'; });
+    document.getElementById('npTitle').textContent = naicsCode + ' ' + m.title;
+    document.getElementById('npBody').innerHTML =
+      'FastLocations models a ' + window.FLNaics.sizeLabel(size) + ' project in this industry (about ' + sp.spec.headcount.toLocaleString() + ' jobs' +
+      (num('hc_initial') ? ', the closest size to your headcount' : '') + ') as <b>' + E(uses[m.use] || m.use) + '</b>, hiring ' +
+      E(listText(m.skills.map(function (k) { return (skills[k] || k).toLowerCase(); }))) + ', with an education priority of <b>' + E(edus[m.edu] || m.edu) +
+      '</b>, valuing ' + E(listText(sp.incentives.map(function (k) { return (incs[k] || k).toLowerCase(); }))) +
+      ', and weighted toward ' + E(listText(top)) + '. Applying the profile sets those fields; you can change any of them afterwards. ' +
+      'Whether or not you apply it, each match will show its Industry Fit score for this industry.';
+    document.getElementById('npMsg').textContent = '';
+    box.hidden = false;
+  }
+  function applyNaicsProfile() {
+    const m = naicsCode && window.FLNaics.meta(naicsCode);
+    if (!m) return;
+    const sp = m.sizes[naicsSize(naicsCode)];
+    // The industry's weights replace the use-type preset, so set the use type without its change handler.
+    setSelect('use_primary', m.use);
+    setGroup('skills', m.skills);
+    setSelect('education', m.edu);
+    setIncentives(sp.incentives);
+    setWeights(sp.weights);
+    document.getElementById('npMsg').textContent = 'Applied: use type, skills, education, incentive priorities and factor weights.';
+    form.dispatchEvent(new Event('change', { bubbles: true }));   // saves the draft
+  }
+  if (window.FLNaics) {
+    naicsPicker = window.FLNaics.attach($('naics'), {
+      onPick: function (code3) { naicsCode = code3; showNaicsProfile(); setTimeout(syncKeyIndustry, 0); }
+    });
+    document.getElementById('npApply').addEventListener('click', applyNaicsProfile);
+    $('hc_initial').addEventListener('input', function () { if (naicsCode) showNaicsProfile(); });
+  }
+
+  // ---- Key Industries lift (2026-12-20): opt-in; scorer.py key_industry, same table as KEY_IND_NAICS ----
+  const KI_NAICS = { '311': 'food_processing', '3121': 'food_processing', '321': 'wood_products', '325': 'chemicals',
+    '3254': 'life_sciences', '3391': 'life_sciences', '5417': 'life_sciences', '331': 'metals_processing',
+    '332': 'adv_mfg', '333': 'adv_mfg', '334': 'adv_mfg', '3344': 'semiconductors', '335': 'adv_mfg', '336': 'adv_mfg',
+    '3361': 'ev_battery', '3362': 'ev_battery', '3363': 'ev_battery', '335910': 'ev_battery', '3364': 'aerospace_defense',
+    '484': 'logistics', '493': 'logistics', '488': 'logistics', '518': 'data_center', '551': 'back_office',
+    '561': 'back_office', '5611': 'back_office', '5614': 'back_office', '524': 'back_office', '5242': 'back_office' };
+  const KI_USE = { data_center: 'data_center', warehouse_distribution: 'logistics', office: 'back_office', manufacturing: 'adv_mfg' };
+  let kiManual = false;
+  function keyIndustryFor() {
+    const code = ((str('naics') || '').match(/^\s*(\d{2,6})/) || [])[1] || '';
+    for (let n = code.length; n >= 3; n--) { if (KI_NAICS[code.slice(0, n)]) return KI_NAICS[code.slice(0, n)]; }
+    return KI_USE[$('use_primary').value] || '';
+  }
+  function syncKeyIndustry() {
+    const sel = $('ki_industry'), on = $('ki_on'), box = document.getElementById('kiOpt');
+    if (!sel || !on) return;
+    if (!kiManual) sel.value = keyIndustryFor();
+    on.disabled = !sel.value;
+    if (!sel.value) on.checked = false;
+    if (box) box.classList.toggle('ki-off', !sel.value);
+  }
+  if ($('ki_industry')) {
+    $('ki_industry').addEventListener('change', function () { kiManual = true; syncKeyIndustry(); });
+    $('use_primary').addEventListener('change', syncKeyIndustry);
+    $('naics').addEventListener('change', syncKeyIndustry);
+    $('naics').addEventListener('input', function () { setTimeout(syncKeyIndustry, 0); });
+    syncKeyIndustry();
+  }
+
+  // Adds each match's Industry Fit score for the chosen industry, at the size its headcount implies,
+  // with the industry already in that county. Runs after the cards are drawn; nothing waits on it.
+  async function addIndustryFit(data) {
+    const F = window.FLNaics;
+    if (!F) return;
+    let code3, geo, names;
+    try {
+      await F.load();
+      code3 = F.resolve(str('naics'));
+      if (!code3) return;
+      [geo, names] = await Promise.all([F.geo(code3), F.names()]);
+    } catch (_) {
+      // Say so rather than leave the matches looking as if the industry was ignored.
+      const cap0 = document.querySelector('#results .cap');
+      if (code3 && cap0 && lastResults === data && !document.getElementById('indfitCap'))
+        cap0.insertAdjacentHTML('afterend', '<p class="cap" id="indfitCap">Industry Fit scores for NAICS ' + code3 +
+          ' could not be loaded just now, so these matches show without them. Generate again in a moment.</p>');
+      return;
+    }
+    if (lastResults !== data) return;            // a newer search has replaced these cards
+    const m = F.meta(code3), size = naicsSize(code3), si = ['small', 'medium', 'large'].indexOf(size);
+    const what = F.sizeLabel(size) + ' ' + F.esc(m.title.toLowerCase()) + ' project';
+    const cards = document.querySelectorAll('#results .result');
+    data.results.forEach(function (r, i) {
+      const card = cards[i], row = geo.g[r.geoid];
+      if (!card || card.querySelector('.indfit')) return;
+      const s = row ? row[si] : null, ct = F.clusterText(row, { lq: false });
+      const html = '<div class="indfit">' + F.pill(s) + '<div><b>Industry Fit: ' + (s == null ? 'not scored' : F.bandName(s).toLowerCase()) + '</b> for a ' + what +
+        (ct ? '<br><span class="indfit-note">Industry already here: ' + ct + '</span>' : '') + '</div></div>';
+      (card.querySelector('.rationale') || card.querySelector('.edo')).insertAdjacentHTML('beforebegin', html);
+    });
+    const byName = {};
+    Object.keys(names).forEach(function (g) { byName[names[g]] = g; });
+    document.querySelectorAll('#results .otherrow').forEach(function (el, i) {
+      const o = (data.other_notable || [])[i], row = o && geo.g[byName[o.county + ', ' + o.state]];
+      if (!row || el.querySelector('.fln-pill')) return;
+      el.querySelector('.score').insertAdjacentHTML('beforebegin', F.pill(row[si]).replace('title="', 'title="Industry Fit: '));
+    });
+    const cap = document.querySelector('#results .cap');
+    if (cap && !document.getElementById('indfitCap')) {
+      cap.insertAdjacentHTML('afterend', '<p class="cap" id="indfitCap"><b>Industry Fit</b> (NAICS ' + code3 + ', ' + F.esc(m.title) + ', ' + size +
+        ' project) scores each location for this industry the way the EDO Portal does, including the industry base already there. ' +
+        '50 is the typical county for this project; 70+ is a strong fit, under 40 a weak one. ' +
+        F.esc(F.sourceNote()) + '</p>');
+    }
+  }
 
   function normalizedWeights() {
     const raw = sliders.map(s => Number(s.value));
@@ -142,6 +277,7 @@
         notes: str('notes') || ""
       },
       use_type: { primary: $('use_primary').value, naics: str('naics'), description: "" },
+      key_industry: { on: !!($('ki_on') && $('ki_on').checked && $('ki_industry').value), industry: ($('ki_industry') && $('ki_industry').value) || null },
       facility: {
         type: $('facility_type').value,
         building_sqft: range('bldg_min', 'bldg_max'),
@@ -237,6 +373,7 @@
       const data = await submitToBackend(c);
       lastResults = data;
       renderResults(data);
+      trackSearch(c, data);
       const panel = document.getElementById('flSubmitPanel');
       if (panel) {
         panel.style.display = '';
@@ -291,6 +428,46 @@
     return (v == null ? '' : String(v)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  // Tell the EDO Portal which organizations' territories showed up (its monthly "Your results").
+  // Only names, places and ranks are sent; nothing the user typed about the project except its use type.
+  function trackSearch(c, data) {
+    if (!data || !data.results || !navigator.sendBeacon) return;
+    const hits = [];
+    data.results.forEach(function (r, i) {
+      (r.serving_edos || []).forEach(function (e) {
+        if (e && e.objectid != null) hits.push({ org: String(e.objectid), place: r.county + ', ' + r.state, rank: i + 1 });
+      });
+    });
+    if (!hits.length) return;
+    const sel = $('use_primary');
+    const use = sel && sel.selectedIndex >= 0 && sel.value ? sel.options[sel.selectedIndex].text : '';
+    const url = /(^|\.)fastlocations\.ai$/i.test(location.hostname) ? '/EDO/api.php?action=track' : 'https://www.fastlocations.ai/EDO/api.php?action=track';
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    try { navigator.sendBeacon(url, JSON.stringify({ kind: 'search', use: use, hits: hits })); } catch (e) {}
+  }
+
+  // Power facts from the Energy Availability data (scorer energy_facts): price, nearest high-voltage
+  // substation, and any published spare capacity. Omitted when the county has none of them.
+  function powerLine(r) {
+    const e = r.energy;
+    if (!e) return '';
+    const bits = [];
+    if (e.ind_ckwh != null) {
+      const basis = e.price_basis === 'state_average' ? ' (state average)' : e.price_basis === 'all_classes' ? ' (all customers)'
+                  : e.price_basis === 'city_benchmark' ? ' CAD' : '';
+      bits.push('Industrial power <b>' + e.ind_ckwh.toFixed(2) + '&cent;/kWh</b>' + basis +
+        (e.ind_utility ? ' from ' + escHtml(e.ind_utility) : '') +
+        (e.state_avg_ind_ckwh != null && e.price_basis !== 'state_average' ? ' &middot; state avg ' + e.state_avg_ind_ckwh.toFixed(2) + '&cent;' : ''));
+    }
+    if (e.hv_km != null) bits.push('Nearest ' + (e.hv_kv ? Math.round(e.hv_kv) + ' kV ' : '') + 'substation <b>' + e.hv_km + ' km</b>' + (e.hv_name ? ' (' + escHtml(e.hv_name) + ')' : ''));
+    (e.capacity || []).forEach(function (c) {
+      bits.push((c.edo_verified ? '<span class="pwr-edo">EDO-verified</span> ' : 'Published: ') + '<b>' + c.mw + ' MW</b> available at ' + escHtml(c.name || 'a site'));
+    });
+    if (!bits.length) return '';
+    return '<div class="pwrline"><span class="edolabel">Power:</span> ' + bits.join(' &middot; ') +
+      ' <a href="https://www.fastlocations.ai/energy/energy_availability.html" target="_blank" rel="noopener">Energy data &#8599;</a></div>';
+  }
+
   function renderResults(data) {
     const wrap = document.getElementById('results');
     if (!data || !data.results || !data.results.length) {
@@ -301,6 +478,7 @@
     // list, so its chip never rendered even though it was scored.
     const allDims = ['workforce','cost','real_estate','incentives','infrastructure','logistics','market_size','safety','demographics','livability','innovation'];
     const dimLabel = function (d) { return d.replace(/_/g, ' '); };
+    saveOrgs = {};
     // Only show dimensions that have data for at least one result, so we never imply data that isn't
     // there. (The old note here claimed infrastructure/safety/livability were missing for Canada --
     // that is stale: Canadian results now return every factor.)
@@ -311,6 +489,9 @@
       // The scorer takes the best match per region first so the list is not clustered in one area.
       (data.trace.division_spread ? ' The list takes the strongest match from each region first, so it covers more of the map.' : '') +
       '</p>' +
+      (data.key_industry ? '<p class="cap"><b>Key Industries</b> is on for <b>' + escHtml(data.key_industry.name) + '</b>: locations in the leading states and provinces ' +
+        '(U.S. top 10: ' + escHtml((data.key_industry.leaders.US || []).join(', ')) + '; Canada top 5: ' + escHtml((data.key_industry.leaders.CA || []).join(', ')) +
+        ') get a small lift. Other locations keep their score.</p>' : '') +
       // Warn when a proximity place couldn't be geocoded -- otherwise the user sees an unfiltered
       // result set and believes the distance constraint was applied.
       ((data.trace.market_proximity_unresolved || []).length
@@ -353,7 +534,7 @@
         var propTag = propEdos.indexOf(e.organization) >= 0
           ? ' <span class="proptag">(&#9733; Properties Available)</span>'
           : '';
-        return '<div class="edoline"><span class="edolabel">' + label + ':</span> ' + name + ' <span class="cat">(' + e.category + ')</span>' + dash + propTag + '</div>';
+        return '<div class="edoline"><span class="edolabel">' + label + ':</span> ' + name + ' <span class="cat">(' + e.category + ')</span>' + dash + propTag + orgSaveBtn(e) + '</div>';
       };
       const local = pick(LOCAL), regional = pick(REGIONAL), utility = pick(UTILITY), state = pick(STATE);
       let edoHtml;
@@ -378,6 +559,9 @@
         if (bo.preferred_region) parts.push('<span class="bdterm pos">Preferred region <b>+' + bo.preferred_region + '</b></span>');
         if (bo.edo_coverage) parts.push('<span class="bdterm pos">Local EDO coverage <b>+' + bo.edo_coverage + '</b></span>');
         if (bo.property_access) parts.push('<span class="bdterm pos">Property availability <b>+' + bo.property_access + '</b></span>');
+        if (bo.verified_power) parts.push('<span class="bdterm pos" title="The local EDO reports enough available power, reviewed by FastLocations">EDO-verified power <b>+' + bo.verified_power + '</b></span>');
+        var kl = bd.key_industry || {};
+        if (kl.lift) parts.push('<span class="bdterm pos" title="FastLocations Key Industries index: ' + escHtml(r.key_industry_label || '') + '">Key Industries: ' + escHtml((r.key_industry_label || '').replace(/ for .*$/, '')) + ' <b>+' + kl.lift.toFixed(1) + '</b></span>');
         var pe = bd.penalties || {};
         if (pe.hazard) parts.push('<span class="bdterm neg">Hazard exposure <b>&minus;' + pe.hazard.toFixed(1) + '</b></span>');
         if (pe.water) parts.push('<span class="bdterm neg">Water risk <b>&minus;' + pe.water.toFixed(1) + '</b></span>');
@@ -389,15 +573,18 @@
         '<div class="rhead"><span class="rank">' + (i + 1) + '</span>' +
         '<span class="place">' + r.county + ', ' + r.state + (r.msa ? ' <span class="msa">(' + r.msa + (r.country === 'Canada' ? ' CMA' : ' MSA') + ')</span>' : '') + '</span>' +
         '<span class="score"><span class="flscore-cap">FastLocations Score</span><span class="flscore-val">' + r.final_score + '</span></span></div>' +
-        '<div class="subs">' + chips + '</div>' + bdHtml +
+        '<div class="subs">' + chips + '</div>' + bdHtml + powerLine(r) +
         (r.rationale ? '<p class="rationale">' + r.rationale + '</p>' : '') +
         '<div class="edo">' + edoHtml + '</div></div>';
     });
-    // Other notable matches: top-scoring counties NOT tied to an AI+Plus / EDO account.
-    var other = data.other_notable || [];
+    // Other notable matches: the next-best counties (scorer.py, 2026-12-17). Hidden on 2026-12-17 at
+    // the owner's request; the scorer still returns them, so set SHOW_OTHER_NOTABLE to true to bring
+    // the section back with no other change.
+    var SHOW_OTHER_NOTABLE = false;
+    var other = SHOW_OTHER_NOTABLE ? (data.other_notable || []) : [];
     if (other.length) {
       html += '<div class="othersec"><h3>Other Notable Matches</h3>' +
-        '<p class="cap">High-scoring locations not currently tied to an AI+Plus account.</p>';
+        '<p class="cap">More high-scoring locations for this project. Some score above the matches shown, which are chosen to cover different organizations and regions.</p>';
       other.forEach(function (o) {
         html += '<div class="otherrow"><span class="place">' + o.county + ', ' + o.state + (o.msa ? ' <span class="msa">(' + o.msa + (o.country === 'Canada' ? ' CMA' : ' MSA') + ')</span>' : '') + '</span>' +
           '<span class="score"><span class="flscore-cap">FastLocations Score</span>' +
@@ -407,6 +594,7 @@
     }
     wrap.innerHTML = html;
     initResultsMap(data.results);
+    addIndustryFit(data);
   }
 
   function initResultsMap(results) {
@@ -466,7 +654,16 @@
   // opened a scenario file that carried one).
   const planMsg = document.getElementById('planMsg');
   const planMsgDefault = planMsg ? planMsg.textContent : '';
+  // The scenario picker can be opened from the hero or from the row under the
+  // matches, so what it has to say goes to both ends of the page. The hero
+  // copy starts empty and clears again on reset: the standing explanation
+  // belongs under the buttons it explains, not in the hero.
+  const heroMsg = document.getElementById('scenarioMsgTop');
   function say(t, bad) {
+    if (heroMsg) {
+      heroMsg.textContent = t || '';
+      heroMsg.classList.toggle('is-bad', !!bad);
+    }
     if (!planMsg) return;
     planMsg.textContent = t || planMsgDefault;
     planMsg.style.color = bad ? '#9a2017' : '';
@@ -560,6 +757,8 @@
     populateRegions(); updateUnits();
     incOrder.length = 0; renumberIncentives();
     refreshWeights();
+    if (naicsPicker) naicsPicker.refresh();
+    kiManual = false; syncKeyIndustry();
   }
 
   function applyCriteria(c, opts) {
@@ -582,6 +781,11 @@
     // a full scenario carries its own weights, applied below, so no preset.
     if (setSelect('use_primary', u.primary) && useSel && opts.partial) useSel.dispatchEvent(new Event('change'));
     setText('naics', u.naics);
+    if (naicsPicker) naicsPicker.refresh();
+    const ki = c.key_industry || {};
+    kiManual = !!(ki.industry && setSelect('ki_industry', ki.industry));
+    syncKeyIndustry();
+    if ($('ki_on') && !$('ki_on').disabled) $('ki_on').checked = !!ki.on;
 
     setSelect('facility_type', f.type);
     if (f.building_sqft) { setText('bldg_min', f.building_sqft.min); setText('bldg_max', f.building_sqft.max); }
@@ -654,7 +858,7 @@
   }
   function openScenario(file) {
     const reader = new FileReader();
-    reader.onerror = function () { say('That file could not be read.', true); };
+    reader.onerror = function () { say('Your browser could not open that file. If it is in OneDrive or another synced folder, wait a moment for it to finish syncing and try again, or copy it to your Downloads folder and open it from there. Nothing on screen has changed.', true); };
     reader.onload = function () {
       let doc;
       try { doc = JSON.parse(String(reader.result)); } catch (_) { say('That file is not a saved scenario. Nothing on screen has changed.', true); return; }
@@ -685,11 +889,18 @@
     reader.readAsText(file);
   }
   const saveBtn = document.getElementById('saveScenarioBtn');
-  const openBtn = document.getElementById('openScenarioBtn');
   const fileInput = document.getElementById('scenarioFile');
   if (saveBtn) saveBtn.addEventListener('click', saveScenario);
-  if (openBtn && fileInput) {
-    openBtn.addEventListener('click', function () { fileInput.value = ''; fileInput.click(); });
+  if (fileInput) {
+    // Two buttons, one picker: the hero copy for anyone arriving with a file,
+    // the one under the matches for anyone finishing a run. Clearing the value
+    // first lets the same file be picked twice in a row — otherwise the second
+    // pick fires no change event at all.
+    function pickScenario() { say(''); fileInput.value = ''; fileInput.click(); }
+    ['openScenarioBtn', 'openScenarioTop'].forEach(function (id) {
+      const b = document.getElementById(id);
+      if (b) b.addEventListener('click', pickScenario);
+    });
     fileInput.addEventListener('change', function () { if (fileInput.files && fileInput.files[0]) openScenario(fileInput.files[0]); });
   }
 
@@ -798,7 +1009,119 @@
     });
   }
 
+  // ---- My Projects (/js/fl-projects.js) ----
+  // "Save to My Projects" turns these answers into a project's requirements (FLProjects.saveIntake),
+  // and My Projects' "Open in Find a Location" comes back here as ?myproject=<id>: the form is filled
+  // from the intake saved on that project, with any requirement changed in My Projects laid over it.
+  const projBtn = document.getElementById('saveProjectBtn');
+  // The organization saved for each match: the first Ai+Plus one (it has a dashboard id) in the order the
+  // match shows them (local, regional, utility, state, then any other), the same one its Save button saves.
+  const ORG_TIERS = [['Local Development Agency', 'Chamber of Commerce', 'Port/Airport Authority', 'Megasite', 'Industrial Park'],
+    ['Regional Development Agency'], ['Utility'], ['State Agency']];
+  function matchOrg(r) {
+    const edos = (r.serving_edos || []).filter(function (e) { return e && /^\d+$/.test(String(e.objectid || '')); });
+    for (let t = 0; t < ORG_TIERS.length; t++) {
+      for (let j = 0; j < edos.length; j++) if (ORG_TIERS[t].indexOf(edos[j].category) >= 0) return edos[j];
+    }
+    return edos[0] || null;
+  }
+  // One project item per match, with the map layer's address and coordinates where the lookup answers in time.
+  function matchItems() {
+    const S = window.FLProjects, list = (lastResults && lastResults.results) || [], seen = {};
+    const picks = [];
+    list.forEach(function (r, i) {
+      const e = matchOrg(r);
+      if (e && !seen[e.objectid]) { seen[e.objectid] = true; picks.push({ r: r, e: e, rank: i + 1 }); }
+    });
+    const timeout = new Promise(function (res) { setTimeout(res, 5000, null); });
+    return Promise.all(picks.map(function (x) {
+      const look = S.lookup('plus', x.e.objectid).catch(function () { return null; });
+      return Promise.race([look, timeout]).then(function (a) {
+        const item = S.edoItem('plus', a || { OBJECTID: +x.e.objectid, Organization: x.e.organization, Category: x.e.category, Embed: x.e.embed_url });
+        if (!a) { item.locName = S.place(x.r.county, x.r.state); item.lat = +x.r.lat; item.lng = +x.r.lon; }
+        item.figs = [['Find a Location match', '#' + x.rank], ['FastLocations Score', String(x.r.final_score)]];
+        item.note = 'Find a Location match #' + x.rank + ': ' + x.r.county + ', ' + x.r.state + ', FastLocations Score ' + x.r.final_score + '.';
+        return item;
+      });
+    }));
+  }
+  if (projBtn && canSave()) {
+    projBtn.hidden = false;
+    projBtn.addEventListener('click', function () {
+      const label = projBtn.textContent;
+      projBtn.disabled = true; projBtn.textContent = 'Getting the matches…';
+      matchItems().catch(function () { return []; }).then(function (items) {
+        projBtn.disabled = false; projBtn.textContent = label;
+        window.FLProjects.saveIntake({ src: 'find', criteria: buildCriteria(), seed: window.__flProjectSeed || null, items: items }, projBtn, function (p, res) {
+          const a = (res && res.added) || 0;
+          say('Saved to My Projects as “' + p.name + '”. Its requirements now match this form' +
+            (items.length ? (a ? ' and ' + a + ' matched organization' + (a === 1 ? ' was' : 's were') + ' added' : '; the matched organizations were already in it') : '; generate matches first to save the matched organizations too') +
+            '. Open the project to compare them.');
+          // The per-match Save buttons now read Saved.
+          document.querySelectorAll('.flp-save[data-fl-oid]').forEach(function (b) {
+            if (window.FLProjects.isSaved(b.getAttribute('data-flp-key'))) { b.classList.add('is-saved'); const sp = b.querySelector('span'); if (sp) sp.textContent = 'Saved'; }
+          });
+        });
+      });
+    });
+  }
+  function overlayReq(c, r) {
+    if (!r) return c;
+    const km = (c.geography && Array.isArray(c.geography.countries) && c.geography.countries.length === 1 && c.geography.countries[0] === 'CA');
+    const dist = function (v) { return km ? Math.round(v * 1.609) : v; };
+    c.project = c.project || {}; c.project.timeline = c.project.timeline || {};
+    c.use_type = c.use_type || {}; c.facility = c.facility || {}; c.infrastructure = c.infrastructure || {};
+    c.workforce = c.workforce || {}; c.workforce.headcount = c.workforce.headcount || {};
+    if (r.naics) c.use_type.naics = r.naics;
+    if (r.jobs) c.workforce.headcount.initial = r.jobs;
+    if (r.jobs5) c.workforce.headcount.year_5 = r.jobs5;
+    if (r.wage) c.workforce.target_wage = Object.assign({}, c.workforce.target_wage, { value: r.wage, basis: r.wageBasis === 'year' ? 'annual' : 'hourly' });
+    if (r.acres) c.facility.site_acres = Object.assign({}, c.facility.site_acres, { min: r.acres });
+    if (r.sqft) c.facility.building_sqft = Object.assign({}, c.facility.building_sqft, { min: r.sqft });
+    if (r.bldg) c.facility.type = { existing: 'existing_building', build: 'build_to_suit', greenfield: 'greenfield', any: 'any' }[r.bldg];
+    if (r.mw) c.infrastructure.power_mw = r.mw;
+    if (r.reliability) c.infrastructure.power_reliability = r.reliability;
+    if (r.rail) c.infrastructure.rail = r.rail;
+    if (r.gas) c.infrastructure.natural_gas_required = true;
+    if (r.water) c.infrastructure.water_gpd = r.water;
+    if (r.air) c.infrastructure.commercial_airport_max_miles = dist(r.air);
+    if (r.hwy) c.infrastructure.highway_access_max_miles = dist(r.hwy);
+    if (r.by && String(c.project.timeline.operational_by || '').slice(0, 7) !== r.by) c.project.timeline.operational_by = r.by + '-01';
+    return c;
+  }
+  function openFromProject() {
+    const id = new URLSearchParams(location.search).get('myproject');
+    const S = window.FLProjects;
+    if (!id || !S) return false;
+    const box = document.createElement('div');
+    box.className = 'seedbox'; box.id = 'projbox';
+    form.insertBefore(box, form.firstElementChild);
+    box.classList.add('show');
+    if (S.lock && S.lock.state() === 'locked') {
+      box.innerHTML = '<div class="seed-head"><div><b>Your projects are locked.</b> Unlock them in <a href="/myprojects/index.html">My Projects</a>, then choose Open in Find a Location again.</div></div>';
+      return true;
+    }
+    const p = S.get(id);
+    if (!p) {
+      box.innerHTML = '<div class="seed-head"><div><b>That project is not in this browser.</b> My Projects keeps projects in the browser they were made in.</div></div>';
+      return true;
+    }
+    const ik = p.intakes || {}, base = ik.find || ik.sog;
+    const c = overlayReq(JSON.parse(JSON.stringify((base && base.criteria) || {})), S.cleanReq(p.req));
+    if (!c.project.project_name) c.project.project_name = p.name;
+    applyCriteria(c, { partial: !ik.find });
+    box.innerHTML = '<div class="seed-head"><div><b>Opened from My Projects: ' + escHtml(p.name) + '.</b> ' +
+      (base ? 'The form is filled from the answers saved with the project' + (p.req ? ', with its current requirements' : '') + '.'
+            : 'The form is filled from the project’s requirements; the rest is yours to add.') +
+      ' Save to My Projects again after changing anything to update the project.</div>' +
+      '<button type="button" class="seed-clear" id="projClear">Start blank instead</button></div>';
+    document.getElementById('projClear').addEventListener('click', function () { dropDraft(); location.replace(location.pathname); });
+    saveDraft();
+    return true;
+  }
+
   (function initSeed() {
+    try { if (openFromProject()) return; } catch (err) { if (window.console) console.warn('My Projects prefill skipped:', err); }
     const seed = takeSeed();
     if (!seed) { try { restoreDraft(); } catch (_) {} return; }
     try {

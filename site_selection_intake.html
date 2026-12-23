@@ -12,7 +12,19 @@
 	
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Site Selection Intake - FastLocations.ai</title>
+<title>Find a Location - FastLocations.ai</title>
+<meta name="description" content="Describe your project and get a free shortlist of North American communities that fit it, scored on workforce, power, incentives and sites.">
+<link rel="canonical" href="https://www.fastlocations.ai/Projects/site_selection_intake.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Find a Location", "url": "https://www.fastlocations.ai/Projects/site_selection_intake.html", "description": "Describe your project and get a free shortlist of North American communities that fit it, scored on workforce, power, incentives and sites.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "provider": {"@id": "https://www.fastlocations.ai/#org"}}, {"@type": "Organization", "@id": "https://www.fastlocations.ai/#org", "name": "FastLocations", "url": "https://www.fastlocations.ai/", "logo": "https://www.fastlocations.ai/img/logo_fastLocations_small_1.png", "email": "info@fastlocations.ai", "sameAs": ["https://www.linkedin.com/company/fastlocations"], "description": "Free site selection map of the United States and Canada with economic development agencies, sites and buildings, incentives, workforce and power data."}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FastLocations">
+<meta property="og:title" content="Find a Location - FastLocations.ai">
+<meta property="og:description" content="Describe your project and get a free shortlist of North American communities that fit it, scored on workforce, power, incentives and sites.">
+<meta property="og:url" content="https://www.fastlocations.ai/Projects/site_selection_intake.html">
+<meta property="og:image" content="https://www.fastlocations.ai/img/og-fastlocations.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -31,13 +43,13 @@
   :root {
     /* Shared FastLocations tokens - same names and values as
        StayOrGrow/intake.html, properties/properties.html and
-       incentives/incentives.html. Each tool keeps its own accent hue; this
-       page and Stay or Grow share the deep blue so the pair reads as one
-       product. A rule pasted from either page resolves unchanged here. */
-    --fl-blue: #123f7a;
-    --fl-blue-hover: #0c2b56;
-    --fl-blue-soft: #eaf1f9;
-    --fl-blue-border: #c9dcf0;
+       incentives/incentives.html. Colours match SiteSelectorsAtAGlance.html
+       (accent #18529d, navy hero #1F4272 -> #0B1F3A); this page and Stay or
+       Grow share them so the pair reads as one product. A rule pasted from either page resolves unchanged here. */
+    --fl-blue: #18529d;
+    --fl-blue-hover: #123e78;
+    --fl-blue-soft: #eff5fc;
+    --fl-blue-border: #d4e2f4;
     --fl-red: #d32323;
     --fl-red-hover: #b01919;
     --ink: #0f172a;
@@ -55,6 +67,9 @@
     --radius-md: 12px;
     --radius-lg: 18px;
     --radius-pill: 9999px;
+    /* Stay or Grow's accent for the button that builds a document. Here for
+       the same reason as the rest of this block: so the rule resolves. */
+    --fl-teal: #0e7c86;
 
     --fl-sans: 'Inter', system-ui, -apple-system, sans-serif;
     --fl-serif: 'DM Serif Display', Georgia, serif;
@@ -94,7 +109,7 @@
 
   /* ---- Header ---- */
   .masthead {
-    background: radial-gradient(circle at 80% 20%, #1d5cae 0%, #10375f 100%);
+    background: radial-gradient(circle at 80% 20%, #1F4272 0%, #0B1F3A 100%);
     color: #fff;
     padding: 56px 24px 110px;
     position: relative;
@@ -112,7 +127,7 @@
     display: inline-flex; align-items: center; gap: 6px;
     font-family: var(--fl-head);
     font-size: 11.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
-    color: #bfdbfe; background: rgba(255, 255, 255, 0.1);
+    color: #C5D0DE; background: rgba(255, 255, 255, 0.1);
     padding: 4px 12px; border-radius: var(--radius-pill);
     border: 1px solid rgba(255, 255, 255, 0.15);
     margin: 0 0 16px;
@@ -123,8 +138,33 @@
     font-size: clamp(32px, 4.5vw, 44px); margin: 0 0 14px; line-height: 1.15;
     color: #fff; font-family: var(--fl-serif); font-weight: 400; letter-spacing: -0.01em;
   }
-  .masthead h1 em { font-style: italic; font-family: var(--fl-serif); color: #93c5fd; }
-  .masthead p { font-size: 16px; line-height: 1.6; color: #e2e8f0; max-width: 680px; margin: 0; }
+  .masthead h1 em { font-style: italic; font-family: var(--fl-serif); color: #A9BCD3; }
+  .masthead p { font-size: 16px; line-height: 1.6; color: #E7ECF3; max-width: 680px; margin: 0; }
+  /* Scenario picker in the hero, for anyone arriving with a file already in
+     hand. Styled off the hero's own eyebrow pill, as on Stay or Grow. */
+
+    /* 2026-12-17: tells this page apart from its sister page (Stay or Grow? / Find a Location):
+       its own accent on the eyebrow and the italic word, an icon, a line saying who it is for,
+       and a quiet link to the other page. No order between the two is implied. */
+    .masthead .eyebrow.is-accent { color: #F5C26B; border-color: rgba(245,194,107,0.45); background: rgba(255,255,255,0.07); }
+    .masthead .eyebrow.is-accent svg { flex-shrink: 0; }
+    .masthead h1 em.is-accent { color: #F5C26B; }
+    .masthead p.hero-for { margin: -2px 0 14px; padding-left: 12px; border-left: 3px solid #F5C26B; font-size: 15px; font-weight: 600; color: #fff; }
+    .masthead p.hero-cross { margin: 0; margin-top: 14px; font-size: 13.5px; color: #C5D0DE; }
+    .hero-cross a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.4); text-underline-offset: 3px; }
+    .hero-cross a:hover { text-decoration-color: #fff; }
+  .hero-file { margin-top: 22px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  /* .btn-qualified: the .btn reset further down sets border:none, and these
+     rules sit above it. */
+  .btn.hero-open {
+    background: rgba(255, 255, 255, 0.12); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: none;
+  }
+  .btn.hero-open:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.45); }
+  .hero-note { font-size: 13px; color: #C5D0DE; line-height: 1.5; }
+  .hero-msg { flex-basis: 100%; font-size: 13px; color: #E7ECF3; line-height: 1.5; max-width: 68ch; }
+  .hero-msg.is-bad { color: #fecaca; font-weight: 600; }
+  .hero-msg:empty { display: none; }
 
   /* ---- Layout ---- */
   .page { max-width: 960px; margin: -68px auto 80px; padding: 0 20px; position: relative; z-index: 2; }
@@ -174,13 +214,13 @@
   }
   input:focus, select:focus, textarea:focus {
     outline: none; border-color: var(--fl-blue); background: #fff;
-    box-shadow: 0 0 0 3px rgba(18,63,122,.15);
+    box-shadow: 0 0 0 3px rgba(24,82,157,.15);
   }
   textarea { resize: vertical; min-height: 84px; }
   .msel { position: relative; }
   .msel-box { font-family: inherit; font-size: 14.5px; color: var(--ink); background: var(--field-bg); border: 1px solid var(--field-border); border-radius: var(--radius-sm); padding: 10px 12px; min-height: 42px; cursor: pointer; }
   .msel-box.placeholder { color: var(--muted-light); }
-  .msel-box:focus { outline: none; border-color: var(--fl-blue); box-shadow: 0 0 0 3px rgba(18,63,122,.15); }
+  .msel-box:focus { outline: none; border-color: var(--fl-blue); box-shadow: 0 0 0 3px rgba(24,82,157,.15); }
   .msel-pop { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 4px); max-height: 240px; overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: 4px; }
   .msel-pop label { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; font-weight: 500; color: var(--ink-secondary); cursor: pointer; }
   .msel-pop label:hover { background: var(--field-bg); }
@@ -202,7 +242,7 @@
   .chip:has(input:checked) {
     background: var(--fl-blue); border-color: var(--fl-blue); color: #fff;
   }
-  .chip:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(18,63,122,.25); }
+  .chip:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(24,82,157,.25); }
 
   /* ordered priority chips for incentives */
   .chip .ord {
@@ -242,7 +282,30 @@
   .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(211, 35, 35, 0.45); }
   .btn-ghost { background: var(--fl-blue-soft); color: var(--fl-blue); }
   .btn-ghost:hover { background: #e2eaf5; }
-  .btn:focus-visible { outline: 3px solid rgba(18,63,122,.4); outline-offset: 2px; }
+  /* The output row under the matches, styled like the one under the Stay or
+     Grow report: white outlines for the actions that hand you what is already
+     on screen, and a look of its own for the one that builds a document, so it
+     is not mistaken for the ones that do not. Same values as .fl-btn-o and
+     .fl-btn-doc over there. */
+  .btn-outline { background: var(--card-bg); color: var(--fl-blue); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .btn-outline:hover { background: var(--fl-blue-soft); border-color: var(--fl-blue-border); }
+  .btn-doc {
+    background: #effbfb; color: var(--fl-teal); border: 1px solid #a6d7db; box-shadow: var(--shadow-sm);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-doc:hover { background: #e0f4f6; border-color: var(--fl-teal); }
+  .btn-doc:disabled { background: var(--field-bg); color: var(--muted); border-color: var(--line); cursor: not-allowed; }
+  .btn-doc svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .btn:focus-visible { outline: 3px solid rgba(24,82,157,.4); outline-offset: 2px; }
+  /* 2026-12-17: the white outline buttons under the matches were hard to spot on the white card.
+     The row now sits in a tinted panel with a heading, and its buttons are filled. Scoped to
+     .actions-after so the hero and other buttons are unchanged. */
+  .actions-after .actions-head { flex-basis: 100%; text-align: center; margin: 0 0 4px; font-family: var(--fl-head); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--fl-blue); }
+  .actions-after .btn-outline { background: var(--fl-blue); color: #fff; border: 1px solid var(--fl-blue); box-shadow: 0 3px 10px rgba(24, 82, 157, 0.28); }
+  .actions-after .btn-outline:hover { background: #12427f; border-color: #12427f; transform: translateY(-1px); }
+  .actions-after .btn-doc { background: var(--fl-teal); color: #fff; border-color: var(--fl-teal); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18); }
+  .actions-after .btn-doc:hover { filter: brightness(.92); transform: translateY(-1px); }
+  .actions-after .btn-doc:disabled { background: var(--field-bg); color: var(--muted); border-color: var(--line); box-shadow: none; filter: none; transform: none; }
 
   .preview { margin-top: 22px; display: none; }
   .preview.show { display: block; background: var(--field-bg); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px 18px 6px; }
@@ -295,7 +358,8 @@
   .seedbox .seed-clear:hover { border-color: var(--fl-blue); color: var(--fl-blue); }
   @media print { .seedbox { display: none !important; } }
   .actions-note { margin: 10px 0 0; min-height: 1.4em; }
-  .actions-after { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .actions-after { margin-top: 22px; padding: 18px 16px 20px; background: var(--fl-blue-soft); border: 1px solid var(--fl-blue-border); border-radius: var(--radius-md); justify-content: center; gap: 10px; }
+  .actions-after + .actions-note { text-align: center; max-width: 70ch; margin: 10px auto 0; }
   .breakdown { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
   .bdterm { font-family: var(--fl-mono); font-size: 10.5px; color: var(--muted); background: var(--field-bg); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; font-variant-numeric: tabular-nums; }
   .bdterm b { color: var(--ink-secondary); font-weight: 600; }
@@ -306,10 +370,33 @@
   .edo .cat { color: var(--muted); font-size: 12px; }
   .edoline { margin-bottom: 3px; }
   .edoline:last-child { margin-bottom: 0; }
+  .edoline .flp-save { margin-left: 6px; padding: 1px 7px; font-size: 11px; font-weight: 600; border-radius: 6px; }
+  .edoline .flp-save svg { width: 11px; height: 11px; }
   .edolabel { font-weight: 700; color: var(--ink-secondary); }
+  .pwrline { font-size: 13px; color: var(--ink-secondary); margin: 6px 0 2px; line-height: 1.55; }
+  .pwr-edo { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; border-radius: 999px; padding: 0 7px; font-size: 11px; font-weight: 700; }
   .recalibrate { font-size: 13px; color: var(--ink-secondary); background: var(--fl-blue-soft); border: 1px solid var(--fl-blue-border); border-left: 3px solid var(--fl-blue); border-radius: var(--radius-sm); padding: 9px 13px; margin: 0 0 14px; }
   .edo a { color: var(--fl-blue); text-decoration: none; font-weight: 600; }
   .edo a:hover { text-decoration: underline; }
+  /* Industry (NAICS) profile and Industry Fit lines (js/naics_picker.js) */
+  .naics-prof { background: var(--fl-blue-soft); border: 1px solid var(--fl-blue-border); border-radius: var(--radius-md); padding: 12px 14px; }
+  .naics-prof[hidden] { display: none; }
+  .naics-prof-h { font-family: var(--fl-head); font-weight: 700; font-size: 14px; color: var(--fl-blue); }
+  .naics-prof .cap { margin: 4px 0 8px; }
+  .naics-prof-act { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .naics-prof-act .cap { margin: 0; }
+  /* Key Industries lift (2026-12-20) */
+  .ki-opt .ki-check { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+  .ki-opt .ki-check input { width: auto; margin: 0; }
+  .ki-opt .ki-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+  .ki-opt .ki-row select { max-width: 320px; }
+  .ki-opt .cap { margin: 6px 0 0; }
+  .ki-opt.ki-off .ki-check { opacity: .55; cursor: default; }
+  .btn-sm { padding: 7px 14px; font-size: 13px; }
+  .indfit { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--ink-secondary); background: #f8fafc; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 8px 10px; margin: 0 0 10px; }
+  .indfit b { color: var(--ink); }
+  .indfit-note { font-size: 12.5px; }
+  .otherrow .fln-pill { margin-left: auto; margin-right: 14px; }
   .rationale { font-size: 13px; line-height: 1.55; color: var(--ink-secondary); margin: 2px 0 12px; }
 
   .disclaimer { max-width: 960px; margin: 0 auto; padding: 0 20px 18px; }
@@ -319,22 +406,6 @@
   /* ---- Themed hero-matched footer, as on properties and incentives. The
          gradient is this page's own hero gradient, so the page closes on the
          colour it opened with. ---- */
-  .fl-footer {
-    text-align: center;
-    background: radial-gradient(circle at 80% 20%, #1d5cae 0%, #10375f 100%);
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 13.5px;
-    padding: 44px 20px 52px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    margin-top: 64px;
-    position: relative;
-  }
-  .fl-footer-inner { max-width: 1200px; margin: 0 auto; }
-  .fl-footer-copy { margin: 0 0 6px; line-height: 1.5; color: rgba(255, 255, 255, 0.9); }
-  .fl-footer-copy a { color: #ffffff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-  .fl-footer-copy a:hover { opacity: 0.9; }
-  .fl-footer-dot { margin: 0 7px; opacity: 0.5; }
-  .fl-footer-tagline { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #bfdbfe; }
 
   @media (max-width: 680px) {
     .grid, .grid-3 { grid-template-columns: 1fr; }
@@ -343,7 +414,7 @@
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
   @media print {
-    .actions, .errbox, .weights-note, .masthead::after, .flmap,
+    .actions, .errbox, .weights-note, .masthead::after, .flmap, .hero-file, .hero-cross,
     .flnav-topbar, .fl-footer, .no-print { display: none !important; }
     .masthead { background: none !important; color: var(--ink); padding: 18px 24px !important; }
     .masthead h1, .masthead p, .masthead .eyebrow { color: var(--ink) !important; background: none; border: none; }
@@ -362,11 +433,11 @@
 .flnav-brand:hover{text-decoration:none;}
 .flnav-logo{height:40px;width:auto;display:block;}
 .flnav-title{font-weight:700;font-size:15px;letter-spacing:-.01em;color:#0f172a;padding-left:14px;border-left:1px solid #e2e8f0;}
-.flnav-title span{color:#123f7a;font-weight:600;}
+.flnav-title span{color:#18529d;font-weight:600;}
 .flnav-links{display:flex;gap:4px;align-items:center;}
 .flnav-links a{color:#334155;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:8px;text-decoration:none;transition:all .15s ease;}
-.flnav-links a:hover{color:#123f7a;background:rgba(18,63,122,.10);text-decoration:none;}
-.flnav-links a.active{color:#123f7a;background:rgba(18,63,122,.10);}
+.flnav-links a:hover{color:#18529d;background:rgba(24,82,157,.10);text-decoration:none;}
+.flnav-links a.active{color:#18529d;background:rgba(24,82,157,.10);}
 .flnav-toggle,.flnav-burger{display:none;}
 @media (max-width:1000px){
   .flnav-title{display:none;}
@@ -423,8 +494,8 @@
   </style>
   <!-- Shared nav system. Linked last so it wins over the nav rules this
        page still carries inline. fl-nav.js blends the bar into the hero. -->
-  <link rel="stylesheet" href="/css/fl-nav.css">
-  <script src="/js/fl-nav.js" defer></script>
+  <link rel="stylesheet" href="/css/fl-nav.css?v=20261113q">
+  <script src="/js/fl-nav.js?v=20261215a" defer></script>
 </head>
 <body>
 
@@ -439,12 +510,36 @@
       <span></span><span></span><span></span>
     </label>
     <nav class="flnav-links">
-      <a href="https://www.fastlocations.ai/">FastLocations Map</a>
-      <a href="https://www.fastlocations.ai/StayOrGrow/intake.html">When to Expand: Stay or Grow</a>
-      <a href="https://www.fastlocations.ai/Projects/site_selection_intake.html" class="active">Where to Expand: My Project</a>
-      <a href="https://www.fastlocations.ai/dash/start.html">Dashboards</a>
-      <a href="https://www.fastlocations.ai/properties/properties.html">Properties</a>
-      <a href="https://www.fastlocations.ai/incentives/incentives.html">Incentives</a>
+      <a href="https://www.fastlocations.ai/">Map</a>
+      <div class="flnav-drop">
+        <button type="button" class="flnav-droptrigger active" aria-expanded="false" aria-haspopup="true">
+          For Site Selectors
+          <svg class="flnav-caret" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="flnav-dropmenu">
+          <a href="https://www.fastlocations.ai/SiteSelectorsAtAGlance.html">Site Selectors at a Glance</a>
+          <a href="https://www.fastlocations.ai/StayOrGrow/intake.html">Stay or Grow?</a>
+          <a href="https://www.fastlocations.ai/Projects/site_selection_intake.html" class="active">Find a Location!</a>
+        </div>
+      </div>
+      <div class="flnav-drop">
+        <button type="button" class="flnav-droptrigger" aria-expanded="false" aria-haspopup="true">
+          Explore the Data
+          <svg class="flnav-caret" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="flnav-dropmenu">
+          <a href="https://www.fastlocations.ai/dash/start.html">EDO Dashboards</a>
+          <a href="https://www.fastlocations.ai/labor/labor.html">Workforce</a>
+          <a href="https://www.fastlocations.ai/properties/properties.html">Sites &amp; Buildings</a>
+          <a href="https://www.fastlocations.ai/properties/industrial_parks.html">Industrial Parks</a>
+          <a href="https://www.fastlocations.ai/incentives/incentives.html">Incentives</a>
+          <a href="https://www.fastlocations.ai/industries/">Best States by Industry</a>
+        </div>
+      </div>
       <div class="flnav-drop">
         <button type="button" class="flnav-droptrigger" aria-expanded="false" aria-haspopup="true">
           Resources
@@ -455,18 +550,43 @@
         <div class="flnav-dropmenu">
           <a href="https://www.fastlocations.ai/FastReads.html">FastReads</a>
           <a href="https://www.fastlocations.ai/FL_Help.htm">Help</a>
-          <a href="https://www.fastlocations.ai/subscribe.html">Activate</a>
+          <a href="https://www.fastlocations.ai/DataSources.html">Data Sources</a>
+          <a href="https://www.fastlocations.ai/Contact.html">About &amp; Contact</a>
+          <a href="https://www.fastlocations.ai/privacy.html">Privacy</a>
+          <a href="https://www.areadevelopment.com" target="_blank" rel="noopener">Area Development <span aria-hidden="true">&#8599;</span></a>
         </div>
       </div>
+      <div class="flnav-drop">
+        <button type="button" class="flnav-droptrigger" aria-expanded="false" aria-haspopup="true">
+          For EDOs
+          <svg class="flnav-caret" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="flnav-dropmenu">
+          <a href="https://www.fastlocations.ai/EDOsAtAGlance.html">EDOs at a Glance</a>
+          <a href="https://www.fastlocations.ai/EDOGuide.html">EDO Guide</a>
+          <a href="https://www.fastlocations.ai/EDOWebinars.html">EDO Webinars</a>
+          <a href="https://www.fastlocations.ai/EDO/portal.html">EDO Portal</a>
+        </div>
+      </div>
+      <a href="https://www.fastlocations.ai/subscribe.html" class="flnav-cta">Activate Your Listing</a>
     </nav>
   </div>
 </header>
 
 <header class="masthead">
   <div class="wrap">
-    <span class="eyebrow">Where to Expand</span>
-    <h1>Your Project <em>Requirements</em></h1>
+    <span class="eyebrow is-accent"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="M8 14.6s4.6-4.4 4.6-8A4.6 4.6 0 0 0 3.4 6.6c0 3.6 4.6 8 4.6 8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="6.5" r="1.7" stroke="currentColor" stroke-width="1.5"/></svg>Where to Expand</span>
+    <h1>Find a <em class="is-accent">Location</em></h1>
+    <p class="hero-for">For site selectors and companies who already know they need a location.</p>
     <p>Tell us what your project needs. We compare it against demographic, infrastructure, real estate, and incentive data across North America and return the five strongest matches - each with a FastLocations Score and the reasoning behind it. Your project details remain strictly confidential and are never shared with any economic development organization unless you choose to submit your project to FastLocations.</p>
+    <div class="hero-file">
+      <button type="button" class="btn hero-open" id="openScenarioTop">Open scenario</button>
+      <span class="hero-note">Been here before? Open a saved scenario and carry on from there.</span>
+      <div class="hero-msg" id="scenarioMsgTop" role="status" aria-live="polite"></div>
+    </div>
+    <p class="hero-cross">Not sure the move is needed yet? <a href="/StayOrGrow/intake.html">Try Stay or Grow? →</a></p>
   </div>
 </header>
 
@@ -489,7 +609,34 @@
           <option value="mixed">Mixed Use</option>
         </select>
       </div>
-      <div class="field"><label>NAICS <span class="opt">(optional)</span></label><input type="text" name="naics" placeholder="e.g. 3363" /></div>
+      <div class="field"><label>Industry (NAICS) <span class="opt">(optional, recommended)</span></label><input type="text" name="naics" placeholder="Search by name or code, e.g. plastics or 3363" /></div>
+      <div class="field full naics-prof" id="naicsProfile" hidden>
+        <div class="naics-prof-h">Industry profile for <b id="npTitle"></b></div>
+        <p class="cap" id="npBody"></p>
+        <div class="naics-prof-act"><button type="button" class="btn btn-ghost btn-sm" id="npApply">Apply this profile</button><span class="cap" id="npMsg"></span></div>
+      </div>
+      <!-- Key Industries lift (2026-12-20): opt-in, leaders only; scorer.py key_industry -->
+      <div class="field full ki-opt" id="kiOpt">
+        <label class="ki-check"><input type="checkbox" name="ki_on" /> Give extra weight to states and provinces that lead in this industry <span class="opt">(optional)</span></label>
+        <div class="ki-row"><span class="hint">Key Industry</span>
+          <select name="ki_industry">
+            <option value="">None</option>
+            <option value="adv_mfg">Advanced manufacturing</option>
+            <option value="aerospace_defense">Aerospace and defense</option>
+            <option value="back_office">Back office and headquarters</option>
+            <option value="chemicals">Chemicals and petrochemicals</option>
+            <option value="data_center">Data centers</option>
+            <option value="ev_battery">EV, battery and automotive</option>
+            <option value="food_processing">Food processing</option>
+            <option value="life_sciences">Life sciences and pharma</option>
+            <option value="logistics">Logistics and distribution</option>
+            <option value="metals_processing">Metals and critical minerals processing</option>
+            <option value="semiconductors">Semiconductors and electronics</option>
+            <option value="wood_products">Wood products and building materials</option>
+          </select>
+        </div>
+        <p class="cap">From the FastLocations Key Industries index (the <b>Industries</b> button on the map). Locations in the U.S. top 10 or Canada&rsquo;s top 5 states and provinces for this industry get a small lift, a little more for the top 3. It never lowers a location&rsquo;s score. Filled in from your industry or use type; you can change it.</p>
+      </div>
       <div class="field full"><label>Decision timeline</label>
         <div class="grid">
           <div><span class="hint">Decision by</span><input type="date" name="decision_by" /></div>
@@ -578,7 +725,7 @@
   <!-- 4. INFRASTRUCTURE -->
   <section class="card">
     <div class="section-head"><div class="section-num">4</div><h2>Infrastructure & Utilities</h2><span class="badge scored">Screens &amp; scores</span></div>
-    <p class="section-sub">Infrastructure is scored from each county's state grade plus nearby power generation. The first row below screens or scores; the utility figures under it are passed to the EDO as context.</p>
+    <p class="section-sub">Infrastructure is scored from each county's state grade, nearby power generation and the distance to a high-voltage substation. <b>Power demand</b> sets how much electricity price and grid access count (a data center or a 20 MW plant weighs them heavily), and counties where the local EDO has verified enough spare MW earn a bonus. The other utility figures are passed to the EDO as context.</p>
     <div class="grid-3">
       <div class="field"><label>Commercial airport <span class="opt">(within max <span class="unit">miles</span>)</span></label><input type="number" name="air_miles" min="0" placeholder="e.g. 60" /></div>
       <div class="field"><label>Renewable / ESG power</label>
@@ -715,10 +862,10 @@
     <div class="weights-note">Drag to set priority. The values normalize to 100% automatically - you don't have to make them add up yourself.</div>
     <div id="weights">
       <div class="weight-row"><span class="wlabel">Workforce<span class="wdesc">Labor availability, skills &amp; hiring capacity</span></span><input type="range" data-w="workforce" min="0" max="100" value="23" /><span class="wval">23%</span></div>
-      <div class="weight-row"><span class="wlabel">Cost<span class="wdesc">Wages &amp; cost of living, ranked against markets of similar size</span></span><input type="range" data-w="cost" min="0" max="100" value="13" /><span class="wval">13%</span></div>
+      <div class="weight-row"><span class="wlabel">Cost<span class="wdesc">Wages, cost of living &amp; industrial power price, ranked against markets of similar size</span></span><input type="range" data-w="cost" min="0" max="100" value="13" /><span class="wval">13%</span></div>
       <div class="weight-row"><span class="wlabel">Real estate<span class="wdesc">Land purchase price &amp; property-tax burden</span></span><input type="range" data-w="real_estate" title="Land purchase price (USDA farm real estate per acre, a raw-land proxy) weighted 2x property-tax rate" min="0" max="100" value="10" /><span class="wval">10%</span></div>
       <div class="weight-row"><span class="wlabel">Incentives<span class="wdesc">Program breadth &amp; match to your priorities</span></span><input type="range" data-w="incentives" min="0" max="100" value="9" /><span class="wval">9%</span></div>
-      <div class="weight-row"><span class="wlabel">Infrastructure<span class="wdesc">State grade + local power generation</span></span><input type="range" data-w="infrastructure" min="0" max="100" value="9" /><span class="wval">9%</span></div>
+      <div class="weight-row"><span class="wlabel">Infrastructure<span class="wdesc">State grade, power generation, substation access</span></span><input type="range" data-w="infrastructure" min="0" max="100" value="9" /><span class="wval">9%</span></div>
       <div class="weight-row"><span class="wlabel">Logistics<span class="wdesc">Highway, airport, port &amp; commute access</span></span><input type="range" data-w="logistics" min="0" max="100" value="8" /><span class="wval">8%</span></div>
       <div class="weight-row"><span class="wlabel">Market size<span class="wdesc">Regional market reach (metro catchment)</span></span><input type="range" data-w="market_size" min="0" max="100" value="9" /><span class="wval">9%</span></div>
       <div class="weight-row"><span class="wlabel">Livability<span class="wdesc">Community health &amp; quality of life</span></span><input type="range" data-w="livability" min="0" max="100" value="5" /><span class="wval">5%</span></div>
@@ -738,10 +885,21 @@
     <div id="results" class="preview"></div>
     <!-- Outputs sit under the matches: everything here works on what is on screen. -->
     <div class="actions actions-after">
-      <button type="button" class="btn btn-ghost" id="printBtn">Print / Save as PDF</button>
-      <button type="button" class="btn btn-ghost" id="wordBtn">Strategic plan (Word)</button>
-      <button type="button" class="btn btn-ghost" id="saveScenarioBtn">Save scenario</button>
-      <button type="button" class="btn btn-ghost" id="openScenarioBtn">Open scenario</button>
+      <p class="actions-head">Keep, share or reopen these results</p>
+      <button type="button" class="btn btn-outline" id="printBtn">Print / Save as PDF</button>
+      <button type="button" class="btn btn-outline" id="saveScenarioBtn">Save scenario</button>
+      <button type="button" class="btn btn-outline" id="saveProjectBtn" hidden title="Save these answers as a project's requirements in My Projects (kept in this browser)">Save to My Projects</button>
+      <!-- Same label and look as the report's button, because it is the same
+           generator behind both. The text sits in its own span so anything
+           that rewrites the label later does not take the icon with it. -->
+      <button type="button" class="btn btn-doc" id="wordBtn">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M9.2 1.5H4.2A1.2 1.2 0 0 0 3 2.7v10.6a1.2 1.2 0 0 0 1.2 1.2h7.6a1.2 1.2 0 0 0 1.2-1.2V5.3L9.2 1.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M9.1 1.6v3.8h3.9M5.4 8.4h5.2M5.4 11h3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <span id="wordBtnLab">Start a strategic plan (Word)</span>
+      </button>
+      <button type="button" class="btn btn-outline" id="openScenarioBtn">Open scenario</button>
       <input type="file" id="scenarioFile" accept=".json,application/json" hidden>
     </div>
     <p class="cap actions-note" id="planMsg">Save a scenario to keep these answers and their matches as a file. Open it later, change a few inputs, and generate again to compare.</p>
@@ -774,19 +932,14 @@
 <div class="disclaimer">
   <p><strong>Disclaimer.</strong> Matches and scores produced by this tool are generated from automated analysis of third-party demographic, infrastructure, real-estate, and incentive data that may be incomplete, outdated, or contain errors. They are provided for preliminary screening and informational purposes only and do not constitute professional site-selection, legal, financial, tax, or real-estate advice. FastLocations.ai makes no warranty as to the accuracy or completeness of the results. Independently verify all data and consult qualified advisors before making any location, investment, or contractual decision.</p>
 </div>
-<footer class="fl-footer no-print">
-  <div class="fl-footer-inner">
-    <p class="fl-footer-copy">
-      &copy; <script>document.write(new Date().getFullYear())</script>
-      <a href="https://www.fastlocations.ai/" target="_blank" rel="noopener">FastLocations.ai</a>
-      <span class="fl-footer-dot">&middot;</span> Site selection intelligence for North America
-    </p>
-    <p class="fl-footer-tagline">Everywhere in One Place</p>
-  </div>
-</footer>
+<footer id="fl-footer" class="no-print" style="--fl-footer-bg: radial-gradient(circle at 80% 20%, #1F4272 0%, #0B1F3A 100%)"></footer>
+<script src="/js/fl-footer.js?v=20261211a" defer></script>
 
 <!-- Draft Strategic Expansion Plan (Word). Shared with /StayOrGrow. -->
-<script src="/js/strategicPlan.js"></script>
-<script src="intake.js"></script>
+<script src="/js/strategicPlan.js?v=20261220k"></script>
+<script src="/js/naics_picker.js"></script>
+<script src="/js/fl-projects.js?v=17"></script>
+<script src="use_presets.js?v=20261223"></script>
+<script src="intake.js?v=20261223"></script>
 </body>
 </html>

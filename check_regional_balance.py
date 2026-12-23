@@ -35,13 +35,11 @@ SNAP_DIR = os.path.join(HERE, "reports", "regional_balance")
 def region(st): return REGION_OF.get(st, "Rest of US")
 
 def scenarios():
-    """Default weights plus every use-type preset, parsed from intake.js (the same parse test_scorer.py uses)."""
-    js = open(os.path.join(HERE, "intake.js"), encoding="utf-8").read()
-    start = js.index("const USE_PRESETS")
-    block = js[start:js.index("};", start)]
+    """Default weights plus every use-type preset, from the shared use_presets.js."""
+    js = open(os.path.join(HERE, "use_presets.js"), encoding="utf-8").read()
     out = {"default": None}
-    for name, body in re.findall(r"^\s*(\w+):\s*\{([^}]*)\}", block, re.M):
-        out[name] = {k: int(v) / 100 for k, v in re.findall(r"(\w+):\s*(\d+)", body)}
+    for name, w in json.loads(js.split("/*JSON*/")[1].split("/*END*/")[0]).items():
+        out[name] = {k: v / 100 for k, v in w.items()}
     return out
 
 def top5(name, weights, spread):

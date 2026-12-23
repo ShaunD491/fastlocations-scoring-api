@@ -481,10 +481,9 @@ def test_office_real_estate_leans_on_property_tax():
 def test_office_preset_is_led_by_talent():
     """The Office preset must weigh talent (workforce, education, knowledge economy) well above cheapness
     (cost, real estate, safety): at 30% cheapness it put logistics counties in the Office Top 5."""
-    import os, re
-    js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "intake.js"), encoding="utf-8").read()
-    body = re.search(r"^\s*office:\s*\{([^}]*)\}", js, re.M).group(1)
-    w = {k: int(v) for k, v in re.findall(r"(\w+):\s*(\d+)", body)}
+    import json, os
+    js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "use_presets.js"), encoding="utf-8").read()
+    w = json.loads(js.split("/*JSON*/")[1].split("/*END*/")[0])["office"]
     talent = w["workforce"] + w["demographics"] + w["innovation"]
     cheap = w["cost"] + w["real_estate"] + w["safety"]
     assert talent >= 2 * cheap and cheap <= 20, f"office preset: talent {talent}, cheapness {cheap}"
@@ -571,16 +570,15 @@ def test_legacy_dai_weight_folds_into_workforce():
     assert [r["geoid"] for r in a["results"]] == [r["geoid"] for r in b["results"]]
 
 def test_presets_and_form_match_the_scorer():
-    # Every use-type preset in intake.js and the form's default sliders must cover exactly
+    # Every use-type preset in use_presets.js (the shared copy) and the form's default sliders must cover exactly
     # scorer.DIMS (no dai slider) and sum to 100. Parsed from the JS/HTML so the UI cannot drift.
-    import os, re
+    import json, os, re
     here = os.path.dirname(os.path.abspath(__file__))
-    js = open(os.path.join(here, "intake.js"), encoding="utf-8").read()
-    block = js[js.index("const USE_PRESETS"):js.index("};", js.index("const USE_PRESETS"))]
-    presets = re.findall(r"^\s*(\w+):\s*\{([^}]*)\}", block, re.M)
-    assert len(presets) >= 7, "use-type presets not found in intake.js"
-    for name, body in presets:
-        w = {k: int(v) for k, v in re.findall(r"(\w+):\s*(\d+)", body)}
+    js = open(os.path.join(here, "use_presets.js"), encoding="utf-8").read()
+    presets = json.loads(js.split("/*JSON*/")[1].split("/*END*/")[0])
+    assert len(presets) >= 7, "use-type presets not found in use_presets.js"
+    assert "window.FL_USE_PRESETS" in open(os.path.join(here, "intake.js"), encoding="utf-8").read(), "intake.js no longer reads use_presets.js"
+    for name, w in presets.items():
         assert sum(w.values()) == 100, f"preset {name} sums to {sum(w.values())}, expected 100"
         assert set(w) == set(scorer.DIMS), f"preset {name} keys differ from scorer.DIMS: {set(w) ^ set(scorer.DIMS)}"
     html = open(os.path.join(here, "site_selection_intake.html"), encoding="utf-8").read()
