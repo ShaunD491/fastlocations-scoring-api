@@ -4487,6 +4487,32 @@
   "ai_link": "https://b739cdb0878d43a0bd33252c4cc25ee0.elf.site"
  },
  {
+  "objectid": "4993",
+  "organization": "Wayne Economic Development Corp.",
+  "category": "Local Development Agency",
+  "city": "Honesdale",
+  "state": "PA",
+  "country": "US",
+  "latitude": "41.5715119",
+  "longitude": "-75.2561939",
+  "home_county_fips": "42127",
+  "home_county_name": "Wayne County",
+  "territory_fips": [
+   "42127"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "42127"
+  ],
+  "embed_url": "https://wayneeconomic.com/",
+  "ai_link": "https://fc845cfc83824b5d852bcce0befd0817.elf.site"
+ },
+ {
   "objectid": "4661",
   "organization": "Western SC Economic Development Partnership",
   "category": "Local Development Agency",
