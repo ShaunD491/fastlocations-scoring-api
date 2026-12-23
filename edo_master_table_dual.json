@@ -986,6 +986,32 @@
   "ai_link": "https://2a7f76b304194d2eabd50de012f16c27.elf.site"
  },
  {
+  "objectid": "4994",
+  "organization": "Henderson, City of",
+  "category": "Local Development Agency",
+  "city": "Henderson",
+  "state": "NV",
+  "country": "US",
+  "latitude": "36.029721",
+  "longitude": "-114.9806393",
+  "home_county_fips": "32003",
+  "home_county_name": "Clark County",
+  "territory_fips": [
+   "32003"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "32003"
+  ],
+  "embed_url": "https://hendersonnow.com/",
+  "ai_link": "https://7085498e293e4c68b682811138e06a8e.elf.site"
+ },
+ {
   "objectid": "4983",
   "organization": "Select Florida",
   "category": "State Agency",
