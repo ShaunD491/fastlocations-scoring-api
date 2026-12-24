@@ -650,6 +650,37 @@
   "territory_source": "Service_Territory_2024.xlsx"
  },
  {
+  "objectid": "4995",
+  "organization": "Airdrie Economic Development",
+  "category": "Local Development Agency",
+  "city": "Airdrie",
+  "state": "AB",
+  "country": "Canada",
+  "latitude": "51.2883652",
+  "longitude": "-114.0122824",
+  "home_county_fips": null,
+  "home_county_name": null,
+  "territory_fips": [],
+  "territory_county_count": 1,
+  "territory_basis": "home_cd",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "CA_CSD",
+  "geoid_type": "census_division_uid",
+  "province": "AB",
+  "territory_geoids": [
+   "4806"
+  ],
+  "home_csduid": null,
+  "home_cduid": "4806",
+  "home_cd_name": "Division No.  6",
+  "embed_url": "https://airdrie.ecdev.org/",
+  "ai_link": "https://37472ebefce6406980d54cbe039e3917.elf.site",
+  "territory_cd_uids": [
+   "4806"
+  ]
+ },
+ {
   "objectid": "4989",
   "organization": "Alaska Dept. of Commerce, Community & Economic Development",
   "category": "State Agency",
