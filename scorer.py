@@ -1244,7 +1244,7 @@ def build_rationale(rank,r,pending):
     damp=bd.get("reliability_damping") or 0
     if abs(damp)>=0.5:
         adj.append(("pulled toward the national average" if damp<0 else "lifted toward the national average")+
-                   f' by {abs(damp):.1f} points because its labour-market reach is '+("thin" if damp<0 else "modest"))
+                   f' by {abs(damp):.1f} points because its labor-market reach is '+("thin" if damp<0 else "modest"))
     b=bd.get("bonuses") or {}
     if b.get("preferred_region"): adj.append("a preferred-region bonus")
     if b.get("edo_coverage"): adj.append("a local-EDO coverage bonus")
