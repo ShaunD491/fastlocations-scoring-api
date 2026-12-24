@@ -870,6 +870,13 @@
       "counties": {
         "LA": ["Ascension Parish", "East Baton Rouge Parish", "East Feliciana Parish", "Iberville Parish", "Livingston Parish", "Pointe Coupee Parish", "St. Helena Parish", "West Baton Rouge Parish", "West Feliciana Parish"]
       }
+    },
+    "12": {
+      "org": "Northern NV Now",
+      "source": "https://edawn.org/draft1",
+      "counties": {
+        "NV": ["Washoe County"]
+      }
     }
   }
 }

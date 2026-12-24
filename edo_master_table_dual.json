@@ -12270,7 +12270,7 @@
    "32031"
   ],
   "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -12281,7 +12281,8 @@
    "32031"
   ],
   "embed_url": "https://www.edawn.org/",
-  "ai_link": "https://50bf6a6b762d42e0b93b98ba404b157d.elf.site"
+  "ai_link": "https://50bf6a6b762d42e0b93b98ba404b157d.elf.site",
+  "territory_source": "https://edawn.org/draft1"
  },
  {
   "objectid": "4792",
