@@ -2,14 +2,19 @@
 r"""
 build_place_counties.py
 -----------------------
-Makes the scorer's city -> county answer exact (added 2026-12-27). Two outputs:
+Makes the scorer's city -> county answer exact (added 2026-12-27). Three outputs:
 
 1. us_places.json: each U.S. entry gets its county FIPS as a 4th item, [lat, lon, "Name", "47037"], and the cities the
    Census files only under a long official name also get the name people type ("Nashville", not "Nashville-Davidson
-   metropolitan government"). Coordinates and existing names are not changed (exception: Honolulu, see ALIASES).
+   metropolitan government"). Coordinates and existing names are not changed (exceptions: Honolulu, see ALIASES, and San Francisco, see POINTS).
 2. geo_outlines.json.gz: simplified outlines of every county and Canadian census division, so that
    scorer._nearest_geo can tell which one a point is INSIDE. It used to take the nearest center, which put Seattle in
    Kitsap County and Tucson in Santa Cruz County.
+
+3. bare_places.json.gz: which place a name typed WITHOUT a state means: {"nashville": ["TN|nashville", 690130, null, 0]},
+   the most populous U.S. and Canadian place of that name, so that scorer._bare_place can take the larger one (or the one
+   in the project's own country). Used to be the first in the list: Nashville, Arkansas. Names whose places all have
+   under 1,000 people are left out and still go by the first in the list.
 
 HOW A PLACE GETS ITS COUNTY
     Incorporated place / CDP: the county where most of its residents live (ACS summary level 155, place within county).
@@ -19,16 +24,17 @@ HOW A PLACE GETS ITS COUNTY
 
     build_us_places.py calls carry_forward() so a Gazetteer refresh keeps these additions. Run this script again after
     such a refresh, and when county boundaries change:
-        py -3 build_place_counties.py            both files (about 30 s; reads local files only)
+        py -3 build_place_counties.py            all three files (about 45 s; reads local files only)
         py -3 build_place_counties.py --check    counts only, writes nothing
 
 LOCAL SOURCES (all already downloaded by other builders; paths can be overridden with the variables shown)
     FL_ACS_FILE    ACS 2020-2024 5-year B01001 table-based file, all summary levels  (GIS/tool/radius build)
     FL_GAZ_DIR     2024_Gaz_place_national.zip and 2024_Gaz_cousubs_national.zip      (GIS/tool/cache/gazetteer)
     FL_COUNTY_SHP  cb_2023_us_county_5m.zip                                          (pipeline/labor/raw/census)
+    CAN_CSD.json + Popwgt_DA_Cent.csv (this folder)   Canadian municipalities (land area) and 2021 population points
     FL_CD_SHAPES   2021 census-division shapes, Statistics Canada                    (profiles/tool/state/access_cache)
 """
-import gzip, io, json, os, re, sys, unicodedata, zipfile
+import csv, gzip, io, json, math, os, re, sys, unicodedata, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -59,6 +65,11 @@ ALIASES = {
     "WV|ranson": ("WV|ransoncorporation", "Ranson"),
 }
 REPLACE = {"HI|honolulu"}
+# The Census map point of San Francisco is in the ocean, 28 miles west, because the city includes the Farallon Islands.
+# This is the city's population center (2020 block groups, CenPop2020_Mean_BG.txt), used for "within X miles of".
+POINTS = {k: (37.76057, -122.43650) for k in ("CA|sanfrancisco", "CA|sanfranciscocity")}
+BARE = os.path.join(HERE, "bare_places.json.gz")
+BARE_MIN = 1000
 
 
 def norm(x):
@@ -71,6 +82,9 @@ def add_everyday_names(places):
     """Adds the ALIASES, and both halves of names such as "Raymer (New Raymer)". New keys go to the end, so a name typed
     without a state still finds the same place as before."""
     added = []
+    for key, (lat, lon) in POINTS.items():
+        if key in places:
+            places[key][:2] = [lat, lon]
     for key, (official, name) in ALIASES.items():
         if official in places and (key not in places or key in REPLACE):
             places[key] = places[official][:2] + [name] + places[official][3:]
@@ -186,6 +200,74 @@ def polygons(geom):
             yield t
 
 
+def write_gz(path, data):
+    raw = json.dumps(data, separators=(",", ":")).encode()
+    with open(path, "wb") as fh:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=fh, compresslevel=9, mtime=0) as gz:
+            gz.write(raw)
+    print("Wrote %s: %d entries, %d KB" % (path, len(data), os.path.getsize(path) // 1024))
+
+
+def us_people():
+    """{"ST|name": residents}: places (ACS level 160) and townships (060), not the CCDs, which only Census uses."""
+    from build_us_places import clean_name
+    pop = {}
+    with open(ACS, encoding="latin-1") as fh:
+        for line in fh:
+            if line.startswith(("1600000US", "0600000US")):
+                geo, n = line.split("|", 2)[:2]
+                pop[geo[9:]] = int(n) if n.isdigit() else 0
+    out = {}
+    for kind in ("place", "cousubs"):
+        for st, geoid, raw, _, _ in gazetteer(kind):
+            if st != "PR" and not raw.endswith(" CCD"):
+                for k in {st + "|" + norm(raw), st + "|" + norm(clean_name(raw))}:
+                    out[k] = max(out.get(k, 0), pop.get(geoid, 0))
+    for key, (official, _) in ALIASES.items():
+        out[key] = max(out.get(key, 0), out.get(official, 0))
+    return out
+
+
+def ca_people():
+    """{"PR|name": residents, estimated}: people within a circle of the municipality's own land area around its map
+    point (at most 15 miles). Good enough to rank places of the same name; never shown."""
+    prov = {"10": "NL", "11": "PE", "12": "NS", "13": "NB", "24": "QC", "35": "ON", "46": "MB", "47": "SK", "48": "AB",
+            "59": "BC", "60": "YT", "61": "NT", "62": "NU"}
+    with open(os.path.join(HERE, "ca_places.json"), encoding="utf-8") as fh:
+        places = json.load(fh)
+    cells = {}
+    with open(os.path.join(HERE, "Popwgt_DA_Cent.csv"), encoding="utf-8-sig") as fh:
+        for r in csv.DictReader(fh):
+            y, x, n = float(r["y"]), float(r["x"]), int(float(r["Population"] or 0))
+            cells.setdefault((math.floor(y * 5), math.floor(x * 5)), []).append((y, x, n))
+    with open(os.path.join(HERE, "CAN_CSD.json"), encoding="utf-8") as fh:
+        rows = [f["attributes"] for f in json.load(fh)["features"]]
+    out = {}
+    for a in rows:
+        for name in a["CSDNAME"].split(" / "):
+            k = prov[str(a["PRUID"])] + "|" + norm(name)
+            if k not in places or a["CSDTYPE"] == "IRI":
+                continue
+            y, x = places[k][:2]
+            km = min(24.0, math.sqrt((a["LANDAREA"] or 0) / math.pi))
+            c, m = math.cos(math.radians(y)), int(km / 111.3 / math.cos(math.radians(y)) * 5) + 1
+            n = sum(p for i in range(-m, m + 1) for j in range(-m, m + 1)
+                    for b, d, p in cells.get((math.floor(y * 5) + i, math.floor(x * 5) + j), ())
+                    if math.hypot(b - y, (d - x) * c) * 111.3 <= km)
+            out[k] = max(out.get(k, 0), n)
+    return out
+
+
+def write_bare(places):
+    best = {}
+    for col, people in ((0, {k: n for k, n in us_people().items() if k in places}), (2, ca_people())):
+        for k, n in people.items():
+            e = best.setdefault(k[3:], [None, 0, None, 0])
+            if n > e[col + 1]:
+                e[col:col + 2] = [k, n]
+    write_gz(BARE, {k: v for k, v in sorted(best.items()) if max(v[1], v[3]) >= BARE_MIN})
+
+
 def write_outlines(geos, keep):
     """{geoid: [ring, ...]}, a ring = flat [lon, lat, dlon, dlat, ...] in 1/10,000 degree steps. Holes are rings too: the
     even-odd test in scorer._inside handles them. Independent cities inside a county (Virginia) rely on it."""
@@ -217,11 +299,7 @@ def write_outlines(geos, keep):
     empty = [g for g in out if not out[g]] + sorted(set(keep) - set(out))
     if empty:
         raise SystemExit("no outline for %s" % empty[:10])
-    raw = json.dumps(out, separators=(",", ":")).encode()
-    with open(OUTLINES, "wb") as fh:
-        with gzip.GzipFile(filename="", mode="wb", fileobj=fh, compresslevel=9, mtime=0) as gz:
-            gz.write(raw)
-    print("Wrote %s: %d outlines, %d points, %d KB" % (OUTLINES, len(out), pts, os.path.getsize(OUTLINES) // 1024))
+    write_gz(OUTLINES, out)
 
 
 def main():
@@ -241,6 +319,7 @@ def main():
     if "--check" in sys.argv:
         return
     write_outlines(geos, keep)
+    write_bare(places)
     with open(PLACES, "w", encoding="utf-8", newline="") as fh:
         json.dump(places, fh, separators=(",", ":"), ensure_ascii=False)
     print("Wrote", PLACES, os.path.getsize(PLACES) // 1024, "KB")

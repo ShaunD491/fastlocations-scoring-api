@@ -428,6 +428,20 @@ def test_typed_state_is_never_swapped():
     for k, v in list(scorer.PLACES.items())[::50]:
         if k[:2] != "PR": assert _county(v[2] + ", " + k[:2])[-2:] == k[:2], k
 
+def test_city_without_a_state_is_the_largest_of_that_name():
+    want = {"Nashville": "TN", "Indianapolis": "IN", "Boise": "ID", "Columbus": "OH", "Portland": "OR", "Toronto": "ON",
+            "London": "ON", "Saint Paul": "MN", "Halifax": "NS", "Kansas City": "MO", "Toronto, Canada": "ON",
+            "Richmond": "VA", "Richmond, Canada": "BC", "London, USA": "OH", "New York": "NY", "Calgary": "AB"}
+    wrong = {p: _county(p) for p, st in want.items() if (_county(p) or "")[-2:] != st}
+    assert not wrong, wrong
+    assert scorer.geocode_place("Richmond", "CA")[1] < -120 and scorer.geocode_place("Richmond", "US")[1] > -80
+    assert scorer.geocode_place("Toronto", "US") == scorer.geocode_place("Toronto, ON")     # Toronto, OH is too small to prefer
+
+def test_san_francisco_is_on_land():
+    assert _county({"lat": scorer.geocode_place("San Francisco, CA")[0], "lon": scorer.geocode_place("San Francisco, CA")[1]}) == "San Francisco County, CA"
+    r = scorer.run({"geography": {"countries": ["US"], "market_proximity": [{"to": "San Francisco, CA", "max_miles": 15}]}}, top=10)
+    assert "San Francisco" in " ".join(x["county"] for x in r["results"] + r["other_notable"])
+
 def test_point_resolves_to_the_county_that_contains_it():
     at = lambda lat, lon: _county({"lat": lat, "lon": lon})
     assert at(47.606, -122.332) == "King County, WA" and at(32.222, -110.975) == "Pima County, AZ"

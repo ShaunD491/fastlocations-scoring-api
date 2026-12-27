@@ -45,6 +45,9 @@ def _load(fn):
 
 FEAT=_load("county_features.json")                 # US, keyed by 5-digit FIPS
 for v in FEAT.values(): v["geo_system"]="US"
+# San Francisco County's center is in the ocean, 28 miles west (the county includes the Farallon Islands), so "within X
+# miles of" left it out. This is its population center; the same point is used for the city in build_place_counties.py.
+if "06075" in FEAT: FEAT["06075"].update(lat=37.76057,lon=-122.4365)
 try:                                               # regional market catchment (population reachable ~110km, decayed)
     _USC=_load("us_catchment.json")                # fips -> catchment_pop; lets fragmented multi-county MSAs (NYC, Boston, SF) aggregate
     for _k,_v in FEAT.items():
@@ -588,27 +591,43 @@ def _name_keys(name):
 def _in_region(name,region):
     table=CA_PLACES if region in _CA_PROV else PLACES
     return next((table[region+"|"+k] for k in _name_keys(name) if region+"|"+k in table),None)
-def _find_place(place):
+try:
+    with _gzip.open(os.path.join(O,"bare_places.json.gz"),"rt",encoding="utf-8") as _fh: BARE_PLACES=json.load(_fh)
+except FileNotFoundError: BARE_PLACES={}         # name -> [US key, residents, Canadian key, residents] (build_place_counties.py)
+OWN_COUNTRY_MIN=10000
+def _bare_place(keys,country,typed):
+    """A name without a state: the most populous place that has it ("Nashville" is in Tennessee, "Toronto" in Ontario).
+    typed (", USA" / ", Canada") limits it to that country; country, the project's own, is preferred when it has a place
+    of that name with 10,000 or more people (Richmond, BC for a Canadian project)."""
+    for nm in keys:
+        e=BARE_PLACES.get(nm)
+        if not e: continue
+        us,ca=(e[1],e[0],PLACES),(e[3],e[2],CA_PLACES)
+        own={"US":us,"CA":ca}.get(typed or country)
+        pick=own if own and (typed or own[0]>=OWN_COUNTRY_MIN) else max(us,ca,key=lambda t:t[0])
+        if pick[1] in pick[2]: return pick[2][pick[1]]
+    if typed!="CA":
+        for nm in keys:
+            res=next((v for k,v in PLACES.items() if k[3:]==nm),None)
+            if res: return res
+    return next((CA_PLACES[k] for k in keys if k in CA_PLACES),None) if typed!="US" else None
+def _find_place(place,country=None):
     """A typed place -> (lat, lon, county FIPS or None, state/province code or None), or None when it is not found.
     When a state or province was typed the answer is in that state or province, or None. It never falls back to a
     place of the same name somewhere else ("Nashville, TN" used to come back as Nashville, Arkansas)."""
     place=(place or "").strip()
     if not place: return None
-    if place in _GEO_CACHE: return _GEO_CACHE[place]
+    cached=(place,country)
+    if cached in _GEO_CACHE: return _GEO_CACHE[cached]
     parts=[p.strip() for p in place.split(",") if p.strip()]
-    country=_COUNTRY.get(_norm(parts[-1])) if len(parts)>1 else None
-    if country: parts.pop()
+    typed=_COUNTRY.get(_norm(parts[-1])) if len(parts)>1 else None
+    if typed: parts.pop()
     res=region=None; known=True
     if len(parts)>1:                                # "City, ST"
         region=_REGION.get(_norm(_POSTCODE.sub("",parts[-1]))); known=bool(region)
         if region: res=_in_region(" ".join(parts[:-1]),region) or _in_region(parts[0],region)
-    elif parts:                                     # a name on its own: the first place in the list that has it
-        keys=_name_keys(parts[0])
-        if country!="CA":
-            for nm in keys:
-                res=next((v for k,v in PLACES.items() if k[3:]==nm),None)
-                if res: break
-        if not res and country!="US": res=next((CA_PLACES[k] for k in keys if k in CA_PLACES),None)
+    elif parts:                                     # a name on its own
+        res=_bare_place(_name_keys(parts[0]),country,typed)
         if not res:                                 # "Nashville TN", without the comma
             words=_POSTCODE.sub("",parts[0]).split()
             for n in (1,2,3,4):
@@ -627,9 +646,9 @@ def _find_place(place):
         if res and region:                          # it guesses too: keep the answer only if it is in the typed state
             g=_nearest_geo(res[:2])
             if not g or ALLFEAT[g]["ST_ABBREV"]!=region: res=None
-    _GEO_CACHE[place]=res; return res
-def geocode_place(place):
-    p=_find_place(place)
+    _GEO_CACHE[cached]=res; return res
+def geocode_place(place,country=None):             # country: "US" / "CA", the project's own, for a name without a state
+    p=_find_place(place,country)
     return p[:2] if p else None
 
 def haversine_mi(lat1,lon1,lat2,lon2):
@@ -1384,8 +1403,9 @@ def run(criteria,top=10,surface=False):
         cands=[f for f in cands if (ALLFEAT[f].get("nri_risk") or 0)<HAZARD_MAX_RISK]
     # market proximity: keep counties whose centroid is within max_miles of the place
     prox=[]; prox_unresolved=[]
+    own=(geo.get("countries") or [None])[0] if len(geo.get("countries") or [])==1 else None
     for entry in (geo.get("market_proximity") or []):
-        nm=entry.get("to"); pt=geocode_place(nm); mx=entry.get("max_miles")
+        nm=entry.get("to"); pt=geocode_place(nm,own); mx=entry.get("max_miles")
         if pt and mx: prox.append((pt[0],pt[1],float(mx),nm))
         elif nm:
             # A place we can't geocode used to be dropped silently -- the user got the FULL unfiltered
