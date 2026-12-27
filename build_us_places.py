@@ -22,7 +22,8 @@ SOURCE: Census Gazetteer, national files, published annually.
     than incorporated places.
 
 KEY FORMAT, which must match the scorer exactly
-    "<USPS>|<normalised name>" -> [lat, lon, "Display Name"]
+    "<USPS>|<normalised name>" -> [lat, lon, "Display Name", "county FIPS"]
+    (the county is added by build_place_counties.py)
 
     The normalisation is scorer._norm: NFKD, strip to ASCII, lowercase, then
     drop everything that is not a letter or digit. It is reproduced here rather
@@ -189,6 +190,12 @@ def main():
               "%d moved >0.01 deg)"
               % (len(old), len(out), len(shared), len(set(out) - set(old)),
                  len(set(old) - set(out)), moved))
+
+    # The everyday names ("Nashville") and the county of each place, the 4th item: see build_place_counties.py. Entries
+    # that are new in this vintage have no county until that script is run again; the scorer then uses the outlines.
+    import build_place_counties as pc
+    print("  %d everyday names added, %d counties carried forward (run build_place_counties.py for the rest)"
+          % (len(pc.add_everyday_names(out)), pc.carry_forward(out, old)))
 
     if a.compare:
         print("--compare: nothing written.")

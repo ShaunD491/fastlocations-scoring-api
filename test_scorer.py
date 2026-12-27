@@ -391,6 +391,50 @@ def test_canadian_proximity_and_unresolved_places():
     assert ok["trace"].get("market_proximity_unresolved") is None
     assert 0 < ok["trace"]["candidates_after_filters"] < 100, "Toronto radius should bind"
 
+def _county(place):
+    g, _ = scorer._resolve_site(place)
+    return f'{scorer.ALLFEAT[g]["NAME"]}, {scorer.ALLFEAT[g]["ST_ABBREV"]}' if g else None
+
+def test_typed_city_resolves_to_its_own_county():
+    """2026-12-27: main cities missing under their everyday name came back from another state, and the nearest
+    county center put large and coastal counties' cities in the county next door."""
+    want = {"Nashville, TN": "Davidson County, TN", "Indianapolis, IN": "Marion County, IN",
+            "Lexington, KY": "Fayette County, KY", "Macon, GA": "Bibb County, GA", "Boise, ID": "Ada County, ID",
+            "Honolulu, HI": "Honolulu County, HI", "Albany, OR": "Linn County, OR", "Bangor, ME": "Penobscot County, ME",
+            "Bellingham, WA": "Whatcom County, WA", "Lake Havasu City, AZ": "Mohave County, AZ",
+            "Michigan City, IN": "LaPorte County, IN", "Muskegon, MI": "Muskegon County, MI", "Niles, MI": "Berrien County, MI",
+            "North Port, FL": "Sarasota County, FL", "Palm Bay, FL": "Brevard County, FL",
+            "Riverside, CA": "Riverside County, CA", "Salinas, CA": "Monterey County, CA",
+            "Santa Maria, CA": "Santa Barbara County, CA", "Seattle, WA": "King County, WA",
+            "Sierra Vista, AZ": "Cochise County, AZ", "Tucson, AZ": "Pima County, AZ", "Wenatchee, WA": "Chelan County, WA",
+            "Kansas City, MO": "Jackson County, MO", "Minneapolis, MN": "Hennepin County, MN", "Fargo, ND": "Cass County, ND",
+            "Amarillo, TX": "Potter County, TX", "San Francisco, CA": "San Francisco County, CA",
+            "Nashville, Tennessee": "Davidson County, TN", "Nashville TN": "Davidson County, TN",
+            "Nashville, TN, USA": "Davidson County, TN", "Nashville, TN 37201": "Davidson County, TN",
+            "Saint Paul, MN": "Ramsey County, MN", "Toronto, ON": "Toronto, ON", "Toronto, Ontario": "Toronto, ON",
+            "Halifax, NS": "Halifax, NS"}
+    wrong = {p: _county(p) for p, c in want.items() if _county(p) != c}
+    assert not wrong, wrong
+
+def test_typed_state_is_never_swapped():
+    """A place that is not in the typed state or province is unresolved, not found somewhere else."""
+    import urllib.request
+    real, urllib.request.urlopen = urllib.request.urlopen, None     # the external geocoder is not reachable on the host
+    try:
+        for p in ("Seattle, TN", "Toronto, TN", "Nashville, ON", "Nashville, ZZ", "San Juan, PR"):
+            assert _county(p) is None, (p, _county(p))
+    finally:
+        urllib.request.urlopen = real
+    for k, v in list(scorer.PLACES.items())[::50]:
+        if k[:2] != "PR": assert _county(v[2] + ", " + k[:2])[-2:] == k[:2], k
+
+def test_point_resolves_to_the_county_that_contains_it():
+    at = lambda lat, lon: _county({"lat": lat, "lon": lon})
+    assert at(47.606, -122.332) == "King County, WA" and at(32.222, -110.975) == "Pima County, AZ"
+    assert at(38.03, -78.48) == "Charlottesville city, VA"          # an independent city: a hole in Albemarle County
+    assert at(38.10, -78.60) == "Albemarle County, VA"
+    assert at(48.85, 2.35) is None                                  # Paris, France is not in Maine
+
 def test_cross_country_scores_are_comparable():
     """US and Canadian sources are NOT on one scale: US unemployment is a current-year estimate (~4%)
     vs Canada's 2021 Census (~9.6%), and income is USD vs CAD. Ranking them together buried Canada

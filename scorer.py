@@ -28,6 +28,9 @@ within its country; the cost dimension is additionally ranked within market-size
 Small-county reliability damping + local/regional coverage bonus applied to the final.
 """
 import json,os,sys,math,collections,urllib.request,urllib.parse
+import functools as _functools,gzip as _gzip
+from array import array as _array
+from itertools import accumulate as _accumulate
 import labor as LAB                                # occupation-level labor scoring (workforce.occupations)
 O=os.environ.get("FL_DATA_DIR") or os.path.dirname(os.path.abspath(__file__))
 # encoding="utf-8" is not optional. open() defaults to the platform encoding,
@@ -205,7 +208,7 @@ INC=_load("incentives_index.json")                 # state/province -> programs
 try: INFRA_GRADES={k:v for k,v in _load("state_infrastructure_grades.json").items() if not k.startswith("_")}
 except FileNotFoundError: INFRA_GRADES={}
 GRADE_PTS={"A+":4.3,"A":4.0,"A-":3.7,"B+":3.3,"B":3.0,"B-":2.7,"C+":2.3,"C":2.0,"C-":1.7,"D+":1.3,"D":1.0,"D-":0.7,"F":0.0}
-try: PLACES=_load("us_places.json")                # "ST|normname" -> [lat,lon]
+try: PLACES=_load("us_places.json")                # "ST|normname" -> [lat,lon,name,county FIPS]
 except FileNotFoundError: PLACES={}
 try: MSA_MAP=_load("fips_to_msa.json")             # US county FIPS -> Metropolitan Statistical Area name
 except FileNotFoundError: MSA_MAP={}
@@ -568,34 +571,66 @@ def gsys(f): return f.get("geo_system","US")
 def index_for(g): return FIPS_INDEX if g=="US" else CA_INDEX
 
 _GEO_CACHE={}
-def geocode_place(place):
+# What people type after the comma -> two-letter code. "CA" is California; Canada is only ever spelled out.
+_REGION={**_STATE2AB,**{_v.lower():_v for _v in _STATE2AB.values()},**{_v.lower():_v for _v in _CA_PROV},
+    "puertorico":"PR","pr":"PR","ontario":"ON","quebec":"QC","britishcolumbia":"BC","alberta":"AB","manitoba":"MB",
+    "saskatchewan":"SK","novascotia":"NS","newbrunswick":"NB","newfoundland":"NL","newfoundlandandlabrador":"NL",
+    "princeedwardisland":"PE","pei":"PE","northwestterritories":"NT","yukon":"YT","yukonterritory":"YT","nunavut":"NU"}
+_COUNTRY={"usa":"US","us":"US","unitedstates":"US","unitedstatesofamerica":"US","canada":"CA"}
+_POSTCODE=_re.compile(r"\s+(\d{5}(-\d{4})?|[A-Za-z]\d[A-Za-z]\s?\d[A-Za-z]\d)$")
+_ABBR=[("saint","st"),("sainte","ste"),("fort","ft"),("mount","mt")]
+def _name_keys(name):
+    """The name as typed, then with Saint/St., Fort/Ft. and Mount/Mt. swapped: the place lists carry one spelling only."""
+    words=[_norm(w) for w in _re.split(r"[\s\-.]+",name)]
+    longer={b:a for a,b in _ABBR}; shorter=dict(_ABBR)
+    keys=[_norm(name),"".join(shorter.get(w,w) for w in words),"".join(longer.get(w,w) for w in words)]
+    return [k for k in dict.fromkeys(keys) if k]
+def _in_region(name,region):
+    table=CA_PLACES if region in _CA_PROV else PLACES
+    return next((table[region+"|"+k] for k in _name_keys(name) if region+"|"+k in table),None)
+def _find_place(place):
+    """A typed place -> (lat, lon, county FIPS or None, state/province code or None), or None when it is not found.
+    When a state or province was typed the answer is in that state or province, or None. It never falls back to a
+    place of the same name somewhere else ("Nashville, TN" used to come back as Nashville, Arkansas)."""
     place=(place or "").strip()
     if not place: return None
     if place in _GEO_CACHE: return _GEO_CACHE[place]
-    res=None
-    parts=[p.strip() for p in place.split(",")]
-    cityn=_norm(parts[0]); prov=parts[-1].strip().upper() if len(parts)>=2 else None
-    if prov in _CA_PROV and CA_PLACES:          # Canadian "City, PROV" -> bundled CA geocoder (Nominatim blocked on host)
-        res=CA_PLACES.get(prov+"|"+cityn) or CA_PLACES.get(cityn)
-    if not res and len(parts)>=2:               # US "City, ST"
-        st=prov if (prov and len(prov)==2 and prov not in _CA_PROV) else _STATE2AB.get(_norm(parts[-1]))
-        if st: res=PLACES.get(st+"|"+cityn)
-    if not res and prov not in _CA_PROV:        # US city-only loose match (skip for Canadian queries)
-        nm="|"+cityn
-        for k,v in PLACES.items():
-            if k.endswith(nm): res=v; break
-    if not res and CA_PLACES:                    # Canadian bare-name fallback
-        res=CA_PLACES.get(cityn)
-    if not res:                                 # last resort: external geocoder (may fail on cloud hosts)
+    parts=[p.strip() for p in place.split(",") if p.strip()]
+    country=_COUNTRY.get(_norm(parts[-1])) if len(parts)>1 else None
+    if country: parts.pop()
+    res=region=None; known=True
+    if len(parts)>1:                                # "City, ST"
+        region=_REGION.get(_norm(_POSTCODE.sub("",parts[-1]))); known=bool(region)
+        if region: res=_in_region(" ".join(parts[:-1]),region) or _in_region(parts[0],region)
+    elif parts:                                     # a name on its own: the first place in the list that has it
+        keys=_name_keys(parts[0])
+        if country!="CA":
+            for nm in keys:
+                res=next((v for k,v in PLACES.items() if k[3:]==nm),None)
+                if res: break
+        if not res and country!="US": res=next((CA_PLACES[k] for k in keys if k in CA_PLACES),None)
+        if not res:                                 # "Nashville TN", without the comma
+            words=_POSTCODE.sub("",parts[0]).split()
+            for n in (1,2,3,4):
+                r=_REGION.get(_norm("".join(words[-n:]))) if len(words)>n else None
+                if r: region=r; res=_in_region(" ".join(words[:-n]),r); break
+    if res:
+        res=(res[0],res[1],res[3] if len(res)>3 else None,region)
+    elif known and parts:                           # last resort: external geocoder (may fail on cloud hosts)
         try:
             url="https://nominatim.openstreetmap.org/search?"+urllib.parse.urlencode({"q":place,"format":"json","limit":1})
             req=urllib.request.Request(url,headers={"User-Agent":"FastLocations/1.0 (site-selection)"})
             with urllib.request.urlopen(req,timeout=8) as r:
                 data=json.load(r)
-            if data: res=[float(data[0]["lat"]),float(data[0]["lon"])]
+            if data: res=(float(data[0]["lat"]),float(data[0]["lon"]),None,region)
         except Exception: res=None
-    res=tuple(res[:2]) if res else None
+        if res and region:                          # it guesses too: keep the answer only if it is in the typed state
+            g=_nearest_geo(res[:2])
+            if not g or ALLFEAT[g]["ST_ABBREV"]!=region: res=None
     _GEO_CACHE[place]=res; return res
+def geocode_place(place):
+    p=_find_place(place)
+    return p[:2] if p else None
 
 def haversine_mi(lat1,lon1,lat2,lon2):
     R=3958.8
@@ -1555,22 +1590,68 @@ def run(criteria,top=10,surface=False):
 
 def _resolve_site(site):
     """A comparison site -> (geoid, how). Accepts a county FIPS / Canadian CDUID, {"geoid": ...},
-    {"lat": .., "lon": ..}, or a place name ("Cleveland, OH"). Points resolve to the county / CD with the
-    NEAREST CENTROID (no boundary file is loaded at runtime), which is reported as how="nearest_centroid"."""
+    {"lat": .., "lon": ..}, or a place name ("Cleveland, OH"). how: "geoid"; "place" = the county where most of the
+    city's residents live (us_places.json); "boundary" = the county / CD whose outline contains the point; "unresolved"."""
     if isinstance(site,dict):
         if site.get("geoid"): site=str(site["geoid"])
         elif site.get("lat") is not None and site.get("lon") is not None:
-            pt=(float(site["lat"]),float(site["lon"]))
-            return _nearest_geo(pt),"nearest_centroid"
+            g=_nearest_geo((float(site["lat"]),float(site["lon"])))
+            return (g,"boundary") if g else (None,"unresolved")
         else: site=site.get("place") or site.get("name") or ""
     site=str(site).strip()
     if site in ALLFEAT: return site,"geoid"
-    pt=geocode_place(site)
-    return (_nearest_geo(pt),"nearest_centroid") if pt else (None,"unresolved")
-def _nearest_geo(pt):
+    p=_find_place(site)
+    if not p: return None,"unresolved"
+    if p[2] in ALLFEAT: return p[2],"place"
+    g=_nearest_geo(p[:2],p[3])
+    return (g,"boundary") if g else (None,"unresolved")
+NEAR_MILES=25.0     # a point outside every outline (harbor, lake, coast) takes the nearest one, up to this far away
+@_functools.lru_cache(maxsize=1)
+def _outlines():
+    """geo_outlines.json.gz (build_place_counties.py) -> [(geoid, west, south, east, north, [(xs, ys), ...])], in 1/10,000
+    degrees. Read on first use. Empty when the file is missing: _nearest_geo then goes by the nearest center."""
+    try:
+        with _gzip.open(os.path.join(O,"geo_outlines.json.gz"),"rt",encoding="utf-8") as fh: raw=json.load(fh)
+    except FileNotFoundError: return []
+    out=[]
+    for g,rings in raw.items():
+        if g not in ALLFEAT: continue
+        rs=[(_array("i",_accumulate(r[::2])),_array("i",_accumulate(r[1::2]))) for r in rings]
+        out.append((g,min(min(x) for x,_ in rs),min(min(y) for _,y in rs),max(max(x) for x,_ in rs),max(max(y) for _,y in rs),rs))
+    return out
+def _inside(x,y,rings):                             # even-odd rule over all rings, so holes count as outside
+    hit=False
+    for xs,ys in rings:
+        for i in range(len(xs)-1):
+            y1=ys[i]; y2=ys[i+1]
+            if (y1>y)!=(y2>y) and x<xs[i]+(xs[i+1]-xs[i])*(y-y1)/(y2-y1): hit=not hit
+    return hit
+def _edge_miles(x,y,rings,k):                       # distance to the nearest outline edge; k = cos(latitude)
+    best=float("inf")
+    for xs,ys in rings:
+        for i in range(len(xs)-1):
+            ax=(xs[i]-x)*k; ay=ys[i]-y; dx=(xs[i+1]-xs[i])*k; dy=ys[i+1]-ys[i]
+            t=max(0.0,min(1.0,-(ax*dx+ay*dy)/((dx*dx+dy*dy) or 1.0)))
+            best=min(best,math.hypot(ax+t*dx,ay+t*dy))
+    return best*69.09/1e4
+def _nearest_geo(pt,region=None):
+    """(lat, lon) -> the county / census division that contains the point, or None if there is none within NEAR_MILES.
+    region (a state / province code) limits the answer to that state or province."""
+    ok=lambda g: region is None or ALLFEAT[g]["ST_ABBREV"]==region
+    y,x=pt[0]*1e4,pt[1]*1e4; k=math.cos(math.radians(pt[0]))
+    outlines=[o for o in _outlines() if ok(o[0])]
+    if _outlines():
+        for g,w,s,e,n,rings in outlines:
+            if w<=x<=e and s<=y<=n and _inside(x,y,rings): return g
+        pad=NEAR_MILES/69.09*1e4; best=(NEAR_MILES,None)
+        for g,w,s,e,n,rings in outlines:
+            if w-pad/max(k,0.05)<=x<=e+pad/max(k,0.05) and s-pad<=y<=n+pad:
+                d=_edge_miles(x,y,rings,k)
+                if d<best[0]: best=(d,g)
+        return best[1]
     best=None
     for f,d in ALLFEAT.items():
-        if d.get("lat") is None or d.get("lon") is None: continue
+        if d.get("lat") is None or d.get("lon") is None or not ok(f): continue
         dist=haversine_mi(pt[0],pt[1],d["lat"],d["lon"])
         if best is None or dist<best[0]: best=(dist,f)
     return best[1] if best else None
