@@ -1043,6 +1043,34 @@
   "ai_link": "https://7085498e293e4c68b682811138e06a8e.elf.site"
  },
  {
+  "objectid": "4996",
+  "organization": "Leadership Council Southwestern Illinois",
+  "category": "Regional Development Agency",
+  "city": "Glen Carbon",
+  "state": "IL",
+  "country": "US",
+  "latitude": "38.7757919",
+  "longitude": "-89.9848795",
+  "home_county_fips": "17119",
+  "home_county_name": "Madison County",
+  "territory_fips": [
+   "17119"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county_only_INCOMPLETE",
+  "resolution_status": "partial",
+  "flags": [
+   "multi_county_territory_unenumerated"
+  ],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "17119"
+  ],
+  "embed_url": "https://leadershipcouncilswil.com/",
+  "ai_link": "https://1768c380295b42d5994e303f89ac7fba.elf.site"
+ },
+ {
   "objectid": "4983",
   "organization": "Select Florida",
   "category": "State Agency",
