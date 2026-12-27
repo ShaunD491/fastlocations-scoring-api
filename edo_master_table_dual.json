@@ -1054,10 +1054,18 @@
   "home_county_fips": "17119",
   "home_county_name": "Madison County",
   "territory_fips": [
-   "17119"
+   "17005",
+   "17013",
+   "17027",
+   "17083",
+   "17117",
+   "17119",
+   "17133",
+   "17163",
+   "17189"
   ],
-  "territory_county_count": 1,
-  "territory_basis": "home_county_only_INCOMPLETE",
+  "territory_county_count": 9,
+  "territory_basis": "member_county_list",
   "resolution_status": "partial",
   "flags": [
    "multi_county_territory_unenumerated"
@@ -1065,10 +1073,19 @@
   "geo_system": "US_FIPS",
   "geoid_type": "county_fips",
   "territory_geoids": [
-   "17119"
+   "17005",
+   "17013",
+   "17027",
+   "17083",
+   "17117",
+   "17119",
+   "17133",
+   "17163",
+   "17189"
   ],
   "embed_url": "https://leadershipcouncilswil.com/",
-  "ai_link": "https://1768c380295b42d5994e303f89ac7fba.elf.site"
+  "ai_link": "https://1768c380295b42d5994e303f89ac7fba.elf.site",
+  "territory_source": "https://www.ibjonline.com/2025/01/08/leadership-council-approves-2025-slate-of-officers/"
  },
  {
   "objectid": "4983",

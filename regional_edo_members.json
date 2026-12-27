@@ -877,6 +877,13 @@
       "counties": {
         "NV": ["Washoe County"]
       }
+    },
+    "4996": {
+      "org": "Leadership Council Southwestern Illinois",
+      "source": "https://www.ibjonline.com/2025/01/08/leadership-council-approves-2025-slate-of-officers/",
+      "counties": {
+        "IL": ["Madison County", "St. Clair County", "Macoupin County", "Clinton County", "Monroe County", "Jersey County", "Bond County", "Washington County", "Calhoun County"]
+      }
     }
   }
 }
