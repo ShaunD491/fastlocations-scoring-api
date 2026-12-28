@@ -4615,6 +4615,32 @@
   "ai_link": "https://fc845cfc83824b5d852bcce0befd0817.elf.site"
  },
  {
+  "objectid": "4997",
+  "organization": "Welsh Hills Community Partners",
+  "category": "Local Development Agency",
+  "city": "Granville",
+  "state": "OH",
+  "country": "US",
+  "latitude": "40.0675982",
+  "longitude": "-82.5187106",
+  "home_county_fips": "39089",
+  "home_county_name": "Licking County",
+  "territory_fips": [
+   "39089"
+  ],
+  "territory_county_count": 1,
+  "territory_basis": "home_county",
+  "resolution_status": "resolved",
+  "flags": [],
+  "geo_system": "US_FIPS",
+  "geoid_type": "county_fips",
+  "territory_geoids": [
+   "39089"
+  ],
+  "embed_url": "https://www.welshhillscommunitypartners.org/",
+  "ai_link": "https://3043244e14d847e5a250dccc9b44daa4.elf.site"
+ },
+ {
   "objectid": "4661",
   "organization": "Western SC Economic Development Partnership",
   "category": "Local Development Agency",
