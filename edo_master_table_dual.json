@@ -9697,13 +9697,13 @@
  },
  {
   "objectid": "4436",
-  "organization": "City of Charlotte Airport",
-  "category": "Port/Airport Authority",
+  "organization": "City of Charlotte Economic Development",
+  "category": "Local Development Agency",
   "city": "Charlotte",
   "state": "NC",
   "country": "US",
-  "latitude": "35.2262195",
-  "longitude": "-80.94455492",
+  "latitude": "35.2212556",
+  "longitude": "-80.8395948",
   "home_county_fips": "37119",
   "home_county_name": "Mecklenburg County",
   "territory_fips": [
@@ -9718,7 +9718,7 @@
   "territory_geoids": [
    "37119"
   ],
-  "embed_url": "http://charmeck.org/city/charlotte/Airport",
+  "embed_url": "https://www.charlottenc.gov/Growth-and-Development/Economic-Development",
   "ai_link": "https://819cddd174b446fa91ae26566341ecd8.elf.site"
  },
  {
