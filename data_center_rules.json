@@ -16,8 +16,7 @@
   },
   "AL": {
    "tax": "limited",
-   "text": "Sales tax relief is negotiated project by project.",
-   "check": "terms for centers of 100 MW or more not confirmed"
+   "text": "Sales tax relief is granted project by project, generally for 10 to 20 years depending on investment."
   },
   "AR": {
    "tax": "full",
@@ -104,7 +103,7 @@
   },
   "MI": {
    "tax": "full",
-   "text": "New data centers that qualify can buy equipment free of state sales tax."
+   "text": "New data centers that win a state certificate can buy equipment free of state sales tax. They must invest at least $250 million and meet job, water and clean energy rules."
   },
   "MN": {
    "tax": "limited",
