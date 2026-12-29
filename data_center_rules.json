@@ -1,0 +1,236 @@
+{
+ "_about": "Data center rules by state, used only for data center projects. tax: state sales tax break on equipment; it replaces the sample-factory incentive score. pause: statewide pause on permits. Staff review monthly.",
+ "checked": "2026-12-29",
+ "points": {
+  "full": 90,
+  "no_sales_tax": 90,
+  "limited": 60,
+  "paused": 20,
+  "ended": 0,
+  "none": 0
+ },
+ "states": {
+  "AK": {
+   "tax": "no_sales_tax",
+   "text": "There is no state sales tax on data center equipment."
+  },
+  "AL": {
+   "tax": "limited",
+   "text": "Sales tax relief is negotiated project by project.",
+   "check": "terms for centers of 100 MW or more not confirmed"
+  },
+  "AR": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "AZ": {
+   "tax": "paused",
+   "text": "New sales tax exemptions are paused through June 30, 2029."
+  },
+  "CA": {
+   "tax": "none",
+   "text": "No state sales tax exemption for data center equipment was found."
+  },
+  "CO": {
+   "tax": "none",
+   "text": "No state sales tax exemption for data center equipment was found."
+  },
+  "CT": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax.",
+   "check": "2026 changes not confirmed"
+  },
+  "DC": {
+   "tax": "none",
+   "text": "No state sales tax exemption for data center equipment was found."
+  },
+  "DE": {
+   "tax": "no_sales_tax",
+   "text": "There is no state sales tax on data center equipment."
+  },
+  "FL": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "GA": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "HI": {
+   "tax": "none",
+   "text": "No state sales tax exemption for data center equipment was found."
+  },
+  "IA": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "ID": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "IL": {
+   "tax": "paused",
+   "text": "New data center incentive agreements are paused since July 1, 2026."
+  },
+  "IN": {
+   "tax": "limited",
+   "text": "Equipment can be free of state sales tax, with a local contribution requirement added in 2026."
+  },
+  "KS": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "KY": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "LA": {
+   "tax": "limited",
+   "text": "Equipment can be free of state sales tax, with conditions added in 2026."
+  },
+  "MA": {
+   "tax": "paused",
+   "text": "Applications for the sales tax exemption are on hold.",
+   "check": "end date not stated"
+  },
+  "MD": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "ME": {
+   "tax": "ended",
+   "text": "A 2026 law ended tax incentives for new data centers.",
+   "check": "sales tax treatment inferred"
+  },
+  "MI": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "MN": {
+   "tax": "limited",
+   "text": "State sales tax on equipment is refunded after it is paid."
+  },
+  "MO": {
+   "tax": "limited",
+   "text": "State sales tax on equipment is refunded after it is paid."
+  },
+  "MS": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "MT": {
+   "tax": "no_sales_tax",
+   "text": "There is no state sales tax on data center equipment."
+  },
+  "NC": {
+   "tax": "limited",
+   "text": "Equipment can be free of state sales tax; the electricity exemption was repealed in July 2026."
+  },
+  "ND": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "NE": {
+   "tax": "paused",
+   "text": "New data centers cannot receive ImagiNE Nebraska Act incentives since July 2026."
+  },
+  "NH": {
+   "tax": "no_sales_tax",
+   "text": "There is no state sales tax on data center equipment."
+  },
+  "NJ": {
+   "tax": "ended",
+   "text": "The data center tax credit was ended in 2026."
+  },
+  "NM": {
+   "tax": "limited",
+   "text": "There is no data center exemption; tax relief comes project by project through industrial revenue bonds."
+  },
+  "NV": {
+   "tax": "limited",
+   "text": "Sales tax relief is partial and approved project by project."
+  },
+  "NY": {
+   "tax": "ended",
+   "text": "A law signed in December 2026 ends state sales tax breaks for data centers of 20 MW or more.",
+   "check": "start date of the change not stated",
+   "pause": {
+    "text": "New York has paused state permits for new data centers of 36 MW or more through the end of 2027.",
+    "until": "2027-12-31",
+    "source": "https://governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law"
+   }
+  },
+  "OH": {
+   "tax": "paused",
+   "text": "New sales tax exemption requests are paused."
+  },
+  "OK": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax.",
+   "check": "state review published November 2026"
+  },
+  "OR": {
+   "tax": "no_sales_tax",
+   "text": "There is no state sales tax on data center equipment.",
+   "pause": {
+    "text": "Oregon has paused state environmental permits for new data centers until July 1, 2027.",
+    "until": "2027-06-30",
+    "source": "https://news.ballotpedia.org/2026/12/03/five-states-have-active-moratoriums-on-data-center-permitting-or-tax-incentives/"
+   }
+  },
+  "PA": {
+   "tax": "limited",
+   "text": "Equipment can be free of state sales tax if the project meets the state GRID standards set in 2026."
+  },
+  "RI": {
+   "tax": "none",
+   "text": "No state sales tax exemption for data center equipment was found.",
+   "check": "one source"
+  },
+  "SC": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "SD": {
+   "tax": "none",
+   "text": "No state sales tax exemption for data center equipment was found."
+  },
+  "TN": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "TX": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "UT": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "VA": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "VT": {
+   "tax": "none",
+   "text": "No state sales tax exemption for data center equipment was found."
+  },
+  "WA": {
+   "tax": "limited",
+   "text": "The sales tax exemption was narrowed in July 2026."
+  },
+  "WI": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  },
+  "WV": {
+   "tax": "limited",
+   "text": "Sales tax relief covers part of the state rate.",
+   "check": "sources disagree on how much is exempt"
+  },
+  "WY": {
+   "tax": "full",
+   "text": "New data centers that qualify can buy equipment free of state sales tax."
+  }
+ }
+}

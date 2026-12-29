@@ -193,7 +193,7 @@ try:                                               # StatCan Open Database of In
 except FileNotFoundError:
     pass
 try:                                               # Energy Availability page data (build_county_energy.py)
-    _ENG=_load("county_energy.json")               # fips / cduid -> {ind_ckwh, hv_km, hv_name, hv_kv, capacity[], edo_mw}
+    _ENG=_load("county_energy.json")               # fips / cduid -> {ind_ckwh, hv_count, hv_km, hv_name, hv_kv, capacity[], edo_mw}
     for _k,_e in _ENG.items():
         _t=FEAT.get(_k) or CA_FEAT.get(_k)
         if _t is not None and isinstance(_e,dict): _t["energy"]=_e
@@ -208,6 +208,7 @@ try:
 except FileNotFoundError:
     CA_INDEX={}
 INC=_load("incentives_index.json")                 # state/province -> programs (only which TYPES exist is scored)
+DC_RULES=_load("data_center_rules.json")            # U.S. data center sales tax breaks and permit pauses by state (2026-12-29)
 INC_FACTS=_load("incentive_facts.json")["places"]  # state/province -> researched incentive strength (2026-12-29)
 try: INFRA_GRADES={k:v for k,v in _load("state_infrastructure_grades.json").items() if not k.startswith("_")}
 except FileNotFoundError: INFRA_GRADES={}
@@ -966,13 +967,30 @@ def incentive_fit(st,t):
     # Other types (training, infrastructure, utility rates ...) are not researched: present or not. The
     # NUMBER of programs we list is never used -- it measured our collecting, not the place.
     return 100.0 if ((INC.get(st) or {}).get("types_present") or {}).get(t) else 0.0
+def is_data_center(crit):
+    ut=(crit or {}).get("use_type"); return isinstance(ut,dict) and ut.get("primary")=="data_center"
+def dc_rule(f,crit):
+    """The state's data center rule, for a U.S. county in a data center project; else None."""
+    return DC_RULES["states"].get(f.get("ST_ABBREV")) if gsys(f)=="US" and is_data_center(crit) else None
+def dc_pause(rule):
+    p=(rule or {}).get("pause"); return p if p and p["until"]>=_time.strftime("%Y-%m-%d") else None   # drops off by itself
+def apply_dc_tax(sub,crit):
+    """incentive_strength is what a sample FACTORY could receive, which says little about a data center (Wyoming: 0).
+    For U.S. data center projects the state sales tax break on equipment takes its place. Points, not a percentile: with
+    only a few levels, ranking would blow a small difference up into a large one."""
+    out={}
+    for ff,v in sub.items():
+        r=dc_rule(ALLFEAT[ff],crit)
+        out[ff]=v if not r else _wavg([(float(DC_RULES["points"][r["tax"]]),METRIC_WEIGHTS["incentive_strength"]),(v,METRIC_WEIGHTS["priority_match"])])
+    return out
 def m_incentives(f,crit):
     st=f.get("ST_ABBREV"); rec=INC_FACTS.get(st)
     if not rec: return None
     prio=(crit.get("incentives") or {}).get("priorities") or []
     # What one sample plant ($100M, 200 jobs) could receive from the main programs, not a count or the
     # largest dollar figure advertised. See incentive_facts.json.
-    out={"incentive_strength":rec["score"]}
+    dc=dc_rule(f,crit)
+    out={} if dc else {"incentive_strength":rec["score"]}
     if prio:
         # Weighted by the user's RANKING with geometric decay, so the first pick is decisive.
         wts=[PRIORITY_DECAY**i for i in range(len(prio))]
@@ -981,14 +999,14 @@ def m_incentives(f,crit):
     tv=(crit.get("incentives") or {}).get("min_value_target_usd")
     try: tv=float(tv) if tv is not None else None
     except (TypeError,ValueError): tv=None
-    if tv and tv>0: out["value_target_fit"]=min(rec["main_value_m"]*1e6/tv,1.0)*100.0
+    if tv and tv>0 and not dc: out["value_target_fit"]=min(rec["main_value_m"]*1e6/tv,1.0)*100.0
     # Canadian provincial R&D (SR&ED) credit rate -- only counts when the project actually ranks R&D
     # credits as a priority, since it is irrelevant to a project that isn't doing R&D. The 35% federal
     # credit applies nationwide and so cannot differentiate provinces; only the provincial top-up does.
     if "rd_credit" in prio:
         sr=f.get("sred_rate_pct")
         if sr is not None: out["rd_credit_rate"]=float(sr)
-    return out
+    return out or None
 
 def m_livability(f,crit):
     if gsys(f)=="CA":                              # CIMD deprivation composite (higher = less deprived = more livable)
@@ -1017,6 +1035,15 @@ def m_market_size(f,crit):
     pop=f.get("TOTPOP_CY")
     if pop is None: return None
     return {"population_scale":pop}
+
+def grid_access(f):
+    """Access to the high-voltage grid (115 kV+ substations, OpenStreetMap); higher = better. Counts the substations
+    INSIDE the county, log-damped: the distance from its center (used until 2026-12-29) marked big western counties as
+    remote even with a dozen substations. A county with none ranks below every county that has one, by that distance.
+    An older county_energy.json without hv_count keeps the distance for every county."""
+    e=f.get("energy") or {}; n=e.get("hv_count"); km=e.get("hv_km")
+    if n: return math.log1p(n)
+    return -km if km is not None else None
 
 def m_infrastructure(f,crit):
     ci=(crit.get("infrastructure") or {})
@@ -1048,8 +1075,8 @@ def m_infrastructure(f,crit):
         if ci.get("drought"):                      # opt-in water-supply security (curated CD groundwater/capacity stress; higher=safer)
             ws=f.get("water_stress")
             out["water_security"]=100.0 if not ws else max(0.0,100.0-ws*33.3)
-        hv=(f.get("energy") or {}).get("hv_km")
-        if hv is not None: out["grid_access"]=-hv  # closer 115 kV+ substation = cheaper, quicker large service
+        hv=grid_access(f)
+        if hv is not None: out["grid_access"]=hv
         return out or None
     # US: blend the ASCE STATE grade with LOCAL power-generation capacity (plants >=100MW within
     # ~60mi) so infrastructure is county-specific, not just a flat state value. If the project
@@ -1073,8 +1100,8 @@ def m_infrastructure(f,crit):
         out["hazard_resilience"]=100.0-f["nri_risk"]
     bb=broadband(f)                                # US only; Canadian CDs simply omit the key
     if bb is not None: out["broadband"]=bb
-    hv=(f.get("energy") or {}).get("hv_km")
-    if hv is not None: out["grid_access"]=-hv      # distance to the nearest 115 kV+ substation (OpenStreetMap)
+    hv=grid_access(f)
+    if hv is not None: out["grid_access"]=hv
     return out or None
 
 def target_wage_annual(crit):
@@ -1239,10 +1266,12 @@ def build_rationale(rank,r,pending):
     place=f'{r["county"]}, {r["state"]}'
     out=[f'Ranked #{rank} with an overall score of {r["final_score"]} out of 100.']
     if live:
-        strong=" and ".join(f'{DIM_PHRASE[d]} ({v})' for d,v in live[:2])
+        ph=DIM_PHRASE if not r.get("data_center") else {**DIM_PHRASE,"incentives":"its data center tax break"}
+        strong=" and ".join(f'{ph[d]} ({v})' for d,v in live[:2])
         out.append(f'{place} scores strongest on {strong}.')
         if len(live)>=3:
-            d,v=live[-1]; out.append(f'Its lowest scored factor is {DIM_PHRASE[d]} ({v}).')
+            d,v=live[-1]; out.append(f'Its lowest scored factor is {ph[d]} ({v}).')
+    if r.get("data_center"): out.append(f'Data center taxes in {r["state"]}: {r["data_center"]["text"]}')
     if r["preferred_bonus"]:
         out.append(f'It also earns a +{r["preferred_bonus"]} bonus for being in a preferred region.')
     if r.get("key_industry_label"):
@@ -1323,6 +1352,11 @@ def surface_out(results,top_results,served,w,trace,out_extra,spread):
                      "serving_edos":[{k:e[k] for k in ("objectid","organization","category")} for e in r["serving_edos"][:4]]}
                    for r in top_results]}
 
+def dc_fields(d,crit):
+    r=dc_rule(d,crit)
+    if not r: return {}
+    p=dc_pause(r)
+    return {"data_center":{"tax":r["tax"],"text":r["text"]},**({"notice":{"text":p["text"],"until":p["until"],"source":p["source"]}} if p else {})}
 def run(criteria,top=10,surface=False):
     w={**DEFAULT_WEIGHTS,**(criteria.get("weights") or {})}
     # Scenarios saved while DAI had its own slider still carry a `dai` weight; it now lives in workforce.
@@ -1349,6 +1383,7 @@ def run(criteria,top=10,surface=False):
             ("incentives",m_incentives),("infrastructure",m_infrastructure),("real_estate",m_real_estate),
             ("cost",m_cost),("safety",m_safety),("market_size",m_market_size),("livability",m_livability),
             ("innovation",m_innovation))}
+    if is_data_center(criteria): sub["incentives"]=apply_dc_tax(sub["incentives"],criteria)
     dai=score_dimension(refset,m_dai,criteria)
     sub["workforce"]={ff:_wavg([(v,1-DAI_WORKFORCE_SHARE),(dai[ff],DAI_WORKFORCE_SHARE)])
                       for ff,v in sub["workforce"].items()}
@@ -1521,6 +1556,7 @@ def run(criteria,top=10,surface=False):
                         "key_industry_bonus":kib,
                         "key_industry_label":(f'{key_ind_label(ki_rank,g)} for {_ki_lname((ki_info or {}).get("name") or "this industry")}' if ki_rank else None),
                         "property_edos":[e["organization"] for e in prop_edos],
+                        **dc_fields(d,criteria),
                         "hazard_penalty":hz_pen,"hazard_exposure":(ALLFEAT[f].get("nri_risk") if hz_pref else None),
                         "water_penalty":wt_pen,
                         "reliability":(round(rel,3) if rel is not None else None),
@@ -1581,6 +1617,8 @@ def run(criteria,top=10,surface=False):
                     "msa":r.get("msa"),"final_score":r["final_score"],"lat":r.get("lat"),"lon":r.get("lon")} for r in other[:top]]
     out_extra={"labor_request":LAB.requested_summary(criteria)} if lab else {}
     if ki_info: out_extra["key_industry"]=ki_info
+    if is_data_center(criteria) and "US" in countries:   # the map shows the note on any county of the state, not only the top few
+        out_extra["notices"]={st:{k:p[k] for k in ("text","until","source")} for st,r in DC_RULES["states"].items() for p in [dc_pause(r)] if p}
     if surface: return surface_out(results,top_results,served,w,trace,out_extra,spread)
     return {"schema_version":"1.0","trace":trace,"weights_used":w,**out_extra,
             "dimensions_live":["workforce","demographics","logistics","incentives","real_estate","cost","safety","market_size","infrastructure","livability","innovation"],

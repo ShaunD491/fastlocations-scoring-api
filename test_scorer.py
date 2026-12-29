@@ -761,6 +761,44 @@ def test_key_industry_unknown_industry_is_harmless():
     assert "not found" in r["trace"]["key_industry"] and "key_industry" not in r
     assert all(x["key_industry_bonus"] == 0 for x in r["results"])
 
+def test_grid_access_counts_substations_inside_the_county():
+    g = lambda **e: scorer.grid_access({"energy": e})
+    assert g(hv_count=15, hv_km=22.6) > g(hv_count=1, hv_km=0.1) > g(hv_count=0, hv_km=0.1) > g(hv_count=0, hv_km=40)
+    assert g(hv_km=5) == -5 and g() is None and scorer.grid_access({}) is None      # older file / no data
+    assert g(hv_count=0) is None                                                    # none inside and no distance: a gap
+
+def test_grid_access_not_biased_by_county_size():
+    # Cochise AZ (6,200 sq mi) has a dozen or more large substations but its center is over 20 km from one.
+    R = scorer.run({**US, "use_type": {"primary": "data_center"}}, top=4000)["results"]
+    s = sorted(r["sub_scores"]["infrastructure"] for r in R if r["sub_scores"]["infrastructure"] is not None)
+    c = _find(R, "Cochise", "AZ")["sub_scores"]["infrastructure"]
+    assert c > s[len(s) // 4], f"Cochise infrastructure {c} is still in the bottom quarter"
+
+def test_data_center_uses_its_own_tax_break():
+    dc = {**US, "use_type": {"primary": "data_center"}}; P = scorer.DC_RULES["points"]
+    R = scorer.run(dc, top=4000)["results"]; F = scorer.run({**US, "use_type": {"primary": "manufacturing"}}, top=4000)["results"]
+    assert set(P) >= {r["tax"] for r in scorer.DC_RULES["states"].values()} and len(scorer.DC_RULES["states"]) == 51
+    for r in R:
+        assert r["sub_scores"]["incentives"] == P[scorer.DC_RULES["states"][r["state"]]["tax"]], (r["county"], r["state"])
+    assert _find(R, "Laramie", "WY")["sub_scores"]["incentives"] > 50 > _find(F, "Laramie", "WY")["sub_scores"]["incentives"]
+    assert all("data_center" not in r and "notice" not in r for r in F)
+    assert "sales tax" in _find(R, "Laramie", "WY")["rationale"]
+
+def test_data_center_tax_break_keeps_ranked_priorities():
+    dc = {**US, "use_type": {"primary": "data_center"}, "incentives": {"priorities": ["cash_grant"], "min_value_target_usd": 5000000}}
+    R = scorer.run(dc, top=4000)["results"]
+    assert len({r["sub_scores"]["incentives"] for r in R if scorer.DC_RULES["states"][r["state"]]["tax"] == "full"}) > 1
+
+def test_data_center_pause_note():
+    dc = {"use_type": {"primary": "data_center"}}
+    R = scorer.run({**US, **dc}, top=4000)["results"]
+    assert {r["state"] for r in R if r.get("notice")} == set(scorer.run({**US, **dc}, surface=True)["notices"])
+    assert scorer.dc_pause({"pause": {"until": "2020-01-01"}}) is None and scorer.dc_pause({}) is None and scorer.dc_pause(None) is None
+    ca = scorer.run({"geography": {"countries": ["CA"]}, **dc}, top=300)["results"]
+    assert ca and all("data_center" not in r and "notice" not in r for r in ca)
+    s = scorer.run({**US, "use_type": {"primary": "office"}}, surface=True)
+    assert "notices" not in s
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     passed = failed = 0
