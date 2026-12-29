@@ -528,15 +528,17 @@ def water_risk(d):
 # org to route the lead to) over those covered only by a broad State/Provincial agency. Added to
 # the final score from the most-specific serving EDO's category. US + Canada (CA orgs are all
 # provincial today, so they score 0 until local/regional Canadian EDOs are added).
-COVERAGE_BONUS={"Local Development Agency":10,"Chamber of Commerce":10,"Megasite":10,
-                "Industrial Park":10,"Port/Airport Authority":9,"Utility":9,
-                "Regional Development Agency":7,"State Agency":0}
+# Halved 2026-12-29 (was 10/9/7, and 5 for listings): fit scores at the top are so close that the old size outweighed the
+# whole gap between the best place and the 100th, so it decided most of the Top 10.
+COVERAGE_BONUS={"Local Development Agency":5,"Chamber of Commerce":5,"Megasite":5,
+                "Industrial Park":5,"Port/Airport Authority":4.5,"Utility":4.5,
+                "Regional Development Agency":3.5,"State Agency":0}
 # Property-access bonus: a county whose serving EDO customer has properties listed on the
 # FastLocations dashboard (see orgs_with_properties.json, regenerated from properties/properties.js)
 # earns a lift for demonstrable, ready site availability. Applied to score HEADROOM like the other
 # bonuses, so it only meaningfully elevates already-close matches -- "good access to available
 # properties" -- and never rescues a poor fit.
-PROPERTY_BONUS=5.0
+PROPERTY_BONUS=2.5
 # ...but SCALED BY SPECIFICITY. Listings held by a statewide agency blanket every county in that
 # state, so they say nothing about which county is better -- without this, one statewide customer
 # (e.g. VEDP, 133 VA county-equivalents) lifts an entire state and swamps the rankings. A single-
@@ -1276,7 +1278,7 @@ def build_rationale(rank,r,pending):
             d,v=live[-1]; out.append(f'Its lowest scored factor is {ph[d]} ({v}).')
     if r.get("data_center"): out.append(f'Data center taxes in {r["state"]}: {r["data_center"]["text"]}')
     if r["preferred_bonus"]:
-        out.append(f'It also earns a +{r["preferred_bonus"]} bonus for being in a preferred region.')
+        out.append('It also earns a bonus for being in a preferred region.')   # no number: the points added depend on the headroom
     if r.get("key_industry_label"):
         st=r["state"]; out.append(f'{st} is {r["key_industry_label"][0].lower()+r["key_industry_label"][1:]} in the FastLocations Key Industries index, which lifts this match.')
     null_dims=[d for d in DIMS if s[d] is None]
