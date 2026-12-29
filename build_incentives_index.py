@@ -41,6 +41,9 @@ TYPE DETECTION, and the bug worth knowing about
     "r&d". Those patterns are anchored with \b; multi-word phrases are matched
     plainly.
 
+    FAST-TRACK PERMITTING uses its own rule (FAST_PERMIT, 2026-12-29), so the
+    fast_track_permitting figures below are from the older, looser rule.
+
 WHAT IMPROVES, measured against the index this replaces
     jurisdictions offering each type, old -> new:
 
@@ -82,6 +85,20 @@ OUT = os.path.join(HERE, "incentives_index.json")
 DEFAULT_MASTER = os.path.normpath(
     os.path.join(HERE, "..", "incentives", "JSON_test", "incentives_all_test.json"))
 
+# Fast-track permitting needs a speed word close to a permitting word, or a
+# shovel-ready / certified site. Single words ("permit", "expedited", "fast
+# track", "one-stop") also matched SBA Express loans, fishing permits and a dairy
+# permit program: 21 of 44 places were wrong (2026-12-29).
+FAST_PERMIT = re.compile(
+    r"(expedit\w*|fast[- ]?track\w*|streamlin\w*|accelerat\w*|priority|concurrent|one[- ]stop)"
+    r"\W+(?:\w+\W+){0,4}?(permit\w*|plan review|zoning)"
+    r"|(permit\w*|plan review)\W+(?:\w+\W+){0,3}?"
+    r"(expedit\w*|fast[- ]?track\w*|streamlin\w*|accelerat\w*)"
+    r"|shovel[- ]ready|certified sites?\b|pre-certified", re.I)
+
+# Ended or closed programs have an amount that starts "Not available".
+NOT_AVAILABLE = re.compile(r"\s*not available", re.I)
+
 # Patterns starting with \b are regex; the rest are plain substrings. Short
 # acronyms MUST be anchored - see the docstring.
 KW = {
@@ -94,9 +111,7 @@ KW = {
     "tif":                    [r"\btif\b", "tax increment", "increment financing"],
     "utility_rate":           ["rate discount", "utility rate", "economic development rate",
                                "rate reduction", "energy rate", "rate rider", "electric rate"],
-    "fast_track_permitting":  ["permit", "expedited", "fast-track", "fast track",
-                               "streamlined review", "one-stop", "shovel-ready",
-                               "shovel ready", "pre-certified", "certified site"],
+    "fast_track_permitting":  [FAST_PERMIT],
     "sales_tax_exemption":    ["sales tax", "use tax", "sales/use", "sales and use"],
     "infrastructure_grant":   ["infrastructure", "rail spur", "water and sewer",
                                "site development"],
@@ -183,7 +198,8 @@ def value_tier(mx):
 def compile_kw():
     out = {}
     for t, pats in KW.items():
-        out[t] = [(re.compile(p, re.I) if p.startswith("\\b") else p) for p in pats]
+        out[t] = [(re.compile(p, re.I) if isinstance(p, str) and p.startswith("\\b") else p)
+                  for p in pats]
     return out
 
 
@@ -192,7 +208,10 @@ def types_of(rec, kw):
                      rec.get("Program/Incentive Name") or "",
                      rec.get("Brief Description") or ""]).lower()
     hits = []
+    ended = bool(NOT_AVAILABLE.match(rec.get("Amount Range") or ""))
     for t, pats in kw.items():
+        if ended and t == "fast_track_permitting":
+            continue                      # nothing left to apply for
         for p in pats:
             if (p.search(blob) if hasattr(p, "search") else p in blob):
                 hits.append(t)
