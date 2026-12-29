@@ -804,7 +804,10 @@ def test_data_center_pause_note():
     assert {r["state"] for r in R if r.get("notice")} == set(scorer.run({**US, **dc}, surface=True)["notices"])
     assert scorer.dc_pause({"pause": {"until": "2020-01-01"}}) is None and scorer.dc_pause({}) is None and scorer.dc_pause(None) is None
     ca = scorer.run({"geography": {"countries": ["CA"]}, **dc}, top=300)["results"]
-    assert ca and all("data_center" not in r and "notice" not in r for r in ca)
+    assert ca and all("data_center" not in r for r in ca)
+    assert {r["state"] for r in ca if r.get("notice")} == set(scorer.DC_RULES["provinces"]) == set(scorer.run({"geography": {"countries": ["CA"]}, **dc}, surface=True)["notices"])
+    assert not set(scorer.DC_RULES["provinces"]) & set(scorer.DC_RULES["states"])
+    assert all("notice" not in r for r in scorer.run({"geography": {"countries": ["CA"]}, "use_type": {"primary": "office"}}, top=300)["results"])
     s = scorer.run({**US, "use_type": {"primary": "office"}}, surface=True)
     assert "notices" not in s
 

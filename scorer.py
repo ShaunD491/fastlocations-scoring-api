@@ -978,7 +978,10 @@ def dc_rule(f,crit):
     r=DC_RULES["states"].get(f.get("ST_ABBREV")); c=((r or {}).get("counties") or {}).get(str(f.get("fips")))
     return {**r,**c} if c else r
 def dc_pause(rule):
-    p=(rule or {}).get("pause"); return p if p and p["until"]>=_time.strftime("%Y-%m-%d") else None   # drops off by itself
+    p=(rule or {}).get("pause"); return p if p and p.get("until","9999")>=_time.strftime("%Y-%m-%d") else None   # drops off by itself
+def dc_notice(rule):
+    """The "Check first" note: a U.S. permit pause, or a Canadian province that limits grid power for data centers."""
+    p=dc_pause(rule); return {k:p[k] for k in ("text","until","source","flag") if k in p} if p else None
 def apply_dc_tax(sub,crit):
     """incentive_strength is what a sample FACTORY could receive, which says little about a data center (Wyoming: 0).
     For U.S. data center projects the state sales tax break on equipment takes its place. Points, not a percentile: with
@@ -1358,10 +1361,9 @@ def surface_out(results,top_results,served,w,trace,out_extra,spread):
                    for r in top_results]}
 
 def dc_fields(d,crit):
-    r=dc_rule(d,crit)
-    if not r: return {}
-    p=dc_pause(r)
-    return {"data_center":{"tax":r["tax"],"text":r["text"]},**({"notice":{"text":p["text"],"until":p["until"],"source":p["source"]}} if p else {})}
+    if not is_data_center(crit): return {}
+    r=dc_rule(d,crit); n=dc_notice(r if gsys(d)=="US" else DC_RULES["provinces"].get(d.get("ST_ABBREV")))
+    return {**({"data_center":{"tax":r["tax"],"text":r["text"]}} if r else {}),**({"notice":n} if n else {})}
 def run(criteria,top=10,surface=False):
     w={**DEFAULT_WEIGHTS,**(criteria.get("weights") or {})}
     # Scenarios saved while DAI had its own slider still carry a `dai` weight; it now lives in workforce.
@@ -1622,8 +1624,8 @@ def run(criteria,top=10,surface=False):
                     "msa":r.get("msa"),"final_score":r["final_score"],"lat":r.get("lat"),"lon":r.get("lon")} for r in other[:top]]
     out_extra={"labor_request":LAB.requested_summary(criteria)} if lab else {}
     if ki_info: out_extra["key_industry"]=ki_info
-    if is_data_center(criteria) and "US" in countries:   # the map shows the note on any county of the state, not only the top few
-        out_extra["notices"]={st:{k:p[k] for k in ("text","until","source")} for st,r in DC_RULES["states"].items() for p in [dc_pause(r)] if p}
+    if is_data_center(criteria):   # the map shows the note on any county of the state, not only the top few
+        out_extra["notices"]={st:n for c,part in (("US","states"),("CA","provinces")) if c in countries for st,r in DC_RULES[part].items() for n in [dc_notice(r)] if n}
     if surface: return surface_out(results,top_results,served,w,trace,out_extra,spread)
     return {"schema_version":"1.0","trace":trace,"weights_used":w,**out_extra,
             "dimensions_live":["workforce","demographics","logistics","incentives","real_estate","cost","safety","market_size","infrastructure","livability","innovation"],

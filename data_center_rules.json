@@ -1,5 +1,5 @@
 {
- "_about": "Data center rules by state, used only for data center projects. tax: state sales tax break on equipment; it replaces the sample-factory incentive score. pause: statewide pause on permits. Staff review monthly.",
+ "_about": "Data center rules by state, used only for data center projects. provinces: a note to check first in Canada (flag = short label on the map); it never changes a score. tax: state sales tax break on equipment; it replaces the sample-factory incentive score. pause: statewide pause on permits. Staff review monthly.",
  "checked": "2026-12-29",
  "points": {
   "full": 90,
@@ -8,6 +8,29 @@
   "paused": 20,
   "ended": 0,
   "none": 0
+ },
+ "provinces": {
+  "AB": {
+   "pause": {
+    "text": "Alberta data centers of 20 MW or more without their own new generation cannot get a grid contract until the grid operator decides how much it can supply.",
+    "flag": "Grid power limited",
+    "source": "https://www.aeso.ca/grid/connecting-to-the-grid/large-load-projects/large-load-integration-phase-2a-byog-update-and-connection-process-changes/"
+   }
+  },
+  "BC": {
+   "pause": {
+    "text": "New data centers in British Columbia must compete for grid power through a provincial selection process.",
+    "flag": "Must compete for grid power",
+    "source": "https://news.gov.bc.ca/releases/2026ECS0005-000095"
+   }
+  },
+  "NB": {
+   "pause": {
+    "text": "All proposed data centers in New Brunswick must show a net benefit to the power system before they are approved.",
+    "flag": "Stricter approval rules",
+    "source": "https://www.gnb.ca/en/news/n-b.2026.11.government-adopts-stringent-approval-process-for-proposed-data-centres.html"
+   }
+  }
  },
  "states": {
   "AK": {
