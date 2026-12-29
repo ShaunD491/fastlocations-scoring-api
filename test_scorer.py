@@ -778,11 +778,20 @@ def test_data_center_uses_its_own_tax_break():
     dc = {**US, "use_type": {"primary": "data_center"}}; P = scorer.DC_RULES["points"]
     R = scorer.run(dc, top=4000)["results"]; F = scorer.run({**US, "use_type": {"primary": "manufacturing"}}, top=4000)["results"]
     assert set(P) >= {r["tax"] for r in scorer.DC_RULES["states"].values()} and len(scorer.DC_RULES["states"]) == 51
+    county = {(f["NAME"], st): c["tax"] for st, x in scorer.DC_RULES["states"].items() for k, c in (x.get("counties") or {}).items() for f in scorer.ALLFEAT.values() if f.get("fips") == k}
+    assert len(county) == sum(len(x.get("counties") or {}) for x in scorer.DC_RULES["states"].values())
     for r in R:
-        assert r["sub_scores"]["incentives"] == P[scorer.DC_RULES["states"][r["state"]]["tax"]], (r["county"], r["state"])
+        assert r["sub_scores"]["incentives"] == P[county.get((r["county"], r["state"]), scorer.DC_RULES["states"][r["state"]]["tax"])], (r["county"], r["state"])
     assert _find(R, "Laramie", "WY")["sub_scores"]["incentives"] > 50 > _find(F, "Laramie", "WY")["sub_scores"]["incentives"]
     assert all("data_center" not in r and "notice" not in r for r in F)
     assert "sales tax" in _find(R, "Laramie", "WY")["rationale"]
+
+def test_data_center_county_exception():
+    dc = {"use_type": {"primary": "data_center"}}; F = {f["fips"]: f for f in scorer.ALLFEAT.values() if f.get("ST_ABBREV") == "WA"}
+    out = scorer.DC_RULES["states"]["WA"]["counties"]
+    assert out and all(k in F and scorer.dc_rule(F[k], dc)["tax"] == "none" for k in out)
+    assert scorer.dc_rule(F["53025"], dc)["tax"] == scorer.DC_RULES["states"]["WA"]["tax"] and scorer.dc_rule(F["53011"], {}) is None
+
 
 def test_data_center_tax_break_keeps_ranked_priorities():
     dc = {**US, "use_type": {"primary": "data_center"}, "incentives": {"priorities": ["cash_grant"], "min_value_target_usd": 5000000}}

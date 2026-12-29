@@ -970,8 +970,11 @@ def incentive_fit(st,t):
 def is_data_center(crit):
     ut=(crit or {}).get("use_type"); return isinstance(ut,dict) and ut.get("primary")=="data_center"
 def dc_rule(f,crit):
-    """The state's data center rule, for a U.S. county in a data center project; else None."""
-    return DC_RULES["states"].get(f.get("ST_ABBREV")) if gsys(f)=="US" and is_data_center(crit) else None
+    """The state's data center rule, for a U.S. county in a data center project; else None. A state can list counties
+    where its tax break differs (Washington: only rural counties and the three largest)."""
+    if gsys(f)!="US" or not is_data_center(crit): return None
+    r=DC_RULES["states"].get(f.get("ST_ABBREV")); c=((r or {}).get("counties") or {}).get(str(f.get("fips")))
+    return {**r,**c} if c else r
 def dc_pause(rule):
     p=(rule or {}).get("pause"); return p if p and p["until"]>=_time.strftime("%Y-%m-%d") else None   # drops off by itself
 def apply_dc_tax(sub,crit):
