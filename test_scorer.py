@@ -378,6 +378,18 @@ def test_incentive_priority_order_matters():
          for g in fwd if g in rev and fwd[g]["sub_scores"]["incentives"] is not None]
     assert d and max(d) > 2.0, f"priority order still cosmetic (max delta {max(d) if d else 0:.2f})"
 
+def test_incentives_do_not_count_listings():
+    """Adding hundreds of listings must not move the incentives score; the researched facts cover all 65 places."""
+    assert set(scorer.INC_FACTS) >= {f["ST_ABBREV"] for f in scorer.ALLFEAT.values()}
+    f = next(x for x in scorer.FEAT.values() if x["ST_ABBREV"] == "WA")
+    c = {"incentives": {"priorities": ["tax_credit", "job_training_grant"]}}
+    before = scorer.m_incentives(f, c); rec = scorer.INC["WA"]; old = dict(rec)
+    try:
+        rec.update(count=9999, value_tier=100, max_value_usd=9e9, type_counts={k: 500 for k in rec["type_counts"]})
+        assert scorer.m_incentives(f, c) == before
+    finally:
+        rec.clear(); rec.update(old)
+
 def test_canadian_proximity_and_unresolved_places():
     """QA #6: Canadian places must geocode, and an unresolvable place must be REPORTED rather than
     silently dropped (which returned a full unfiltered set the user thought was filtered)."""

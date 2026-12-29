@@ -12,7 +12,7 @@ Eleven weighted dimensions (percentile-ranked within the candidate set, then wei
   infrastructure US: ASCE state grade + local generation + distance to a 115 kV+ substation ;
                  CA: CMA = high, mid elsewhere + StatCan ODI assets + substation distance
   logistics      US: airports + ports + commute ; CA: airport/port/grid counts
-  incentives     value tier (2x) + type diversity + priority match (state/province-keyed)
+  incentives     researched strength of the main programs (3) + priority match (1.5; state/province-keyed)
   real_estate    US: property-tax rate ; CA: median dwelling value
   cost           US: median income + wealth index + industrial electricity price ; CA: median income
   safety         US: crime rate ; CA: StatCan Crime Severity Index
@@ -207,7 +207,8 @@ try:
     CA_INDEX=_load("edo_ca_cd_index.json")         # CA: cduid -> [objectid]
 except FileNotFoundError:
     CA_INDEX={}
-INC=_load("incentives_index.json")                 # state/province -> programs
+INC=_load("incentives_index.json")                 # state/province -> programs (only which TYPES exist is scored)
+INC_FACTS=_load("incentive_facts.json")["places"]  # state/province -> researched incentive strength (2026-12-29)
 try: INFRA_GRADES={k:v for k,v in _load("state_infrastructure_grades.json").items() if not k.startswith("_")}
 except FileNotFoundError: INFRA_GRADES={}
 GRADE_PTS={"A+":4.3,"A":4.0,"A-":3.7,"B+":3.3,"B":3.0,"B-":2.7,"C+":2.3,"C":2.0,"C-":1.7,"D+":1.3,"D":1.0,"D-":0.7,"F":0.0}
@@ -412,22 +413,6 @@ HAZARD_PENALTY=15.0
 POWER_BONUS=5.0
 WATER_PENALTY=12.0      # same reasoning for infrastructure.drought="preferred" (was a ~0.2pt nudge)
 PRIORITY_DECAY=0.6      # incentive priority ranking: weight of each pick = 0.6^position (1, .6, .36, .22)
-# Depth at which a jurisdiction counts as fully serving one incentive type. Was 3,
-# calibrated when incentives_index.json held 1,557 programs and the median
-# jurisdiction had 26. The index now carries the Incentives Search Tool's full
-# master -- 6,930 programs, median 120 per jurisdiction -- and at 3 the common
-# types saturated: cash_grant, tax_credit, job_training_grant and
-# low_interest_loan all hit the cap in 65 of 65 jurisdictions, so picking any of
-# them scored 100 everywhere and priority_match stopped discriminating. At 10 the
-# median falls to 92.7 with a 35-point spread. Raise this if the index grows again.
-# Caveat worth knowing: 60 of 65 jurisdictions sit exactly at the Incentives
-# Search Tool's collection ceiling (120 programs, or 90 for the jurisdictions it
-# treats as small, which includes most Canadian provinces), so type depth is a
-# sample rather than a census. Checked rather than assumed: normalising the
-# counts to a common basis closes only 1.4 points of the 11.3-point US/Canada
-# gap, so the ceiling is a minor artefact and the rest is a real difference in
-# programme mix. If that ceiling ever moves a lot, re-check this constant.
-PRIORITY_DEPTH=10
 MAX_PER_REGION=2        # max results one state/province may take in the Top-N (0 = uncapped). Counters
                         # the fact that county granularity varies ~5x by state; see run().
 # REGIONAL SPREAD: the state cap alone still let the Top 5 cluster in one part of the continent -- across
@@ -972,36 +957,31 @@ def m_logistics(f,crit):
          "port_tonnage":float(pt.get("max_tonnage") or 0)}
     if cm is not None: out["short_commute"]=-cm
     return out
+def incentive_fit(st,t):
+    """0-100: how well a state/province serves one incentive type the user ranked."""
+    r=INC_FACTS[st]
+    if t=="property_tax_abatement": return r["property_fit"]
+    if t=="cash_grant": return r["cash_fit"]
+    if t in ("tax_credit","payroll_rebate"): return r["main_fit"]
+    # Other types (training, infrastructure, utility rates ...) are not researched: present or not. The
+    # NUMBER of programs we list is never used -- it measured our collecting, not the place.
+    return 100.0 if ((INC.get(st) or {}).get("types_present") or {}).get(t) else 0.0
 def m_incentives(f,crit):
-    rec=INC.get(f.get("ST_ABBREV"))
+    st=f.get("ST_ABBREV"); rec=INC_FACTS.get(st)
     if not rec: return None
-    tc=rec.get("type_counts") or {}
     prio=(crit.get("incentives") or {}).get("priorities") or []
-    pf=None
+    # What one sample plant ($100M, 200 jobs) could receive from the main programs, not a count or the
+    # largest dollar figure advertised. See incentive_facts.json.
+    out={"incentive_strength":rec["score"]}
     if prio:
-        # Depth-weighted by the user's RANKING. The old linear (n-i) weights made the top pick only
-        # 3x the last on a 3-item list, and with priority_match at 1/4 of the dimension the ordering
-        # was effectively cosmetic (reversing a list moved the total ~0.03). Geometric decay makes the
-        # first pick decisively dominant; see METRIC_WEIGHTS for the matching weight increase.
+        # Weighted by the user's RANKING with geometric decay, so the first pick is decisive.
         wts=[PRIORITY_DECAY**i for i in range(len(prio))]
-        tot=sum(wts)
-        got=sum(wts[i]*min(tc.get(t,0),PRIORITY_DEPTH)/float(PRIORITY_DEPTH)
-                for i,t in enumerate(prio))
-        pf=got/tot*100 if tot else None
-    # QUALITY, not quantity: raw program count is intentionally excluded. Score reflects the value
-    # tier (largest program $ advertised, weighted double), the range of incentive types offered,
-    # and how well those types match the project's ranked priorities.
-    out={"incentive_value":rec.get("value_tier"),   # weighted 2x via METRIC_WEIGHTS
-         "incentive_diversity":rec.get("type_diversity"),
-         "priority_match":pf}
-    # TARGET INCENTIVE VALUE (previously ignored): score how well the largest available program covers
-    # the project's stated target, capped at 1.0 so exceeding the ask isn't rewarded without limit.
+        out["priority_match"]=sum(w*incentive_fit(st,t) for w,t in zip(wts,prio))/sum(wts)
+    # TARGET INCENTIVE VALUE: how well the main programs cover the project's stated target, capped at 1.0.
     tv=(crit.get("incentives") or {}).get("min_value_target_usd")
-    mx=rec.get("max_value_usd")
     try: tv=float(tv) if tv is not None else None
     except (TypeError,ValueError): tv=None
-    if tv and tv>0 and mx is not None:
-        out["value_target_fit"]=min(float(mx)/tv,1.0)*100.0
+    if tv and tv>0: out["value_target_fit"]=min(rec["main_value_m"]*1e6/tv,1.0)*100.0
     # Canadian provincial R&D (SR&ED) credit rate -- only counts when the project actually ranks R&D
     # credits as a priority, since it is irrelevant to a project that isn't doing R&D. The 35% federal
     # credit applies nationwide and so cannot differentiate provinces; only the provincial top-up does.
@@ -1160,10 +1140,9 @@ def m_real_estate(f,crit):
 
 # Per-metric weights WITHIN a dimension (default 1). Lets a metric count for more without the old
 # duplicate-key hack: education dominates demographics; value tier counts 2x.
-# priority_match is the ONLY incentives metric that responds to what the user actually asked for, so
-# it carries more weight than the generic value tier -- otherwise the ranked-priority UI is cosmetic.
-METRIC_WEIGHTS={"education_attainment":2.0,"incentive_value":2.0,
-                "skill_supply":1.5,"priority_match":3.0,
+# priority_match responds to what the user ranked; the researched strength still leads.
+METRIC_WEIGHTS={"education_attainment":2.0,"incentive_strength":3.0,
+                "skill_supply":1.5,"priority_match":1.5,
                 # Within the innovation dimension. rd_intensity stays below its peers because roughly
                 # 81% of US counties tie at zero R&D establishments, making it closer to a presence
                 # flag than a gradient; the other three are continuous and carry equal weight.
@@ -1247,7 +1226,7 @@ DIM_PHRASE={"workforce":"labor availability, the ability to staff the headcount,
             "demographics":"educational attainment, growth, and labor-force participation",
             "innovation":"technical employment, R&D presence, patenting and knowledge spillovers, and business dynamism",
             "logistics":"airport, port, and commute access",
-            "incentives":"the breadth of incentive programs",
+            "incentives":"the strength of its main incentives",
             "infrastructure":"infrastructure quality",
             "real_estate":"land purchase price and property-tax burden",
             "cost":"labor, operating and electricity cost",
