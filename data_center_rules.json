@@ -36,8 +36,7 @@
   },
   "CT": {
    "tax": "full",
-   "text": "New data centers that qualify can buy equipment free of state sales tax.",
-   "check": "2026 changes not confirmed"
+   "text": "New data centers that sign a state agreement can buy equipment free of state sales tax. They must invest at least $200 million, or $50 million in certain zones."
   },
   "DC": {
    "tax": "none",
@@ -72,8 +71,8 @@
    "text": "New data center incentive agreements are paused since July 1, 2026."
   },
   "IN": {
-   "tax": "limited",
-   "text": "Equipment can be free of state sales tax, with a local contribution requirement added in 2026."
+   "tax": "full",
+   "text": "Certified data centers can buy equipment and electricity free of state sales tax for up to 25 years, or 50 years for the largest investments."
   },
   "KS": {
    "tax": "full",
@@ -98,8 +97,7 @@
   },
   "ME": {
    "tax": "ended",
-   "text": "A 2026 law ended tax incentives for new data centers.",
-   "check": "sales tax treatment inferred"
+   "text": "There is no sales tax break for data centers, and a 2026 law ended two other business tax breaks for new ones."
   },
   "MI": {
    "tax": "full",
@@ -122,8 +120,8 @@
    "text": "There is no state sales tax on data center equipment."
   },
   "NC": {
-   "tax": "limited",
-   "text": "Equipment can be free of state sales tax; the electricity exemption was repealed in July 2026."
+   "tax": "full",
+   "text": "Data centers that invest at least $75 million can buy equipment free of state sales tax. Electricity has been taxed since July 2026."
   },
   "ND": {
    "tax": "full",
@@ -131,7 +129,7 @@
   },
   "NE": {
    "tax": "paused",
-   "text": "New data centers cannot receive ImagiNE Nebraska Act incentives since July 2026."
+   "text": "A July 2026 executive order stopped new data centers from receiving ImagiNE Nebraska Act tax incentives."
   },
   "NH": {
    "tax": "no_sales_tax",
@@ -139,7 +137,8 @@
   },
   "NJ": {
    "tax": "ended",
-   "text": "The data center tax credit was ended in 2026."
+   "text": "A 2026 law removed the remaining state tax credits for new data centers.",
+   "check": "final law text could not be opened; based on news reports and a committee summary"
   },
   "NM": {
    "tax": "limited",
@@ -223,9 +222,9 @@
    "text": "New data centers that qualify can buy equipment free of state sales tax."
   },
   "WV": {
-   "tax": "limited",
-   "text": "Sales tax relief covers part of the state rate.",
-   "check": "sources disagree on how much is exempt"
+   "tax": "full",
+   "text": "High-technology businesses, including data processing, can buy servers, computer equipment and building materials free of state sales tax.",
+   "check": "the business itself must qualify; a landlord-style data center may not"
   },
   "WY": {
    "tax": "full",
