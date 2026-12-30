@@ -424,6 +424,16 @@
     });
   }
 
+  // Bonuses are shares of the room left up to 100 (scorer.py: each /40, together at most 1), so the points a bonus really
+  // adds are fewer than its size at high scores. Returns the points added, so the line under a match adds up.
+  function bonusPoints(bd) {
+    var bo = bd.bonuses || {}, keys = Object.keys(bo), sum = 0, out = {};
+    keys.forEach(function (k) { sum += bo[k] || 0; });
+    if (bd.weighted_total == null || !(sum > 0)) return out;
+    var room = 100 - (bd.weighted_total + (bd.reliability_damping || 0));
+    keys.forEach(function (k) { if (bo[k]) out[k] = room * Math.min(sum / 40, 1) * bo[k] / sum; });
+    return out;
+  }
   function escHtml(v) {
     return (v == null ? '' : String(v)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
@@ -468,6 +478,51 @@
       ' <a href="https://www.fastlocations.ai/energy/energy_availability.html" target="_blank" rel="noopener">Energy data &#8599;</a></div>';
   }
 
+  // "Load these results into the FastLocations map" (2026-12-24): the map's address with the matches in it, in rank
+  // order: <area id>~<score>~<Dash IDs of the organizations named under that match>. Read by GIS/gis-app.js matchFromHash.
+  // Only ids and scores go in the link, nothing typed on this form.
+  function mapLink(data) {
+    const parts = [];
+    data.results.forEach(function (r) {
+      const g = String(r.geoid || '');
+      if (!/^\d{4,5}$/.test(g)) return;           // a scenario file saved before the scorer returned area ids
+      const edos = r.serving_edos || [], ids = [];
+      ORG_TIERS.forEach(function (t) {
+        const e = edos.find(function (x) { return t.indexOf(x.category) >= 0; });
+        if (e) ids.push(e.objectid);
+      });
+      if (!ids.length && edos[0]) ids.push(edos[0].objectid);
+      parts.push((r.geo_system === 'US' ? 'us-' : 'ca-') + g + '~' + (+(+r.final_score).toFixed(2)) + '~' +
+        ids.filter(function (x) { return /^\d+$/.test(String(x || '')); }).join('.'));
+    });
+    return parts.length ? '/#match=' + parts.join(',') : '';
+  }
+
+  // Reuses the map tab that is already open (it is named flMap, see GIS/gis-maptab.js); the map is not reloaded, so its
+  // chat and layers stay. With no such tab, or one the browser will not hand over, a new tab opens.
+  if (window.name === 'flMap') window.name = '';  // this form took over a map tab: it must not load the map over itself
+  function openMapTab(href) {
+    const url = href + '&n=' + Date.now();        // always a new address, so loading the same matches again works
+    const w = window.open('', 'flMap');
+    if (!w) return false;                         // blocked: the link opens a tab as usual
+    let path = '';
+    try { path = w.location.href === 'about:blank' ? 'new' : w.location.pathname; } catch (e) { /* on another site now */ }
+    if (path === 'new') w.location.href = url;
+    else if (/^\/(index\.html|GIS\/(index\.html)?)?$/i.test(path)) {
+      if (w.flMap) w.location.hash = url.split('#')[1]; else w.location.href = url;
+    } else {                                      // a tab keeps its name when it leaves the map: leave that page alone
+      try { w.name = ''; } catch (e) { /* not ours to rename */ }
+      return !!window.open(url, '_blank');
+    }
+    w.focus();
+    return true;
+  }
+  document.getElementById('results').addEventListener('click', function (e) {
+    const a = e.target.closest && e.target.closest('#toMapBtn');
+    if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (openMapTab(a.getAttribute('href'))) e.preventDefault();
+  });
+
   function renderResults(data) {
     const wrap = document.getElementById('results');
     if (!data || !data.results || !data.results.length) {
@@ -501,6 +556,9 @@
         : '') +
       '<div class="recalibrate">Not seeing the right fit? Change any input above - your factor weightings, filters, or priorities - then choose <b>Generate matches</b> again to refine these results.</div>' +
       '<div id="flMap" class="flmap"></div>';
+    const toMap = mapLink(data);
+    if (toMap) html += '<div class="tomap no-print"><a class="btn btn-primary" id="toMapBtn" href="' + toMap + '" target="_blank" rel="noopener">Load these results into the FastLocations map &#8599;</a>' +
+      '<p class="cap">Shows your matches on the full map, numbered, with their organizations highlighted. Your project details are not sent.</p></div>';
     data.results.forEach((r, i) => {
       const edo = r.serving_edos && r.serving_edos[0];
       // Rank this location's factors by strength (strongest first) and show a relative rank number
@@ -555,11 +613,11 @@
         parts.push('<span class="bdterm">Weighted factors <b>' + (bd.weighted_total != null ? bd.weighted_total.toFixed(1) : '—') + '</b></span>');
         if (Math.abs(bd.reliability_damping || 0) >= 0.05)
           parts.push('<span class="bdterm" title="Small, isolated labour markets are pulled toward the national average">Market-depth adj. <b>' + (bd.reliability_damping > 0 ? '+' : '') + bd.reliability_damping.toFixed(1) + '</b></span>');
-        var bo = bd.bonuses || {};
-        if (bo.preferred_region) parts.push('<span class="bdterm pos">Preferred region <b>+' + bo.preferred_region + '</b></span>');
-        if (bo.edo_coverage) parts.push('<span class="bdterm pos">Local EDO coverage <b>+' + bo.edo_coverage + '</b></span>');
-        if (bo.property_access) parts.push('<span class="bdterm pos">Property availability <b>+' + bo.property_access + '</b></span>');
-        if (bo.verified_power) parts.push('<span class="bdterm pos" title="The local EDO reports enough available power, reviewed by FastLocations">EDO-verified power <b>+' + bo.verified_power + '</b></span>');
+        var bo = bonusPoints(bd);   // points really added, not the raw bonus sizes
+        if (bo.preferred_region) parts.push('<span class="bdterm pos">Preferred region <b>+' + bo.preferred_region.toFixed(1) + '</b></span>');
+        if (bo.edo_coverage) parts.push('<span class="bdterm pos" title="A local or regional economic development organization listed on FastLocations serves this area. Organizations pay to be listed.">Local EDO coverage <b>+' + bo.edo_coverage.toFixed(1) + '</b></span>');
+        if (bo.property_access) parts.push('<span class="bdterm pos" title="An organization serving this area has available properties listed on FastLocations">Property availability <b>+' + bo.property_access.toFixed(1) + '</b></span>');
+        if (bo.verified_power) parts.push('<span class="bdterm pos" title="The local EDO reports enough available power, reviewed by FastLocations">EDO-verified power <b>+' + bo.verified_power.toFixed(1) + '</b></span>');
         var kl = bd.key_industry || {};
         if (kl.lift) parts.push('<span class="bdterm pos" title="FastLocations Key Industries index: ' + escHtml(r.key_industry_label || '') + '">Key Industries: ' + escHtml((r.key_industry_label || '').replace(/ for .*$/, '')) + ' <b>+' + kl.lift.toFixed(1) + '</b></span>');
         var pe = bd.penalties || {};
@@ -574,6 +632,7 @@
         '<span class="place">' + r.county + ', ' + r.state + (r.msa ? ' <span class="msa">(' + r.msa + (r.country === 'Canada' ? ' CMA' : ' MSA') + ')</span>' : '') + '</span>' +
         '<span class="score"><span class="flscore-cap">FastLocations Score</span><span class="flscore-val">' + r.final_score + '</span></span></div>' +
         '<div class="subs">' + chips + '</div>' + bdHtml + powerLine(r) +
+        (r.notice && r.notice.text ? '<p class="rulenote"><b>Check first:</b> ' + escHtml(r.notice.text) + (/^https:\/\//.test(r.notice.source || '') ? ' <a href="' + escHtml(r.notice.source) + '" target="_blank" rel="noopener">Source</a>' : '') + '</p>' : '') +
         (r.rationale ? '<p class="rationale">' + r.rationale + '</p>' : '') +
         '<div class="edo">' + edoHtml + '</div></div>';
     });

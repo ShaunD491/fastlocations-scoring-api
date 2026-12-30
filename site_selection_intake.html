@@ -333,6 +333,11 @@
   .rhead .score { display: flex; flex-direction: column; align-items: center; background: linear-gradient(135deg, var(--fl-blue-soft), #ffffff); border: 1px solid var(--fl-blue-border); border-radius: var(--radius-md); padding: 4px 12px; min-width: 96px; box-shadow: var(--shadow-sm); }
   .flscore-cap { font-family: var(--fl-head); font-size: 8.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .flscore-val { font-family: var(--fl-head); font-weight: 800; font-size: 25px; line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--fl-red); }
+  .tomap { text-align: center; margin: 0 0 20px; }
+  .tomap .btn { display: inline-block; text-decoration: none; }
+  .tomap .btn-primary { background: var(--fl-blue); box-shadow: 0 3px 10px rgba(24, 82, 157, 0.28); }
+  .tomap .btn-primary:hover { background: #12427f; box-shadow: 0 6px 18px rgba(24, 82, 157, 0.35); }
+  .tomap .cap { margin: 8px 0 0; }
   .flmap { height: 340px; width: 100%; border: 1px solid var(--line); border-radius: var(--radius-md); margin: 4px 0 18px; overflow: hidden; }
   .othersec { margin-top: 22px; border-top: 1px dashed var(--line); padding-top: 16px; }
   .othersec h3 { margin: 0 0 2px; }
@@ -397,6 +402,8 @@
   .indfit b { color: var(--ink); }
   .indfit-note { font-size: 12.5px; }
   .otherrow .fln-pill { margin-left: auto; margin-right: 14px; }
+  .rulenote { font-size: 13px; line-height: 1.5; margin: 8px 0 10px; padding: 8px 12px; background: #fff6e5; border-left: 4px solid #c77700; border-radius: 6px; color: #4a3200; }
+  .rulenote a { color: #164986; }
   .rationale { font-size: 13px; line-height: 1.55; color: var(--ink-secondary); margin: 2px 0 12px; }
 
   .disclaimer { max-width: 960px; margin: 0 auto; padding: 0 20px 18px; }
@@ -476,6 +483,23 @@
     pre, code, kbd, samp { font-family: var(--fl-mono) !important; }
   </style>
 
+  <!-- Page top (2026-12-27): shorter text and a lower top, matching Sites & Buildings. -->
+  <style id="fl-find-top">
+    .masthead { background: radial-gradient(circle at 78% 40%, #275a99 0%, #17396b 42%, #0b1f3a 100%); }
+    .masthead p.hero-private { display: flex; align-items: center; gap: 7px; margin-top: 10px; font-size: 14px; color: #fff; }
+    .hero-private svg { flex: none; }
+    .masthead a.hero-cross { color: #fff; font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255,255,255,.5); text-underline-offset: 3px; padding: 10px 0; }
+    .masthead a.hero-cross:hover { text-decoration-color: #fff; }
+    .hero-file { margin-top: 14px; gap: 8px 18px; }
+    @media screen and (min-width: 768px) {
+      .masthead { padding: 20px 24px 28px; }
+      .masthead .eyebrow { letter-spacing: 0 !important; text-transform: none; font-size: 12.5px; margin-bottom: 10px; }
+      .masthead h1 { font-size: 46px; line-height: 1.08; margin-bottom: 6px; }
+      .masthead .wrap { max-width: 1152px; }
+      .page { margin-top: 24px; }
+    }
+  </style>
+
   <!-- Nav fit - nine links have to share the bar with the brand lockup, so the
        links are set a little smaller and tighter and are never allowed to wrap
        mid-label. Below 1200px the brand title drops out to buy back room; below
@@ -496,6 +520,8 @@
        page still carries inline. fl-nav.js blends the bar into the hero. -->
   <link rel="stylesheet" href="/css/fl-nav.css?v=20261113q">
   <script src="/js/fl-nav.js?v=20261215a" defer></script>
+<link rel="stylesheet" href="/css/fl-phone-forms.css?v=1">
+<link rel="stylesheet" href="/css/fl-wide-steps.css?v=2">
 </head>
 <body>
 
@@ -537,6 +563,7 @@
           <a href="https://www.fastlocations.ai/properties/properties.html">Sites &amp; Buildings</a>
           <a href="https://www.fastlocations.ai/properties/industrial_parks.html">Industrial Parks</a>
           <a href="https://www.fastlocations.ai/incentives/incentives.html">Incentives</a>
+          <a href="https://www.fastlocations.ai/incentives/by-location.html">Incentives by State</a>
           <a href="https://www.fastlocations.ai/industries/">Best States by Industry</a>
         </div>
       </div>
@@ -577,16 +604,15 @@
 
 <header class="masthead">
   <div class="wrap">
-    <span class="eyebrow is-accent"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="M8 14.6s4.6-4.4 4.6-8A4.6 4.6 0 0 0 3.4 6.6c0 3.6 4.6 8 4.6 8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="6.5" r="1.7" stroke="currentColor" stroke-width="1.5"/></svg>Where to Expand</span>
+    <span class="eyebrow is-accent"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="M8 14.6s4.6-4.4 4.6-8A4.6 4.6 0 0 0 3.4 6.6c0 3.6 4.6 8 4.6 8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="6.5" r="1.7" stroke="currentColor" stroke-width="1.5"/></svg>Where to expand</span>
     <h1>Find a <em class="is-accent">Location</em></h1>
-    <p class="hero-for">For site selectors and companies who already know they need a location.</p>
-    <p>Tell us what your project needs. We compare it against demographic, infrastructure, real estate, and incentive data across North America and return the five strongest matches - each with a FastLocations Score and the reasoning behind it. Your project details remain strictly confidential and are never shared with any economic development organization unless you choose to submit your project to FastLocations.</p>
+    <p>Tell us what the project needs. We compare it with places across North America and show the five strongest matches.</p>
+    <p class="hero-private"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3"/></svg>Your details stay private unless you choose to send them.</p>
     <div class="hero-file">
-      <button type="button" class="btn hero-open" id="openScenarioTop">Open scenario</button>
-      <span class="hero-note">Been here before? Open a saved scenario and carry on from there.</span>
+      <button type="button" class="btn hero-open" id="openScenarioTop">Open a saved scenario</button>
+      <a class="hero-cross" href="/StayOrGrow/intake.html">Not sure you need to move? Try Stay or Grow?</a>
       <div class="hero-msg" id="scenarioMsgTop" role="status" aria-live="polite"></div>
     </div>
-    <p class="hero-cross">Not sure the move is needed yet? <a href="/StayOrGrow/intake.html">Try Stay or Grow? →</a></p>
   </div>
 </header>
 
@@ -725,7 +751,7 @@
   <!-- 4. INFRASTRUCTURE -->
   <section class="card">
     <div class="section-head"><div class="section-num">4</div><h2>Infrastructure & Utilities</h2><span class="badge scored">Screens &amp; scores</span></div>
-    <p class="section-sub">Infrastructure is scored from each county's state grade, nearby power generation and the distance to a high-voltage substation. <b>Power demand</b> sets how much electricity price and grid access count (a data center or a 20 MW plant weighs them heavily), and counties where the local EDO has verified enough spare MW earn a bonus. The other utility figures are passed to the EDO as context.</p>
+    <p class="section-sub">Infrastructure is scored from each county's state grade, nearby power generation and the number of high-voltage substations in the county. <b>Power demand</b> sets how much electricity price and grid access count (a data center or a 20 MW plant weighs them heavily), and counties where the local EDO has verified enough spare MW earn a bonus. The other utility figures are passed to the EDO as context.</p>
     <div class="grid-3">
       <div class="field"><label>Commercial airport <span class="opt">(within max <span class="unit">miles</span>)</span></label><input type="number" name="air_miles" min="0" placeholder="e.g. 60" /></div>
       <div class="field"><label>Renewable / ESG power</label>
@@ -864,7 +890,7 @@
       <div class="weight-row"><span class="wlabel">Workforce<span class="wdesc">Labor availability, skills &amp; hiring capacity</span></span><input type="range" data-w="workforce" min="0" max="100" value="23" /><span class="wval">23%</span></div>
       <div class="weight-row"><span class="wlabel">Cost<span class="wdesc">Wages, cost of living &amp; industrial power price, ranked against markets of similar size</span></span><input type="range" data-w="cost" min="0" max="100" value="13" /><span class="wval">13%</span></div>
       <div class="weight-row"><span class="wlabel">Real estate<span class="wdesc">Land purchase price &amp; property-tax burden</span></span><input type="range" data-w="real_estate" title="Land purchase price (USDA farm real estate per acre, a raw-land proxy) weighted 2x property-tax rate" min="0" max="100" value="10" /><span class="wval">10%</span></div>
-      <div class="weight-row"><span class="wlabel">Incentives<span class="wdesc">Program breadth &amp; match to your priorities</span></span><input type="range" data-w="incentives" min="0" max="100" value="9" /><span class="wval">9%</span></div>
+      <div class="weight-row"><span class="wlabel">Incentives<span class="wdesc">Main incentives &amp; match to your priorities</span></span><input type="range" data-w="incentives" min="0" max="100" value="9" /><span class="wval">9%</span></div>
       <div class="weight-row"><span class="wlabel">Infrastructure<span class="wdesc">State grade, power generation, substation access</span></span><input type="range" data-w="infrastructure" min="0" max="100" value="9" /><span class="wval">9%</span></div>
       <div class="weight-row"><span class="wlabel">Logistics<span class="wdesc">Highway, airport, port &amp; commute access</span></span><input type="range" data-w="logistics" min="0" max="100" value="8" /><span class="wval">8%</span></div>
       <div class="weight-row"><span class="wlabel">Market size<span class="wdesc">Regional market reach (metro catchment)</span></span><input type="range" data-w="market_size" min="0" max="100" value="9" /><span class="wval">9%</span></div>
@@ -940,6 +966,20 @@
 <script src="/js/naics_picker.js"></script>
 <script src="/js/fl-projects.js?v=17"></script>
 <script src="use_presets.js?v=20261223"></script>
-<script src="intake.js?v=20261223"></script>
+<script src="intake.js?v=20261229b"></script>
+<script src="/js/fl-phone-steps.js?v=3"></script>
+<script>FLPhoneSteps({ form: '#intakeForm', last: '#errbox', results: '#results', lastName: 'Your matches', end: 'Skip to your matches', wide: true, go: 'Generate matches', watch: '#scenarioMsgTop',
+  note: 'Blank answers are fine. Only the project name and country are needed.',
+  sum: function (f) {      // the answers so far, beside the steps on wider screens
+    var v = function (n) { var e = f.elements[n]; return e && String(e.value || '').trim(); };
+    var pick = function (n) { var e = f.elements[n]; return e && e.selectedIndex > 0 ? e.options[e.selectedIndex].text : ''; };
+    var num = function (n) { var x = v(n); return x && !isNaN(x) ? Number(x).toLocaleString('en-US') : x; };
+    var range = function (a, b, u) { a = num(a); b = num(b); return a && b ? a + ' to ' + b + u : a ? a + '+' + u : b ? 'up to ' + b + u : ''; };
+    var use = f.elements.use_primary, c = f.querySelector('[name=country]:checked'), box = f.querySelector('.msel[data-name=req_regions] .msel-box');
+    return [['Project', v('project_name')], ['Use type', use.options[use.selectedIndex].text], ['Industry', v('naics')], ['Facility', pick('facility_type')],
+      ['Building', range('bldg_min', 'bldg_max', ' sq ft')], ['Site', range('acre_min', 'acre_max', ' acres')], ['Headcount at start', num('hc_initial')],
+      ['Power', num('power_mw') && num('power_mw') + ' MW'], ['Country', c && c.parentNode.textContent.trim()],
+      ['Required states', box && !box.classList.contains('placeholder') ? box.textContent.trim() : ''], ['Capital investment', num('capex') && '$' + num('capex')]];
+  }, need: [['[name=project_name]', 'Please give the project a name or code. A working title is fine.']] });</script>
 </body>
 </html>
