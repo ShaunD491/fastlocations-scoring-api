@@ -48,7 +48,25 @@
     </IfModule>
 </FilesMatch>
 
-# ── 3. Block dotfiles (.gitignore and friends) ───────────────────────────
+# ── 3. Block PDF and Word documents ──────────────────────────────────────
+# The PDFs and Word files in this folder are internal: the technical and
+# scoring guide, and the runbooks under tool/. No page on the site links to any
+# of them (checked 2026-12-30). (?i) because Windows tools often write .PDF.
+#
+# To publish one later, name it as an exception before linking to it:
+#   "(?i)^(?!Public_Guide\.pdf$).+\.(pdf|docx?)$"
+# and make the same change in section 5.
+<FilesMatch "(?i)\.(pdf|docx?)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ── 4. Block dotfiles (.gitignore and friends) ───────────────────────────
 # .well-known is excluded on purpose — denying it breaks ACME/Let's Encrypt
 # certificate renewal. That matters if this file is ever copied to the site
 # root; harmless but correct to keep here.
@@ -62,12 +80,15 @@
     </IfModule>
 </FilesMatch>
 
-# ── 4. Never let a blocked file be cached as if it were public ───────────
+# ── 5. Never let a blocked file be cached as if it were public ───────────
 <IfModule mod_headers.c>
     <FilesMatch "\.(py|pyc|pyo|pyw|ipynb|md|bak|log|sh|bat|ps1|ya?ml|toml|ini|sql)$">
         Header set Cache-Control "no-store"
     </FilesMatch>
     <FilesMatch "^(?!site_selection_intake\.html$).+\.html?$">
+        Header set Cache-Control "no-store"
+    </FilesMatch>
+    <FilesMatch "(?i)\.(pdf|docx?)$">
         Header set Cache-Control "no-store"
     </FilesMatch>
 </IfModule>
