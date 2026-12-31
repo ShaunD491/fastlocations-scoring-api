@@ -215,6 +215,7 @@ except FileNotFoundError:
     CA_INDEX={}
 INC=_load("incentives_index.json")                 # state/province -> programs (only which TYPES exist is scored)
 DC_RULES=_load("data_center_rules.json")            # U.S. data center sales tax breaks and permit pauses by state (2026-12-29)
+DC_PROJECTS=_load("data_center_projects.json")      # major data centers planned or being built, by county: a note, never scored (2026-12-31)
 INC_FACTS=_load("incentive_facts.json")["places"]  # state/province -> researched incentive strength (2026-12-29)
 try: INFRA_GRADES={k:v for k,v in _load("state_infrastructure_grades.json").items() if not k.startswith("_")}
 except FileNotFoundError: INFRA_GRADES={}
@@ -1286,6 +1287,7 @@ def build_rationale(rank,r,pending):
         if len(live)>=3:
             d,v=live[-1]; out.append(f'Its lowest scored factor is {ph[d]} ({v}).')
     if r.get("data_center"): out.append(f'Data center taxes in {r["state"]}: {r["data_center"]["text"]}')
+    if r.get("major_data_centers"): out.append("Major data center in this county: "+" ".join(p["text"] for p in r["major_data_centers"])+" "+DC_PROJECTS["advice"])
     if r["preferred_bonus"]:
         out.append('It also earns a bonus for being in a preferred region.')   # no number: the points added depend on the headroom
     if r.get("key_industry_label"):
@@ -1370,6 +1372,13 @@ def dc_fields(d,crit):
     if not is_data_center(crit): return {}
     r=dc_rule(d,crit); n=dc_notice(r if gsys(d)=="US" else DC_RULES["provinces"].get(d.get("ST_ABBREV")))
     return {**({"data_center":{"tax":r["tax"],"text":r["text"]}} if r else {}),**({"notice":n} if n else {})}
+def dc_projects(d,crit):
+    """Major data centers planned or being built in the county, for a power-heavy search (a data center, or 5 MW or more).
+    A note on the match only: nothing here feeds a score."""
+    if gsys(d)!="US" or not (is_data_center(crit) or power_weight(crit)>=2.0): return {}
+    today=_time.strftime("%Y-%m-%d")
+    ps=[{k:p[k] for k in ("name","text","source")} for p in DC_PROJECTS["counties"].get(str(d.get("fips")),[]) if p.get("until","9999")>=today]
+    return {"major_data_centers":ps} if ps else {}
 def run(criteria,top=10,surface=False):
     w={**DEFAULT_WEIGHTS,**(criteria.get("weights") or {})}
     # Scenarios saved while DAI had its own slider still carry a `dai` weight; it now lives in workforce.
@@ -1569,7 +1578,7 @@ def run(criteria,top=10,surface=False):
                         "key_industry_bonus":kib,
                         "key_industry_label":(f'{key_ind_label(ki_rank,g)} for {_ki_lname((ki_info or {}).get("name") or "this industry")}' if ki_rank else None),
                         "property_edos":[e["organization"] for e in prop_edos],
-                        **dc_fields(d,criteria),
+                        **dc_fields(d,criteria),**dc_projects(d,criteria),
                         "hazard_penalty":hz_pen,"hazard_exposure":(ALLFEAT[f].get("nri_risk") if hz_pref else None),
                         "water_penalty":wt_pen,
                         "reliability":(round(rel,3) if rel is not None else None),

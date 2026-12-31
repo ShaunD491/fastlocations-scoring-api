@@ -20,6 +20,7 @@ FL Project Search/
 !incentives_index.json
 !incentive_facts.json
 !data_center_rules.json
+!data_center_projects.json
 !metrics_extra.json
 !us_places.json
 !state_infrastructure_grades.json

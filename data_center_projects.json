@@ -1,0 +1,148 @@
+{
+ "_about": "Major data center projects by U.S. county (FIPS), shown as a note on data center searches and searches needing 5 MW or more. A note only: it never changes a score. Not a complete list: it starts from the 20 projects in Newsweek's December 30, 2026 article, each confirmed in the public source linked. until (optional): the note stops showing after this date, for a project with a decision coming; review it then. Staff review monthly.",
+ "checked": "2026-12-31",
+ "advice": "A project this large can compete for grid power and construction workers, so ask the local utility what capacity is left.",
+ "counties": {
+  "01085": [
+   {
+    "name": "Project Red Clay",
+    "text": "Cloverleaf and Lambda plan the Project Red Clay data center campus of up to 1.5 gigawatts in Hayneville. The county approved its tax breaks, and lawsuits are pending.",
+    "source": "https://www.govtech.com/products/second-lawsuit-filed-over-alabama-data-center-deal"
+   }
+  ],
+  "04003": [
+   {
+    "name": "Colossus 3",
+    "text": "SpaceX plans its Colossus 3 data center campus here. The county planning commission approved zoning in December 2026, and other approvals are still needed.",
+    "source": "https://www.kjzz.org/business/2026-12-10/spacexs-colossus-3-data-center-clears-1st-cochise-county-hurdle-despite-fierce-community-pushback"
+   }
+  ],
+  "13073": [
+   {
+    "name": "Google Columbia County campus",
+    "text": "Google is building a data center campus of at least $17 billion near Appling. Some state and federal approvals are still pending.",
+    "source": "https://www.wrdw.com/2026/12/02/google-announces-new-investments-columbia-county-tied-17b-data-center/"
+   }
+  ],
+  "13077": [
+   {
+    "name": "Project Sail",
+    "text": "Prologis plans the Project Sail data center campus of about 900 megawatts here. County voters decide on January 12, 2027 whether to overturn its zoning.",
+    "source": "https://www.desmog.com/2026/12/21/first-u-s-county-data-center-referendum-begins-in-georgia/",
+    "until": "2027-01-12"
+   }
+  ],
+  "13103": [
+   {
+    "name": "Project Camellia",
+    "text": "OpenAI plans the 3.2-gigawatt Project Camellia data center campus here, with power arriving in phases from 2028 to 2032.",
+    "source": "https://openai.com/index/building-ai-infrastructure-with-the-effingham-county-community/"
+   }
+  ],
+  "13155": [
+   {
+    "name": "Project Arrowhead",
+    "text": "A 1.25-gigawatt data center campus called Project Arrowhead is proposed here. The county approved it in May 2026, but no power contract has been found.",
+    "source": "https://www.blackridgeresearch.com/project-profiles/project-arrowhead-data-center-irwin-county-location-cost-investment-status-completion-date-details"
+   }
+  ],
+  "18153": [
+   {
+    "name": "Heartland Industrial Park",
+    "text": "A 2.1-gigawatt data center campus is planned at Heartland Industrial Park near New Lebanon, with operations due to begin in 2027.",
+    "source": "https://www.datacenterdynamics.com/en/news/fluidstack-shares-details-of-planned-data-center-in-sullivan-county-indiana/"
+   }
+  ],
+  "21145": [
+   {
+    "name": "Paducah American Energy Hub",
+    "text": "A data center campus of up to 1.8 gigawatts, with its own gas plant and battery storage, is planned here. It is at an early stage.",
+    "source": "https://mccrackencountyky.gov/wp-content/uploads/2026/07/PAEH-Fact-Sheet-7.28.pdf"
+   }
+  ],
+  "22083": [
+   {
+    "name": "Hyperion",
+    "text": "Meta is building its 5-gigawatt Hyperion data center campus here.",
+    "source": "https://www.opportunitylouisiana.gov/news/meta-commits-more-than-50-billion-for-north-louisiana-project-becoming-one-of-the-largest-data-centers-in-history"
+   }
+  ],
+  "26161": [
+   {
+    "name": "The Barn",
+    "text": "Related Digital is building a 1.4-gigawatt data center campus for Oracle and OpenAI in Saline Township.",
+    "source": "https://spectrumlocalnews.com/mi/michigan/news/2026/08/02/related-digital-saline-township-data-center-construction-progress"
+   }
+  ],
+  "28033": [
+   {
+    "name": "Colossus 2",
+    "text": "SpaceX's xAI is expanding its Colossus 2 data centers in Southaven, planned to reach nearly 2 gigawatts of computing power.",
+    "source": "https://governorreeves.ms.gov/tech-leader-xai-investing-more-than-20-billion-in-southaven/"
+   }
+  ],
+  "35013": [
+   {
+    "name": "Project Jupiter",
+    "text": "The Project Jupiter data center campus for Oracle and OpenAI is under construction in Santa Teresa. The air permit for its on-site power plant is still pending.",
+    "source": "https://www.abqjournal.com/news/project-jupiter-air-permit-faces-new-delay/3157572"
+   }
+  ],
+  "39131": [
+   {
+    "name": "PORTS-Pike Technology Campus",
+    "text": "SB Energy plans a 17-building data center campus with its own gas power plants near Piketon. State review of the first plant is still under way.",
+    "source": "https://www.fox19.com/2026/12/11/natural-gas-plants-massive-ohio-data-center-project-draw-support-criticism/"
+   }
+  ],
+  "48061": [
+   {
+    "name": "Starbase data center",
+    "text": "SpaceX plans a $24 billion data center with its own gas power plant east of Brownsville.",
+    "source": "https://datacenterdynamics.com/en/news/cameron-county-commissioners-reject-spacex-tax-break-request-for-24bn-texas-data-center"
+   }
+  ],
+  "48417": [
+   {
+    "name": "Frontier",
+    "text": "Vantage is building its 1.4-gigawatt Frontier data center campus for OpenAI and Oracle here.",
+    "source": "https://www.bisnow.com/national/news/data-center/vantage-plans-25b-data-center-mega-campus-in-texas-130621"
+   }
+  ],
+  "49003": [
+   {
+    "name": "Stratos",
+    "text": "The Stratos data center campus is proposed here, with a first phase of up to 1.5 gigawatts. It is in pre-development and faces lawsuits.",
+    "source": "https://www.deseret.com/utah/2026/10/02/box-elder-county-data-center-plans-quietly-edging-ahead-though-debate-has-died-down/"
+   }
+  ],
+  "51143": [
+   {
+    "name": "Project Crossroads",
+    "text": "STACK Infrastructure plans a data center campus of up to 3 gigawatts at the Berry Hill megasite, mostly on its own on-site power. Construction and environmental permits are pending.",
+    "source": "https://cardinalnews.org/2026/10/20/pittsylvania-countys-stack-data-center-project-to-include-21-buildings-use-up-to-3000-megawatts-of-power-and-7-million-gallons-a-day-of-water/"
+   }
+  ],
+  "54053": [
+   {
+    "name": "Monarch Compute Campus",
+    "text": "Nscale is building the first phase, about 1.4 gigawatts, of its Monarch data center campus here.",
+    "source": "https://www.nscale.com/ai-infrastructure/monarch"
+   }
+  ],
+  "55089": [
+   {
+    "name": "Lighthouse",
+    "text": "Vantage is building its 902-megawatt Lighthouse data center campus for OpenAI and Oracle in Port Washington, due to open in 2028.",
+    "source": "https://www.datacenterdynamics.com/en/news/vantage-tops-out-second-building-at-openais-lighthouse-campus-in-wisconsin"
+   }
+  ],
+  "56021": [
+   {
+    "name": "Project Tembo",
+    "text": "Google is building a $17 billion data center near Cheyenne, tied to a 702-megawatt fuel cell power project.",
+    "source": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/wyoming-data-center/"
+   }
+  ]
+ }
+}
