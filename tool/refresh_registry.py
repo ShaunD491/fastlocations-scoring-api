@@ -567,8 +567,9 @@ DATASETS = [
         "depends_on": ["../profiles/data/us_areas.json"],
         "then": [],
         "notes": "BLS LAUS annual average, copied from the county profiles so scores, "
-                 "profiles and dashboards agree. Refresh the county profiles first; this "
-                 "makes no downloads. Replaces the undated ESRI UNEMPRT_CY at load time.",
+                 "profiles and dashboards agree. Refresh the county profiles first. "
+                 "The year before (for the rising/falling note, never scored) comes from the "
+                 "dashboards' BLS cache; counties it lacks are downloaded free. Replaces the undated ESRI UNEMPRT_CY at load time.",
     },
     {
         "id": "county_power",
