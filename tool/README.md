@@ -155,6 +155,14 @@ regions in 2022, USDM moved to the new FIPS and `county_features.json` did not,
 so **all eight Connecticut counties were getting no drought data at all**. US
 coverage is now 3143 of 3143 counties.
 
+### county_unemployment
+
+The U.S. unemployment rate behind `labor_availability`: the BLS annual average, copied by
+`build_county_unemployment.py` from the county profiles (`profiles/data/us_areas.json`), which
+already download it. The scorer loads it over `UNEMPRT_CY` in `county_features.json`, an undated
+ESRI estimate. Refresh the county profiles first, then this. The builder refuses a file that
+mixes years.
+
 ### county_workforce
 
 Rebuilt by `build_county_workforce.py` from ACS `B23025` (employment status) and

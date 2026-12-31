@@ -62,6 +62,12 @@ try:                                               # ACS workforce availability 
         if _wk: _v["recruitable"]=_wk.get("recruitable"); _v["civ_lf"]=_wk.get("civ_lf")
 except FileNotFoundError:
     pass
+try:                                               # BLS annual-average unemployment rate (build_county_unemployment.py)
+    _UNE=_load("county_unemployment.json")         # fips -> percent; replaces the undated ESRI estimate in county_features.json
+    for _k,_v in FEAT.items():
+        if _UNE.get(_k) is not None: _v["UNEMPRT_CY"]=_UNE[_k]
+except FileNotFoundError:
+    pass
 try:                                               # generation capacity within ~60mi (power plants >=100MW)
     _PWR=_load("county_power.json")                # fips -> {power_mw, renew_mw, renew_share}
     for _k,_v in FEAT.items():
@@ -1218,7 +1224,7 @@ def score_dimension(cands,extract,crit,tiered=False):
     keys=sorted(keys)
     # Percentile-rank WITHIN EACH COUNTRY, never across both. Several metric keys are shared by the US
     # and Canadian extractors but come from sources that are not comparable on one scale:
-    #   labor_availability -> US unemployment comes from the ACS/current-year model, Canada's from the
+    #   labor_availability -> US unemployment is the BLS annual average, Canada's comes from the
     #                         Labour Force Survey (3-month moving average, seasonally adjusted). Two
     #                         different instruments with different reference weeks and definitions of
     #                         "actively seeking"; their raw rates are not one comparable scale.

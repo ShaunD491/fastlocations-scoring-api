@@ -549,6 +549,28 @@ DATASETS = [
                  "Also rebuilds from the local County_1.csv with --csv.",
     },
     {
+        "id": "county_unemployment",
+        "title": "BLS county unemployment rate",
+        "output": "county_unemployment.json",
+        "feeds": "workforce (labor availability, US)",
+        "country": "US",
+        "acquire": "derive",
+        "builder": "build_county_unemployment.py",
+        "args": ["../profiles/data/us_areas.json"],
+        "url": None,
+        "member": None,
+        "source_page": "https://www.bls.gov/lau/",
+        "search_hint": "",
+        "cadence_days": 365,
+        "min_records": 3000,
+        "key_space": "county_features.json",
+        "depends_on": ["../profiles/data/us_areas.json"],
+        "then": [],
+        "notes": "BLS LAUS annual average, copied from the county profiles so scores, "
+                 "profiles and dashboards agree. Refresh the county profiles first; this "
+                 "makes no downloads. Replaces the undated ESRI UNEMPRT_CY at load time.",
+    },
+    {
         "id": "county_power",
         "title": "EIA generation capacity within 95 km",
         "output": "county_power.json",
