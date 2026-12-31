@@ -811,6 +811,21 @@ def test_data_center_pause_note():
     s = scorer.run({**US, "use_type": {"primary": "office"}}, surface=True)
     assert "notices" not in s
 
+def test_us_unemployment_is_the_bls_annual_average():
+    # Loaded over the undated ESRI estimate; every county but Kalawao, HI has one, all from the same year.
+    raw = scorer._load("county_unemployment.json"); meta = raw.pop("_meta")
+    assert meta["year"] >= 2025 and len(set(raw) & set(scorer.FEAT)) > 3100
+    assert all(scorer.FEAT[f]["UNEMPRT_CY"] == v for f, v in raw.items() if f in scorer.FEAT)
+    assert 2.0 < sorted(raw.values())[len(raw) // 2] < 12.0
+
+def test_unemployment_builder_refuses_mixed_years():
+    import build_county_unemployment as b
+    ok = {"01001": {"unemployment": 3.0, "laus_year": 2025}, "15005": {"unemployment": None, "laus_year": None}}
+    assert b.build({"counties": ok}) == ({"01001": 3.0}, 2025)
+    try: b.build({"counties": {**ok, "01003": {"unemployment": 3.0, "laus_year": 2024}}})
+    except ValueError: return
+    assert False, "mixed years were accepted"
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     passed = failed = 0

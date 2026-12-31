@@ -43,6 +43,7 @@ FL Project Search/
 !us_catchment.json
 !fips_to_msa.json
 !county_workforce.json
+!county_unemployment.json
 !county_power.json
 !county_drought.json
 !county_groundwater.json
