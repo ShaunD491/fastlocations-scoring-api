@@ -811,6 +811,28 @@ def test_data_center_pause_note():
     s = scorer.run({**US, "use_type": {"primary": "office"}}, surface=True)
     assert "notices" not in s
 
+def test_major_data_center_note_never_scores():
+    dc = {**US, "use_type": {"primary": "data_center"}}; C = scorer.DC_PROJECTS["counties"]
+    fips = {str(f["fips"]) for f in scorer.ALLFEAT.values() if f.get("geo_system") == "US"}
+    assert set(C) <= fips and all(p["source"].startswith("https://") and not set("<>&") & set(p["text"]) for ps in C.values() for p in ps)
+    R = scorer.run(dc, top=4000)["results"]
+    live = {k for k, ps in C.items() if any(p.get("until", "9999") >= scorer._time.strftime("%Y-%m-%d") for p in ps)}
+    assert {str(r["geoid"]) for r in R if r.get("major_data_centers")} == live
+    r = _find(R, "Richland", "LA"); assert "Hyperion" in r["rationale"] and r["major_data_centers"][0]["source"]
+    saved = dict(C); C.clear()
+    try: bare = scorer.run(dc, top=4000)["results"]
+    finally: C.update(saved)
+    assert [(x["geoid"], x["final_score"], x["sub_scores"]) for x in R] == [(x["geoid"], x["final_score"], x["sub_scores"]) for x in bare]
+
+def test_major_data_center_note_only_when_power_heavy():
+    la = scorer.ALLFEAT["22083"]; f = lambda c: bool(scorer.dc_projects(la, c))
+    assert f({"infrastructure": {"power_mw": 5}}) and f({"use_type": {"primary": "data_center"}})
+    assert not f({"infrastructure": {"power_mw": 1}}) and not f({"use_type": {"primary": "office"}}) and not f({})
+    C = scorer.DC_PROJECTS["counties"]; old = C["22083"]
+    C["22083"] = [{**old[0], "until": "2020-01-01"}]
+    try: assert not f({"use_type": {"primary": "data_center"}})
+    finally: C["22083"] = old
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     passed = failed = 0
