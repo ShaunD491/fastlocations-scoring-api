@@ -66,6 +66,8 @@ try:                                               # BLS annual-average unemploy
     _UNE=_load("county_unemployment.json")         # fips -> percent; replaces the undated ESRI estimate in county_features.json
     for _k,_v in FEAT.items():
         if _UNE.get(_k) is not None: _v["UNEMPRT_CY"]=_UNE[_k]
+        _pr=(_UNE.get("_prior") or {}).get(_k)     # the year before: shown on the card, never scored
+        if _pr is not None: _v["unemp_trend"]=(_UNE[_k],_pr,_UNE["_meta"]["year"])
 except FileNotFoundError:
     pass
 try:                                               # generation capacity within ~60mi (power plants >=100MW)
@@ -1275,6 +1277,16 @@ DIM_PHRASE={"workforce":"labor availability, the ability to staff the headcount,
             "safety":"public safety (low crime)",
             "market_size":"market size (regional catchment)",
             "livability":"livability and community health"}
+# UNEMPLOYMENT TREND (owner, 2026-12-31): a note on the match card, NEVER part of the score. Rising
+# unemployment can mean more people to hire or a weakening economy. Smaller moves are not mentioned.
+UNEMP_TREND_MIN=0.5        # percentage points, annual average against the year before
+def unemployment_trend(f):
+    """{"direction","rate","prior","year"} for a U.S. county whose rate moved enough; else None."""
+    t=f.get("unemp_trend")
+    if not t: return None
+    now,was,year=t; ch=round(now-was,1)
+    if abs(ch)<UNEMP_TREND_MIN: return None
+    return {"direction":"rising" if ch>0 else "falling","rate":now,"prior":was,"year":year}
 def build_rationale(rank,r,pending):
     s=r["sub_scores"]
     live=sorted([(d,s[d]) for d in DIMS if s[d] is not None],key=lambda x:x[1],reverse=True)
@@ -1286,6 +1298,8 @@ def build_rationale(rank,r,pending):
         out.append(f'{place} scores strongest on {strong}.')
         if len(live)>=3:
             d,v=live[-1]; out.append(f'Its lowest scored factor is {ph[d]} ({v}).')
+    ut=r.get("unemployment_trend")
+    if ut: out.append(f'Unemployment is {ut["direction"]}: it averaged {ut["rate"]:.1f}% in {ut["year"]}, {"up" if ut["direction"]=="rising" else "down"} from {ut["prior"]:.1f}% in {ut["year"]-1}. The change does not affect the score.')
     if r.get("data_center"): out.append(f'Data center taxes in {r["state"]}: {r["data_center"]["text"]}')
     if r.get("major_data_centers"): out.append("Major data center in this county: "+" ".join(p["text"] for p in r["major_data_centers"])+" "+DC_PROJECTS["advice"])
     if r["preferred_bonus"]:
@@ -1579,6 +1593,7 @@ def run(criteria,top=10,surface=False):
                         "key_industry_label":(f'{key_ind_label(ki_rank,g)} for {_ki_lname((ki_info or {}).get("name") or "this industry")}' if ki_rank else None),
                         "property_edos":[e["organization"] for e in prop_edos],
                         **dc_fields(d,criteria),**dc_projects(d,criteria),
+                        "unemployment_trend":unemployment_trend(d),
                         "hazard_penalty":hz_pen,"hazard_exposure":(ALLFEAT[f].get("nri_risk") if hz_pref else None),
                         "water_penalty":wt_pen,
                         "reliability":(round(rel,3) if rel is not None else None),

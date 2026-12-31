@@ -835,7 +835,7 @@ def test_major_data_center_note_only_when_power_heavy():
 
 def test_us_unemployment_is_the_bls_annual_average():
     # Loaded over the undated ESRI estimate; every county but Kalawao, HI has one, all from the same year.
-    raw = scorer._load("county_unemployment.json"); meta = raw.pop("_meta")
+    raw = scorer._load("county_unemployment.json"); meta = raw.pop("_meta"); raw.pop("_prior", None)
     assert meta["year"] >= 2025 and len(set(raw) & set(scorer.FEAT)) > 3100
     assert all(scorer.FEAT[f]["UNEMPRT_CY"] == v for f, v in raw.items() if f in scorer.FEAT)
     assert 2.0 < sorted(raw.values())[len(raw) // 2] < 12.0
@@ -847,6 +847,25 @@ def test_unemployment_builder_refuses_mixed_years():
     try: b.build({"counties": {**ok, "01003": {"unemployment": 3.0, "laus_year": 2024}}})
     except ValueError: return
     assert False, "mixed years were accepted"
+
+def test_unemployment_trend_is_shown_but_never_scored():
+    T = scorer.unemployment_trend
+    assert T({"unemp_trend": (4.5, 4.0, 2025)})["direction"] == "rising"
+    assert T({"unemp_trend": (3.0, 4.1, 2025)})["direction"] == "falling"
+    assert T({"unemp_trend": (4.4, 4.0, 2025)}) is None and T({}) is None
+    R = scorer.run(US, top=4000)["results"]
+    assert {r["unemployment_trend"]["direction"] for r in R if r["unemployment_trend"]} == {"rising", "falling"}
+    assert all(("Unemployment is " in r["rationale"]) == bool(r["unemployment_trend"]) for r in R)
+    saved = {f: v.pop("unemp_trend") for f, v in scorer.FEAT.items() if "unemp_trend" in v}
+    try: bare = {r["geoid"]: r["final_score"] for r in scorer.run(US, top=4000)["results"]}
+    finally:
+        for f, t in saved.items(): scorer.FEAT[f]["unemp_trend"] = t
+    assert len(saved) > 3000 and bare == {r["geoid"]: r["final_score"] for r in R}
+
+def test_prior_unemployment_needs_the_same_current_rate():
+    import build_county_unemployment as b
+    a = {"01001": {"2025": 3.0, "2024": 2.8}, "01003": {"2025": 3.2, "2024": 2.9}, "01005": {"2025": 5.0}}
+    assert b.prior_rates({"01001": 3.0, "01003": 3.1, "01005": 5.0, "01007": 4.0}, 2025, a) == {"01001": 2.8}
 
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]

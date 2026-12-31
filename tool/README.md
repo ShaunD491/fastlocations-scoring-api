@@ -161,7 +161,8 @@ The U.S. unemployment rate behind `labor_availability`: the BLS annual average, 
 `build_county_unemployment.py` from the county profiles (`profiles/data/us_areas.json`), which
 already download it. The scorer loads it over `UNEMPRT_CY` in `county_features.json`, an undated
 ESRI estimate. Refresh the county profiles first, then this. The builder refuses a file that
-mixes years.
+mixes years. It also stores the year before (`_prior`, from the dashboards' BLS cache), used only for
+the "Unemployment is rising/falling" note on match cards. That note is never scored.
 
 ### county_workforce
 

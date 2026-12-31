@@ -22,10 +22,19 @@ WHERE THE FIGURES COME FROM
 
     A county BLS does not cover (Kalawao, HI) is left out and keeps its old value.
 
+THE YEAR BEFORE ("_prior")
+    Match cards say when a county's rate is rising or falling (scorer.unemployment_trend).
+    That is NEVER scored: rising unemployment can mean more people to hire or a weakening
+    economy. The county profiles keep only the newest year, so the year before is read from
+    the dashboards' BLS downloads (dash/tool/trends_engine.py), which holds every year since
+    2019. Counties it lacks are downloaded with the BLS key in orgs_config.json (free,
+    50 counties a request) and stay cached.
+    A county whose newest rate differs between the two sources is left out of _prior.
+
 USAGE
     python build_county_unemployment.py                  # ../profiles/data/us_areas.json
-    python build_county_unemployment.py path/to/us_areas.json
-Writes { "<fips5>": <percent>, ..., "_meta": {...} }
+    python build_county_unemployment.py path/to/us_areas.json [path/to/dash/tool]
+Writes { "<fips5>": <percent>, ..., "_prior": {"<fips5>": <percent>, ...}, "_meta": {...} }
 """
 import collections, json, os, sys
 
@@ -46,8 +55,32 @@ def build(doc):
     return {f: rows[f]["unemployment"] for f in sorted(rows)}, next(iter(years))
 
 
+def prior_rates(rates, year, annual):
+    """annual: FIPS -> {"2025": rate, "2024": rate}. The year before `year`, only where `year` itself agrees."""
+    out = {}
+    for f, now in rates.items():
+        a = annual.get(f) or {}
+        if a.get(str(year)) == now and a.get(str(year - 1)) is not None:
+            out[f] = a[str(year - 1)]
+    return out
+
+
+def bls_history(fips, dash_tool):
+    """Every county's annual averages, through the dashboards' own BLS download and cache."""
+    sys.path.insert(0, dash_tool)
+    import trends_engine as te
+    cfg = te.eng.load_config()
+    key = (cfg.get("bls_api_key") or os.environ.get("BLS_API_KEY") or "").strip()
+    ids = {f: "LAUCN%s0000000003" % f for f in fips}
+    if key:
+        te.laus_fetch(te.eng.new_session(cfg), list(ids.values()), bls_key=key)
+    return {f: (te.cache_get("laus", s) or {}).get("annual") or {} for f, s in ids.items()}
+
+
 def main():
     src = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.abspath(SRC)
+    dash_tool = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(
+        os.path.dirname(src), "..", "..", "dash", "tool")
     if not os.path.exists(src):
         sys.exit("not found: %s\nRefresh the county profiles first (Client Tools hub)." % src)
     with open(src, encoding="utf-8") as fh:
@@ -58,14 +91,22 @@ def main():
         sys.exit("Nothing written: %s" % e)
     if len(rates) < 3000:
         sys.exit("Nothing written: only %d counties have a rate." % len(rates))
+    if not os.path.exists(os.path.join(dash_tool, "trends_engine.py")):
+        sys.exit("Nothing written: trends_engine.py not found in %s" % dash_tool)
+    prior = prior_rates(rates, year, bls_history(list(rates), dash_tool))
+    if len(prior) < 3000:
+        sys.exit("Nothing written: only %d counties have a %d rate. If BLS's daily limit was "
+                 "reached, run this again tomorrow." % (len(prior), year - 1))
     out = dict(rates)
+    out["_prior"] = prior
     out["_meta"] = {"source": "BLS Local Area Unemployment Statistics, %d annual average" % year,
                     "year": year, "copied_from": "profiles/data/us_areas.json, built %s" % doc.get("built"),
-                    "counties": len(rates)}
+                    "counties": len(rates), "prior_year": year - 1, "prior_counties": len(prior)}
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(out, fh, separators=(",", ":"))
     v = sorted(rates.values())
-    print("Wrote %s: %d counties, %d, median %.1f%%" % (OUT, len(v), year, v[len(v) // 2]))
+    print("Wrote %s: %d counties, %d, median %.1f%%; %d with %d"
+          % (OUT, len(v), year, v[len(v) // 2], len(prior), year - 1))
 
 
 if __name__ == "__main__":
